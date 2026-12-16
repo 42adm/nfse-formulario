@@ -1756,10 +1756,10 @@ window.SCHEMA={
         {id:'aliqCofins',rotulo:'Alíquota COFINS (apuração)',tipo:'pct',larg:'1-3',sis:PN,se:[{campo:'cstPisCofins',nao:PIS_SEM_ALIQ}]}
       ]},
       {titulo:'Valor aproximado dos tributos (Lei 12.741/2012)',campos:[
-        {id:'tribAprox',rotulo:'Como informar',tipo:'select',obrig:true,sis:PN,opcoes:['Preencher os valores monetários em cada NFS-e emitida','Configurar os valores percentuais correspondentes','Não informar nenhum valor estimado para os Tributos (Decreto 8.264/2014)','Informar alíquota do Simples Nacional']},
-        {id:'pctFed',rotulo:'% federal',tipo:'pct',larg:'1-3',obrig:true,sis:PN,se:[{campo:'tribAprox',comeca:['Configurar os valores percentuais']}]},
-        {id:'pctEst',rotulo:'% estadual',tipo:'pct',larg:'1-3',obrig:true,sis:PN,se:[{campo:'tribAprox',comeca:['Configurar os valores percentuais']}]},
-        {id:'pctMun',rotulo:'% municipal',tipo:'pct',larg:'1-3',obrig:true,sis:PN,se:[{campo:'tribAprox',comeca:['Configurar os valores percentuais']}]},
+        {id:'tribAprox',rotulo:'Como informar',tipo:'select',obrig:true,sis:PN,dica:'Em "Preencher os valores monetários" o Portal pede Federal, Estadual e Municipal em R$ em cada nota: informe os percentuais e a 42 ADM calcula o valor de cada NFS-e. No Simples Nacional o Portal não mostra a opção "Não informar".',opcoes:['Preencher os valores monetários em cada NFS-e emitida','Configurar os valores percentuais correspondentes','Não informar nenhum valor estimado para os Tributos (Decreto 8.264/2014)','Informar alíquota do Simples Nacional']},
+        {id:'pctFed',rotulo:'% federal',tipo:'pct',larg:'1-3',obrig:true,sis:PN,se:[{campo:'tribAprox',comeca:['Configurar os valores percentuais','Preencher os valores monetários']}]},
+        {id:'pctEst',rotulo:'% estadual',tipo:'pct',larg:'1-3',obrig:true,sis:PN,se:[{campo:'tribAprox',comeca:['Configurar os valores percentuais','Preencher os valores monetários']}]},
+        {id:'pctMun',rotulo:'% municipal',tipo:'pct',larg:'1-3',obrig:true,sis:PN,se:[{campo:'tribAprox',comeca:['Configurar os valores percentuais','Preencher os valores monetários']}]},
         {id:'pctSN',rotulo:'Alíquota do Simples Nacional',tipo:'pct',larg:'1-3',obrig:true,sis:PN,se:[{campo:'tribAprox',comeca:['Informar alíquota']}]}
       ]},
       {titulo:'IBS e CBS deste serviço',sugestao:true,campos:[
@@ -1995,7 +1995,7 @@ function portal(v,aba){
     ]);
     var ap=s.tribAprox||'';
     var va=[PF('Selecione abaixo uma das opções disponíveis:',ap,{req:1,radio:['Preencher os valores monetários em cada NFS-e emitida','Configurar os valores percentuais correspondentes','Não informar nenhum valor estimado para os Tributos (Decreto 8.264/2014)','Informar alíquota do Simples Nacional']})];
-    if(pre(ap,'Preencher')) va.push(PF('Federal / Estadual / Municipal','',{req:1,pre:'R$',auto:'valores de cada nota'}));
+    if(pre(ap,'Preencher')) va.push(PF('Federal','',{req:1,help:1,pre:'R$',auto:s.pctFed?pctDe('',s.pctFed):'valor de cada nota'}),PF('Estadual','',{req:1,help:1,pre:'R$',auto:s.pctEst?pctDe('',s.pctEst):'valor de cada nota'}),PF('Municipal','',{req:1,help:1,pre:'R$',auto:s.pctMun?pctDe('',s.pctMun):'valor de cada nota'}));
     if(pre(ap,'Configurar')) va.push(PF('Federal',pct(s.pctFed),{req:1,help:1,suf:'%'}),PF('Estadual',pct(s.pctEst),{req:1,help:1,suf:'%'}),PF('Municipal',pct(s.pctMun),{req:1,help:1,suf:'%'}));
     if(pre(ap,'Informar')) va.push(PF('Alíquota no Simples Nacional',pct(s.pctSN),{req:1,help:1,suf:'%'}));
     h+=PS('Valor Aproximado dos Tributos',va);
@@ -2362,8 +2362,8 @@ function cnpjValido(v){
   return c.slice(12)===''+d1+d2;
 }
 function mascPct(v){
-  var d=String(v).replace(/\D/g,'').replace(/^0+/,'').slice(0,5);
-  if(!d) return '';
+  var d0=String(v).replace(/\D/g,''), d=d0.replace(/^0+/,'').slice(0,5);
+  if(!d) return d0?'0,00':'';
   while(d.length<3) d='0'+d;
   var r=d.slice(0,-2)+','+d.slice(-2);
   return parseFloat(r.replace(',','.'))>100?'100,00':r;
@@ -2560,8 +2560,8 @@ function previa(){
   box.innerHTML='<div class="pv-head"><b>Prévia</b><span>'+(idx?'Serviço '+idx+(v.servico.cTribNac?' — '+esc(v.servico.cTribNac):''):'')+'</span></div>'+
     '<div class="pv-sis">'+sis.map(function(x){return '<button type="button" data-sis="'+x+'" class="'+(x===prevSis?'on':'')+'">'+MOCK.nomes[x]+'</button>';}).join('')+'</div>'+
     MOCK.html(prevSis,v,prevAba[prevSis],false)+'<p class="pv-nota">Ilustração para conferência. Não é o sistema oficial; campos em cinza são preenchidos a cada nota.</p>';
-  $$('[data-sis]',box).forEach(function(bt){bt.onclick=function(){prevSis=bt.dataset.sis;previa();};});
-  $$('[data-aba]',box).forEach(function(bt){bt.onclick=function(){prevAba[prevSis]=bt.dataset.aba;previa();};});
+  $$('[data-sis]',box).forEach(function(bt){bt.onclick=bt.onpointerdown=function(){if(prevSis===bt.dataset.sis)return;prevSis=bt.dataset.sis;previa();};});
+  $$('[data-aba]',box).forEach(function(bt){bt.onclick=bt.onpointerdown=function(){if(prevAba[prevSis]===bt.dataset.aba)return;prevAba[prevSis]=bt.dataset.aba;previa();};});
 }
 function iniciar(){
   render(); montarListas();
