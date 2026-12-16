@@ -677,9 +677,9 @@ function copiar(txt){
 function dataBR(s){try{return new Date(s).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});}catch(e){return s;}}
 
 /* ---------- dados ---------- */
-function mesclar(novos){
-  var porId={};regs.forEach(function(r){porId[r.id||r.preenchidoEm]=r;});
-  var n=0;novos.forEach(function(r){if(!r||!r.blocos||!r.cliente)return;var k=r.id||r.preenchidoEm;if(!porId[k])n++;porId[k]=r;});
+function mesclar(novos,doServidor){
+  var porId={};regs.forEach(function(r){if(doServidor&&!r._local)return;porId[r.id||r.preenchidoEm]=r;});
+  var n=0;var antes={};regs.forEach(function(r){antes[r.id||r.preenchidoEm]=1;});novos.forEach(function(r){if(!r||!r.blocos||!r.cliente)return;var k=r.id||r.preenchidoEm;if(!antes[k])n++;if(!doServidor)r._local=true;porId[k]=r;});
   regs=Object.keys(porId).map(function(k){return porId[k];});
   lsSet('pop42_regs',regs);return n;
 }
@@ -698,7 +698,7 @@ function clientes(){
 var ONLINE=!!(window.google&&google.script&&google.script.run);
 function aplicar(j){
   if(!j||!j.ok)throw new Error((j&&j.erro)||'Falha');
-  var n=mesclar(j.registros||[]);lsSet('pop42_sync',new Date().toISOString());
+  var n=mesclar(j.registros||[],true);lsSet('pop42_sync',new Date().toISOString());
   $('#sync').textContent='Atualizado '+dataBR(new Date().toISOString())+(n?' · '+n+' novo(s)':'');
   lista();if(estado.cnpj)mostrar();
 }
@@ -716,7 +716,7 @@ function atualizar(silencioso){
     .then(function(r){return r.json();})
     .then(function(j){
       if(!j.ok)throw new Error(j.erro||'Falha');
-      var n=mesclar(j.registros||[]);lsSet('pop42_sync',new Date().toISOString());
+      var n=mesclar(j.registros||[],true);lsSet('pop42_sync',new Date().toISOString());
       $('#sync').textContent='Atualizado '+dataBR(new Date().toISOString())+(n?' · '+n+' novo(s)':'');
       lista();if(estado.cnpj)mostrar();
     })
