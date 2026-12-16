@@ -8,7 +8,7 @@ Formulário para os contadores dos clientes da 42 ADM informarem, uma única vez
 - O **POP interno** da equipe fica em `pop/` (https://42adm.github.io/nfse-formulario/pop/). Ele é gerado junto com o formulário, então toda mudança no formulário já sai no POP. Os dados só aparecem com a chave da equipe.
 
 ## Configuração
-No topo do `index.html` e do `pop/index.html`, troque:
+A URL já está configurada no `index.html` e no `pop/index.html`. Para trocar, edite no topo de cada um:
 
 ```js
 ENDPOINT: 'COLE_AQUI_A_URL_DO_APPS_SCRIPT'

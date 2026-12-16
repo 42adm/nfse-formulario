@@ -8,7 +8,7 @@
 <script>
 /* ===== CONFIGURAÇÃO (uso interno) — opcional: deixe em branco e informe pela engrenagem ===== */
 window.POP_CONFIG = window.POP_CONFIG || {
-  ENDPOINT: 'COLE_AQUI_A_URL_DO_APPS_SCRIPT',
+  ENDPOINT: 'https://script.google.com/macros/s/AKfycbzl24-Kh6HwzmJLLknNW6keMlPdJyONs6pY8-Wy9FSldWtc193y7elNIhS2PXhkirpP/exec',
   CHAVE: ''   // a mesma CHAVE_POP do Apps Script. Se ficar vazio, cada operador digita uma vez na engrenagem.
 };
 </script>
@@ -586,6 +586,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var cfg=Object.assign({},window.POP_CONFIG,lsGet('pop42_cfg')||{});
+var URL_FIXA=window.POP_CONFIG&&String(window.POP_CONFIG.ENDPOINT||'').indexOf('http')===0;if(URL_FIXA)cfg.ENDPOINT=window.POP_CONFIG.ENDPOINT;
 var regs=lsGet('pop42_regs')||[];          // todos os envios
 var feitos=lsGet('pop42_feitos')||{};      // campos já copiados (marcação visual)
 var estado={cnpj:null,sis:null,versao:null,item:0,aba:{}};
@@ -728,7 +729,7 @@ function mostrar(){
 function abrirCfg(){
   var d=document.createElement('div');d.className='modal';
   d.innerHTML='<div class="cx"><h3 style="margin:0">Conexão com o servidor</h3><p class="mini">Fica salvo apenas neste navegador.</p>'+
-    (ONLINE?'':'<label>URL do Apps Script (termina em /exec)</label><input id="c-url" value="'+esc(cfg.ENDPOINT&&cfg.ENDPOINT.indexOf('http')===0?cfg.ENDPOINT:'')+'">')+
+    ((ONLINE||URL_FIXA)?'':'<label>URL do Apps Script (termina em /exec)</label><input id="c-url" value="'+esc(cfg.ENDPOINT&&cfg.ENDPOINT.indexOf('http')===0?cfg.ENDPOINT:'')+'">')+
     '<label>Chave da equipe (CHAVE_POP)</label><input id="c-ch" type="password" value="'+esc(cfg.CHAVE||'')+'">'+
     '<div class="ac"><button class="bt" data-a="x">Cancelar</button><button class="bt" data-a="ok" style="background:var(--ac);color:#fff">Salvar e atualizar</button></div></div>';
   document.body.appendChild(d);
