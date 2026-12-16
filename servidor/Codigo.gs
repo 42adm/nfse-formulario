@@ -20,6 +20,7 @@
  */
 
 const EMAIL_DESTINO = 'juliano@42adm.com';
+const EMAIL_COPIA = 'financeiro@42adm.com';   // recebe cópia de cada envio
 const CHAVE_POP = 'TROQUE-POR-UMA-SENHA-LONGA-DA-EQUIPE';
 const ENVIAR_COPIA_AO_CONTADOR = false;
 const LINK_FORMULARIO = 'https://42adm.github.io/nfse-formulario/';   // formulário dos contadores (GitHub)
@@ -71,6 +72,7 @@ function processar_(d) {
     const emailContador = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.contador.email || '') ? d.contador.email : '';
     const msg = {
       to: EMAIL_DESTINO,
+      cc: EMAIL_COPIA,
       subject: '[NFS-e] ' + (d.cliente.razao || '') + ' — ' + (d.sistema || '') + ' (' + id + ')',
       htmlBody: '<p>Novo formulário de parâmetros de NFS-e recebido.</p>' +
         '<p><b>Cliente:</b> ' + esc_(d.cliente.razao) + ' — CNPJ ' + esc_(d.cliente.cnpj) + '<br>' +
