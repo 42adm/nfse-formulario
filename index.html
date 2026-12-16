@@ -2519,11 +2519,13 @@ function enviar(d,m,bt){
     .then(function(j){if(!j||!j.ok)throw new Error((j&&j.erro)||'Resposta inválida do servidor');sucesso(d,j.id,m);})
     .catch(function(err){falha(d,m,err.message);});
 }
-function imprimir(d,proto){var lg=$('.topo img');$('#impressao').innerHTML=(lg?'<img class="imp-logo" src="'+lg.src+'">':'')+resumoHTML(d,proto);window.print();}
+function nomeArq(d){var c=(d&&d.cliente)||{};var n='Parâmetros de NFS-e do cliente - '+((c.razao||'CLIENTE').trim())+(c.cnpj?' '+String(c.cnpj).replace(/[^0-9A-Za-z]/g,'').toUpperCase():'');return n.replace(/[\\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,150);}
+function imprimir(d,proto){var lg=$('.topo img');$('#impressao').innerHTML=(lg?'<img class="imp-logo" src="'+lg.src+'">':'')+resumoHTML(d,proto);
+  var t0=document.title;document.title=nomeArq(d);var volta=function(){document.title=t0;window.removeEventListener('afterprint',volta);};window.addEventListener('afterprint',volta);window.print();setTimeout(volta,1500);}
 function baixarJSON(d){
   var a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));
-  a.download='NFSe-'+S.tipo+'-'+(d.cliente.razao||'cliente').replace(/[^\w]+/g,'_').slice(0,40)+'.json';
+  a.download=nomeArq(d)+'.json';
   document.body.appendChild(a);a.click();a.remove();
 }
 function sucesso(d,proto,m){
