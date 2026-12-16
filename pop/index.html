@@ -259,6 +259,56 @@ window.POP_CONFIG = window.POP_CONFIG || {
 @container (max-width:720px){.ca-imp .ca-th{display:none}.ca-imp .ca-tr{grid-template-columns:1fr 1fr}.ca-th,.ca-tr{grid-template-columns:1fr 1fr}.ca-f.w1,.ca-f.w5{grid-column:span 6}}
 .ca-row{align-items:end}
 
+/* ===== Emitir NFS-e ===== */
+.em .card{padding:14px 16px}
+.em-top{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;position:sticky;top:-18px;z-index:3;box-shadow:0 4px 14px rgba(20,30,60,.08)}
+.em-sel{flex:1;min-width:260px}.em-sel.em-mes{flex:0 0 170px;min-width:150px}
+.em label{display:block;font-size:12px;font-weight:700;color:#4a4f5c;margin:0 0 4px}
+.em-prog{flex:0 0 220px}.em-prog div{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px}
+.em-prog i{display:block;height:9px;border-radius:9px;background:#e3e7ef;overflow:hidden}.em-prog u{display:block;height:100%;width:0;background:var(--vd);transition:.25s}
+.em-h1{font-size:21px;font-weight:800;color:var(--ac)}
+.em-hero a{color:var(--ac)}
+.em-pills{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.em-pill{font-size:12px;font-weight:700;border:1px solid var(--ln);background:#f7f8fb;border-radius:999px;padding:4px 10px}
+.em-pill.ok{background:#f2f7e3;border-color:#d6e7a9;color:#4a6214}.em-pill.warn{background:#fff6db;border-color:#f0d58a;color:#7a5a00}.em-pill.bad{background:#fdecea;border-color:#f1b8b1;color:#922}
+.em-al{display:flex;gap:10px;align-items:flex-start;border-radius:9px;padding:10px 12px;margin-top:10px;font-size:13px;border:1px solid}
+.em-al>span{font-size:18px;line-height:1.1}.em-al ul{margin:6px 0 0;padding-left:18px}
+.em-al.blue{background:#eef4fb;border-color:#c5d9ee}.em-al.yellow{background:#fff6db;border-color:#f0d58a}.em-al.red{background:#fdecea;border-color:#f1b8b1}.em-al.green{background:#f2f7e3;border-color:#d6e7a9}
+.em-st{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}.em-st h3{margin:0;font-size:17px;color:var(--ac)}.em-st p{margin:2px 0 0}
+.em-n{flex:none;width:32px;height:32px;border-radius:9px;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800}
+.em-chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.em-c{display:flex!important;gap:9px;align-items:flex-start;border:1px solid var(--ln);border-radius:9px;padding:9px 10px;margin:0!important;cursor:pointer;font-weight:700!important;font-size:13px!important;color:var(--tx)!important}
+.em-c input{width:auto;margin-top:3px;transform:scale(1.15)}.em-c small{display:block;font-weight:400;color:var(--mut);margin-top:2px}
+.em-c:has(input:checked){background:#f2f7e3;border-color:#c9de8f}
+.em-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+.em-f small{display:block;color:var(--mut);font-size:11.5px;margin-top:3px}.em-f.w2{grid-column:span 3}
+.em textarea{font:inherit;padding:7px 9px;border:1px solid #b9c3cf;border-radius:7px;width:100%;resize:vertical}
+.em-ck{display:flex!important;gap:7px;align-items:center;font-weight:600!important}.em-ck input{width:auto}
+.em-2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.em-out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.em-out h4{margin:0 0 5px;font-size:12px;text-transform:uppercase;letter-spacing:.3px;color:var(--mut)}
+.em-tpl{background:#fafafa;border:1px dashed #d3d8e2;border-radius:7px;padding:8px 10px;color:var(--mut);font-size:13px;white-space:pre-wrap}
+.em .val.em-big{font-size:14.5px;font-weight:700;background:#f2f7e3;border-color:#c9de8f;color:#2f4300;font-family:inherit}
+.em .val.ruim{background:#fdecea;border-color:#f1b8b1;color:#7a1d12}
+.em .val.vz{color:#aaa;cursor:default}
+.em-ret{border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.em-ret div{display:flex;justify-content:space-between;padding:7px 10px;border-bottom:1px solid #eef1f4;font-size:13px}.em-ret .tot{background:#eceef5;font-weight:800}
+.em-sis{display:flex;gap:6px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.em .tela h2{font-size:14px}.em .lin .r small{color:#8a8f99}
+.em-det{margin-top:6px}.em-det summary{cursor:pointer;font-weight:700;color:var(--ac);margin-bottom:8px}
+.em-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.bt.pri{background:var(--ac);color:#fff}.bt:disabled{opacity:.45;cursor:not-allowed}
+a.bt{text-decoration:none;display:inline-block}
+.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--ln);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.cal-h{background:#eceef5;font-size:11px;font-weight:800;text-align:center;padding:5px}
+.cal-d{min-height:70px;border-top:1px solid var(--ln);border-right:1px solid #eef1f4;padding:4px 5px;font-size:11px}.cal-d.fora{background:#fafbfc}
+.cal-d .ev{display:block;font-style:normal;border-radius:5px;padding:2px 4px;margin-top:3px;font-weight:700;font-size:10.5px}
+.ev.rem{background:#fff2df;color:#8a5900}.ev.iss{background:#e8f0fe;color:#1e4fa0}
+.em-tab{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:8px}.em-tab th,.em-tab td{border:1px solid var(--ln);padding:7px;vertical-align:top;text-align:left}.em-tab th{background:#f4f6fa}
+.em-tab ul{margin:0;padding-left:16px}.em-tab a,.em-al a{color:var(--ac)}
+.em-st-ok{color:#4a6214;font-weight:700;font-size:11px}.em-st-em{color:#1e4fa0;font-weight:700;font-size:11px}.em-st-pe{color:#999;font-size:11px}
+@media(max-width:900px){.em-grid,.em-chk,.em-out{grid-template-columns:1fr}.em-f.w2{grid-column:auto}.em-top{position:static}}
+
 :root{--bg:#f1f2f6;--card:#fff;--tx:#393738;--mut:#6a6869;--ln:#dcdfe8;--ac:#3E4B7B;--ac2:#eceef5;--vd:#A9CA54;--ok:#5f7d1a;--okbg:#f2f7e3;--warn:#9a6700;--warnbg:#fff6db}
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column}
@@ -410,7 +460,8 @@ function tipoRetPN(s){if(s.tipoRetPCC) return s.tipoRetPCC;var k=(s.retPis?'P':'
 function cctPN(k){if(!k)return '';var P=window.PORTAL||{cct:{}};return k+(P.cct[k]?' - '+P.cct[k]:'');}
 function pctDe(lbl,v){return v?('R$ = '+v+'% do valor de cada nota'):'';}
 function portal(v,aba){
-  var c=v.cliente||{}, e=v.empresa||{}, s=v.servico||{}, ibs=e.ibsPreencher==='Sim';
+  var c=v.cliente||{}, e=v.empresa||{}, s=v.servico||{}, ibs=e.ibsPreencher==='Sim', N=v.nota||null;
+  if(N){ s=Object.assign({},s); if(N.retISSQN)s.retISSQN=N.retISSQN; if(N.aliqISS)s.aliqISS=N.aliqISS; if(N.tomFora){s.localPrest='Brasil - outro município';s.munPrest=N.municipio;} }
   var sn=pre(e.regime,'Simples Nacional'), snISS=pre(e.regApSN,'Regime de apuração dos tributos federais e municipal pelo Simples');
   var icones={"Pessoas": "<svg viewBox=\"0 0 24 24\"><circle cx=\"8\" cy=\"8\" r=\"3.2\"/><circle cx=\"16\" cy=\"8\" r=\"3.2\"/><path d=\"M2 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5zM10 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z\"/></svg>", "Serviço": "<svg viewBox=\"0 0 24 24\"><path d=\"M21 6.5a5 5 0 0 1-6.6 4.7L6 19.6a1.9 1.9 0 0 1-2.7-2.7l8.4-8.4A5 5 0 0 1 17.5 3l-3 3 .5 3 3 .5z\"/></svg>", "Valores": "<svg viewBox=\"0 0 24 24\"><text x=\"12\" y=\"18\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" font-family=\"Arial\">$</text></svg>", "Emitir NFS-e": "<svg viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M8 8h8M8 11h8M8 14h8M8 17h5\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg>"};
   var idx=PN_ABAS.indexOf(aba);
@@ -418,7 +469,7 @@ function portal(v,aba){
   var h='';
   if(aba==='Pessoas'){
     h+=PS('Informações Gerais',[
-      PF('Data de Competência','',{req:1,help:1,auto:'data de cada nota',cal:1}),
+      N?PF('Data de Competência',N.dataComp,{req:1,help:1}):PF('Data de Competência','',{req:1,help:1,auto:'data de cada nota',cal:1}),
       PINFO('O Sistema Nacional da NFS-e <b>permite</b> preencher as informações de IBS/CBS na emissão de NFS-e cuja <b>data de competência seja igual ou posterior à 01/01/2026</b>.<br><b>É obrigatório</b> preencher as informações de IBS/CBS na emissão de NFS-e cuja <b>data de competência seja igual ou posterior à 01/01/2027</b>.'),
       PF('Preencher as informações IBS/CBS?',e.ibsPreencher||'',{req:1,radio:['Sim','Não']}),
       PF('Você irá emitir esta NFS-e como?','Prestador/Fornecedor',{req:1,radio:['Prestador/Fornecedor','Tomador/Adquirente','Intermediário']}),
@@ -432,7 +483,7 @@ function portal(v,aba){
       sn?PF('Regime de Apuração dos Tributos no Simples Nacional',e.regApSN,{req:1,sel:1}):''
     ]);
     h+=PS('Compras Governamentais',[PF('A operação se trata de uma compra governamental?','',{help:1,auto:'conforme cada nota'})]);
-    h+=PS('Tomador/Adquirente do Serviço',[PF('CPF/CNPJ · Nome/Razão Social · Endereço','',{req:1,auto:'dados do cliente de cada nota'})]);
+    h+=PS('Tomador/Adquirente do Serviço',N?[PF('Onde está localizado o estabelecimento/domicílio?','Brasil',{req:1,radio:['Brasil','Exterior','Tomador/adquirente não informado']}),PF('CPF/CNPJ',N.doc,{req:1}),PF('Nome/Razão Social',N.tomador,{ro:1}),PINFO('Ao digitar o CPF/CNPJ, o Portal busca nome e endereço. Confira se o nome confere com <b>'+esc(N.tomador)+'</b>.')]:[PF('CPF/CNPJ · Nome/Razão Social · Endereço','',{req:1,auto:'dados do cliente de cada nota'})]);
     if(ibs) h+=PS('Destinatário do Serviço',[PF('Para fins de apuração do IBS/CBS, o destinatário é o próprio adquirente?','',{help:1,auto:'conforme cada nota'})]);
     h+=PS('Intermediário do Serviço',[PF('Onde está localizado o estabelecimento/domicílio?','',{req:1,auto:'conforme cada nota (em geral: Intermediário não informado)'})]);
   }else if(aba==='Serviço'){
@@ -456,7 +507,7 @@ function portal(v,aba){
     sv.push(PF('Código de Situação Tributária',ibs?s.cstIbsCbs:'',{req:ibs,help:1,sel:1,ro:!ibs}));
     sv.push(PF('Código de Classificação Tributária',ibs?cctPN(s.cClassTrib):'',{req:ibs,help:1,sel:1,ro:!ibs,copy:s.cClassTrib}));
     sv.push(PF('Código indicador da operação',ibs?iopCA(s.cIndOp):'',{req:ibs,help:1,sel:1,ro:!ibs,copy:s.cIndOp}));
-    sv.push(PF('Descrição do Serviço/Fornecimento','',{req:1,auto:'texto de cada nota (preenchido pela 42 ADM)'}));
+    sv.push(N?PF('Descrição do Serviço/Fornecimento',N.descricao,{req:1,area:1}):PF('Descrição do Serviço/Fornecimento','',{req:1,auto:'texto de cada nota (preenchido pela 42 ADM)'}));
     if(exp) sv.push(PF('Modo de Prestação',s.modoPrest,{req:1,sel:1}),PF('Vínculo entre as partes no negócio',s.vincPrest,{req:1,sel:1}),PF('Moeda','',{req:1,auto:'moeda de cada nota'}),
       PF('Mecanismo de apoio/fomento utilizado pelo prestador do serviço',s.mecApoio,{req:1,sel:1}),PF('Existe vínculo da operação à movimentação temporária de bens?',s.movTempBens,{req:1,sel:1}),
       PF('Deseja compartilhar a NFS-e que será gerada a partir desta DPS com o MDIC?',s.mdic,{req:1,radio:['Sim','Não']}));
@@ -464,11 +515,11 @@ function portal(v,aba){
     h+=PS('Informações Complementares',[
       PF('Número do documento de responsabilidade técnica','',{auto:'quando houver'}),
       PF('Documento de referência','',{auto:'quando houver'}),
-      PF('Informações complementares',[e.obsPadrao,s.infoCompl].filter(Boolean).join('\n'),{area:1,cont:1}),
-      PF('Número do Pedido, Ordem de Compra, Ordem de Serviço ou Projeto que autorize a prestação do serviço/fornecimento em operações B2B','',{auto:'quando houver'})
+      PF('Informações complementares',[e.obsPadrao,s.infoCompl,N&&N.info].filter(Boolean).join('\n'),{area:1,cont:1}),
+      PF('Número do Pedido, Ordem de Compra, Ordem de Serviço ou Projeto que autorize a prestação do serviço/fornecimento em operações B2B',N&&N.pedido||'',N&&N.pedido?{}:{auto:'quando houver'})
     ]);
   }else if(aba==='Emitir NFS-e'){
-    var BASE=1000;
+    var BASE=N&&N.valorNum?N.valorNum:1000;
     function num(p){var n=parseFloat(String(p||'').replace(/\./g,'').replace(',','.'));return isNaN(n)?0:n;}
     function brl(v){return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
     function RV(l,v){return '<div class="pn-rv"><span>'+esc(l)+(/\?$/.test(l)?'':':')+'</span><em>'+esc(v||'-')+'</em></div>';}
@@ -476,34 +527,34 @@ function portal(v,aba){
     function DL(l,v){return '<div class="pn-dl"><span>'+esc(l)+'</span><i></i><b>'+esc(v)+'</b></div>';}
     var retIss=pre(s.retISSQN,'Retido'), naoTrib2=s.tribISSQN&&s.tribISSQN!=='Operação tributável';
     var issCalc=(!snISS||retIss)&&!naoTrib2&&num(s.aliqISS)>0;
-    var vIss=issCalc?BASE*num(s.aliqISS)/100:0, vIr=BASE*num(s.retIRRF)/100, vCs=BASE*(num(s.retPis)+num(s.retCofins)+num(s.retCsll))/100, vCp=BASE*num(s.retINSS)/100;
+    var vIss=issCalc?BASE*num(s.aliqISS)/100:0, vIr=N&&N.valorNum?N.irrfNum||0:BASE*num(s.retIRRF)/100, vCs=BASE*(num(s.retPis)+num(s.retCofins)+num(s.retCsll))/100, vCp=N&&N.valorNum?N.inssNum||0:BASE*num(s.retINSS)/100;
     var tot=vIr+vCs+vCp+(retIss?vIss:0);
     var codComp=s.cTribNac?(String(s.cTribNac).replace(/\D/g,'').replace(/(\d{2})(\d{2})(\d{2})/,'$1.$2.$3')+'.'+(s.cTribMun?String(s.cTribMun).replace(/\D/g,'').padStart(3,'0').slice(-3):'000')):'';
     var locP=s.localPrest==='Exterior'?(s.paisPrest||'EXTERIOR'):(pre(s.localPrest,'Brasil - outro')?s.munPrest:(pre(s.localPrest,'Brasil - município do tomador')?'MUNICÍPIO DO TOMADOR':capMun(c).toUpperCase()));
     h+=PINFO('Por favor, revise sua Declaração de Prestação de Serviço (DPS) e confira o cálculo prévio do imposto devido. Se necessário, altere as informações prestadas nos passos anteriores. Em seguida, emita a sua Nota Fiscal de Serviço Eletrônica (NFS-e).');
     h+='<div class="pn-sec"><div class="pn-st">Pessoas</div>'+
-      RB('Informações Gerais',[RV('Data de Competência','data de cada nota'),RV('Preencher as informações IBS/CBS',(e.ibsPreencher||'').toUpperCase())])+
+      RB('Informações Gerais',[RV('Data de Competência',N&&N.dataComp||'data de cada nota'),RV('Preencher as informações IBS/CBS',(e.ibsPreencher||'').toUpperCase())])+
       RB('Informações do Emitente',[RV('Você irá emitir esta NFS-e como','PRESTADOR/FORNECEDOR'),RV('CNPJ',c.cnpj),RV('Nome/Razão Social',c.razao)])+
-      RB('Tomador/Adquirente do Serviço',[RV('CNPJ · Nome · Endereço','dados do cliente de cada nota')])+
+      RB('Tomador/Adquirente do Serviço',N?[RV('CPF/CNPJ',N.doc),RV('Nome/Razão Social',N.tomador)]:[RV('CNPJ · Nome · Endereço','dados do cliente de cada nota')])+
       '<div class="pn-ed"><span class="pn-bt v">Editar Pessoas</span></div></div>';
     h+='<div class="pn-sec"><div class="pn-st">Serviço</div>'+
       RB('Serviço Prestado',[RV('Código completo do serviço',codComp),RV('Descrição do serviço',s.descTribNac),RV('Item da NBS correspondente ao serviço/fornecimento prestado',s.nbs?(s.nbs+(s.descNbs?' - '+s.descNbs:'')):''),
-        RV('Local do Fornecimento/Prestação do Serviço',locP),RV('Local de Incidência do ISSQN',naoTrib2?'-':(capMun(c).toUpperCase()||'')),RV('Descrição do Serviço/Fornecimento','texto de cada nota')])+
+        RV('Local do Fornecimento/Prestação do Serviço',locP),RV('Local de Incidência do ISSQN',naoTrib2?'-':(capMun(c).toUpperCase()||'')),RV('Descrição do Serviço/Fornecimento',N&&N.descricao||'texto de cada nota')])+
       '<div class="pn-ed"><span class="pn-bt v">Editar Serviço</span></div></div>';
     h+='<div class="pn-sec"><div class="pn-st">Valores</div>'+
-      RB('Valores do Serviço Prestado',[RV('Valor da operação/serviço prestado','valor de cada nota')])+
+      RB('Valores do Serviço Prestado',[RV('Valor da operação/serviço prestado',N&&N.valorNum?brl(BASE):'valor de cada nota')])+
       RB('ISSQN',[RV('Tributação do ISSQN sobre o serviço prestado',s.tribISSQN?({'Operação tributável':'Operação Tributável','Exportação de serviço':'Exportação de Serviço','Não incidência':'Não Incidência'}[s.tribISSQN]||s.tribISSQN):''),
         RV('Regime Especial de Tributação',e.regEspTrib),RV('A exigibilidade do recolhimento do ISSQN devido nesta operação está suspensa?',s.suspensao?(pre(s.suspensao,'Exigibilidade')?'Sim':'Não'):''),
         RV('Há retenção do ISSQN pelo Tomador ou pelo Intermediário?',s.retISSQN?(retIss?'Sim':(pre(s.retISSQN,'Depende')?'Depende do tomador':'Não')):''),RV('Este serviço prestado está amparado por algum benefício municipal?',s.beneficio)])+
       RB('Outros Tributos',[RV('Situação Tributária do PIS/COFINS/CSLL',s.cstPisCofins),RV('Descrição Contribuições Sociais PIS/COFINS/CSLL',tipoRetPN(s))])+
       '<div class="pn-ed"><span class="pn-bt v">Editar Tributação</span></div></div>';
-    h+='<div class="pn-sec pn-prev"><div class="pn-st">Prévia dos valores da NFS-e</div><p class="pn-ex">Exemplo calculado para uma nota de <b>R$ 1.000,00</b>.</p>'+
+    h+='<div class="pn-sec pn-prev"><div class="pn-st">Prévia dos valores da NFS-e</div>'+(N&&N.valorNum?'<p class="pn-ex">Valores desta nota. Confira com a prévia do Portal antes de emitir.</p>':'<p class="pn-ex">Exemplo calculado para uma nota de <b>R$ 1.000,00</b>.</p>')+''+
       '<div class="pn-rbt">ISSQN Calculado</div><div class="pn-rbox">'+DL('Serviço prestado:',brl(BASE))+DL('Base de cálculo:',issCalc?brl(BASE):'-')+DL('Alíquota aplicada:',issCalc?s.aliqISS+'%':'-')+DL('ISSQN'+(retIss?' (retido)':'')+':',issCalc?brl(vIss):'-')+'</div>'+
       '<div class="pn-rbt">Outros Tributos</div><div class="pn-rbox">'+DL('PIS - Débito Apuração Própria:',brl(0))+DL('COFINS - Débito Apuração Própria:',brl(0))+DL('Imposto de Renda Retido na Fonte (IRRF):',brl(vIr))+DL('Contribuições Sociais - Retidas:',brl(vCs))+DL('Contribuição Previdenciária - Retida:',brl(vCp))+'</div>'+
       '<div class="pn-rbt">Valor líquido da NFS-e</div><div class="pn-rbox">'+DL('Serviço prestado:',brl(BASE))+DL('Valor total de tributos retidos:',brl(tot))+DL('Valor líquido da NFS-e:',brl(BASE-tot))+'</div></div>';
   }else{
     h+=PS('Valores do Fornecimento/Serviço Prestado',[
-      PF('Valor da operação/serviço prestado','',{req:1,help:1,pre:'R$',auto:'valor de cada nota',livre:1}),
+      N&&N.valorTxt?PF('Valor da operação/serviço prestado',N.valorTxt,{req:1,help:1,pre:'R$'}):PF('Valor da operação/serviço prestado','',{req:1,help:1,pre:'R$',auto:'valor de cada nota',livre:1}),
       PF('Desconto incondicionado','',{help:1,pre:'R$',auto:'quando houver'}),
       PF('Desconto condicionado','',{help:1,pre:'R$',auto:'quando houver'})
     ]);
@@ -539,9 +590,9 @@ function portal(v,aba){
       PF('Situação Tributária do PIS/COFINS',s.cstPisCofins,{sel:1}),
       (s.cstPisCofins&&!/^(00|04|06) /.test(s.cstPisCofins))?PF('Alíquotas PIS / COFINS',[s.aliqPis?'PIS '+s.aliqPis+'%':'',s.aliqCofins?'COFINS '+s.aliqCofins+'%':''].filter(Boolean).join(' · '),{}):'',
       PF('Tipo de retenção do PIS/COFINS/CSLL',tipoRetPN(s),{sel:1}),
-      PF('IRRF','',{help:1,pre:'R$',auto:s.retIRRF?pctDe('IRRF',s.retIRRF):'sem retenção'}),
+      N&&N.irrfTxt?PF('IRRF',N.irrfTxt,{help:1,pre:'R$'}):PF('IRRF','',{help:1,pre:'R$',auto:s.retIRRF?pctDe('IRRF',s.retIRRF):'sem retenção'}),
       PF('Contribuições Sociais - Retidas','',{help:1,pre:'R$',auto:soc?('R$ = '+[s.retPis?s.retPis+'% PIS':'',s.retCofins?s.retCofins+'% COFINS':'',s.retCsll?s.retCsll+'% CSLL':''].filter(Boolean).join(' + ')+' do valor da nota'):'sem retenção'}),
-      PF('Contribuição Previdenciária - Retida','',{help:1,pre:'R$',auto:s.retINSS?pctDe('CP',s.retINSS):'sem retenção'})
+      N&&N.inssTxt?PF('Contribuição Previdenciária - Retida',N.inssTxt,{help:1,pre:'R$'}):PF('Contribuição Previdenciária - Retida','',{help:1,pre:'R$',auto:s.retINSS?pctDe('CP',s.retINSS):'sem retenção'})
     ]);
     var ap=s.tribAprox||'';
     var va=[PF('Selecione abaixo uma das opções disponíveis:',ap,{req:1,radio:['Preencher os valores monetários em cada NFS-e emitida','Configurar os valores percentuais correspondentes','Não informar nenhum valor estimado para os Tributos (Decreto 8.264/2014)','Informar alíquota do Simples Nacional']})];
@@ -649,6 +700,360 @@ window.MOCK={
 
 </script>
 <script>
+/* ============================================================
+   POP · Emitir NFS-e (passo a passo por tomador/rotina)
+   Usa: window.MOCK (telas), e o contexto passado pelo POP.
+   ============================================================ */
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function clean(s){return String(s==null?'':s).trim();}
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function pad(n){return String(n).padStart(2,'0');}
+function ymHoje(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1);}
+function isoHoje(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function isoBR(v,curto){if(!v)return '';var p=v.split('-');if(p.length!==3)return v;return curto?p[2]+'/'+p[1]:p[2]+'/'+p[1]+'/'+p[0];}
+function ymTexto(v){if(!v)return '';var a=v.split('-').map(Number);if(!a[0]||!a[1])return v;return new Intl.DateTimeFormat('pt-BR',{month:'long'}).format(new Date(a[0],a[1]-1,1)).toLowerCase()+'/'+a[0];}
+function ymBR(v){if(!v)return '';var a=v.split('-');return a[1]+'/'+a[0];}
+function num(v){v=clean(v).replace(/R\$/gi,'').replace(/\s|%/g,'');if(!v)return 0;if(v.indexOf(',')>=0)v=v.replace(/\./g,'').replace(',','.');return Number(v)||0;}
+function br(n){return new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n||0);}
+function sim(v){return /^s/i.test(clean(v));}
+function kmFmt(v){var d=clean(v).replace(/\D/g,'');return d?Number(d).toLocaleString('pt-BR'):'';}
+function emails(v){return clean(v).match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[];}
+function servicoBase(t){return clean(t.modelo).split(/\s+-\s+/)[0]||'serviço prestado';}
+
+/* ---------- regras da rotina ---------- */
+function flags(t){var s=clean(t.modelo),i=clean(t.info);return {
+  compras:/COMPRAS\s+NO\s+DIA/i.test(s), mes:/REF(?:ERENTE)?\s+AO\s+M[EÊ]S\s+DE/i.test(s), periodo:/REF\s+AOS\s+DIAS/i.test(s),
+  pedido:/PEDIDO\s*(?:N[º°.]?\s*)?X+/i.test(s), feriado:/FERIADO/i.test(i), km:/KM\s+X+/i.test(s)||/KM\s+RODADO|FRANQUIA\s+TOTAL/i.test(i)};}
+function franquia(t){var m=clean(t.info).match(/FRANQUIA\s+TOTAL\s+([0-9.,]+)\s*KM/i);return m?'FRANQUIA TOTAL '+m[1]+' KM':'';}
+/* separa o que é texto fixo do que é só exemplo/orientação */
+function infoPartes(t){
+  var i=clean(t.info), fixo=i, guia='';
+  var k=i.search(/Exemplo\s*:/i);
+  if(k>=0){fixo=clean(i.slice(0,k));guia=clean(i.slice(k));}
+  if(/^Ser[aá]\s+informad/i.test(fixo)){guia=(guia?guia+' ':'')+fixo;fixo='';}
+  return {fixo:fixo,guia:guia};
+}
+function janela(t){var s=clean(t.janela);if(/Varia|aprova[cç][aã]o/i.test(s))return null;
+  var m=s.match(/Emitir entre dia\s*(\d+)\s*a\s*(\d+)/i)||s.match(/Entre dia\s*(\d+)\s*e\s*(\d+)/i);if(!m)return null;
+  return {ini:+m[1],fim:+m[2],nota:/safra/i.test(s)?'Somente na safra':/extras/i.test(s)?'Serviços extras':/quinzenal/i.test(s)?'Quinzenal':''};}
+function pendente(t){return /deniz|vai enviar|confirmar/i.test([t.para,t.obs,t.whatsapp].join(' '))||(!emails(t.para).length&&!/whats/i.test(t.canal));}
+
+function descricao(t,v){
+  var s=clean(t.modelo),f=flags(t);
+  if(!s)return '⚠ Modelo da descrição não cadastrado — completar na planilha';
+  if(f.compras)s=s.replace(/COMPRAS\s+NO\s+DIA\s+dd\/mm\/aaaa/gi,'COMPRAS NO DIA '+(isoBR(v.compraData)||'[INFORMAR DATA DA COMPRA]'));
+  if(f.mes)s=s.replace(/REF(?:ERENTE)?\s+AO\s+M[EÊ]S\s+DE\s+mmmm\/aaaa/gi,'REFERENTE AO MES DE '+(ymTexto(v.mesRef)||'[INFORMAR MÊS/ANO]'));
+  if(f.periodo)s=s.replace(/REF\s+AOS\s+DIAS\s+dd\/mm\/aaaa\s+A\s+dd\/mm\/aaaa/gi,'REF AOS DIAS '+(isoBR(v.perIni)||'[INFORMAR DATA INICIAL]')+' A '+(isoBR(v.perFim)||'[INFORMAR DATA FINAL]'));
+  if(f.pedido){var p=clean(v.pedido)||'[INFORMAR PEDIDO]';s=s.replace(/PEDIDO\s*(?:N[º°.]?\s*)?X+/gi,'PEDIDO Nº '+p);}
+  if(f.feriado&&v.temFeriado)s+=' - FERIADO '+(isoBR(v.ferData,true)||'[INFORMAR FERIADO]')+' - '+(num(v.ferValor)?'R$ '+br(num(v.ferValor)):'[INFORMAR DIÁRIA]');
+  if(f.km){var k=kmFmt(v.km);if(/\s*-\s*KM\s+X+/i.test(s))s=s.replace(/\s*-\s*KM\s+X+/gi,k?' - KM RODADO '+k:'');else if(k){var fr=franquia(t);s+=' - '+(fr?fr+' - ':'')+'KM RODADO '+k;}}
+  return s.replace(/\s{2,}/g,' ').replace(/\s+-\s+-\s+/g,' - ').trim();
+}
+function faltando(t,v){var f=flags(t),m=[];
+  if(!num(v.valor))m.push('valor da nota');
+  if(!v.dataComp)m.push('data de competência');
+  if(f.compras&&!v.compraData)m.push('data da compra');
+  if(f.mes&&!v.mesRef)m.push('mês de referência');
+  if(f.periodo&&!v.perIni)m.push('data inicial');
+  if(f.periodo&&!v.perFim)m.push('data final');
+  if(f.pedido&&!clean(v.pedido))m.push('pedido');
+  if(f.feriado&&v.temFeriado&&!v.ferData)m.push('data do feriado');
+  if(f.feriado&&v.temFeriado&&!num(v.ferValor))m.push('valor da diária do feriado');
+  return m;}
+function calculos(t,v){
+  var val=num(v.valor), bc=sim(t.retInss)?(num(t.bcInss)||100):0, aI=sim(t.retInss)?(num(t.aliqInss)||11):0, aR=sim(t.retIrrf)?(num(t.aliqIrrf)||1.5):0, aS=num(t.aliqIss);
+  var baseInss=val*bc/100, inss=baseInss*aI/100, irrf=val*aR/100, iss=val*aS/100;
+  var txt=[];
+  if(val&&sim(t.retInss)){
+    if(bc<100) txt.push('BASE DE CÁLCULO REDUZIDA PARA '+br(bc).replace(',00','')+'% CONFORME ART 117, INSTRUÇÃO NORMATIVA RFB N° 2.110, DE 17 DE OUTUBRO DE 2022. BC INSS= '+br(val)+' x '+br(bc).replace(',00','')+'%. BC INSS= '+br(baseInss)+'. INSS= '+br(baseInss)+' X'+br(aI).replace(',00','')+'%. INSS RETIDO= '+br(inss));
+    else txt.push('INSS RETIDO= '+br(val)+' X '+br(aI).replace(',00','')+'% = '+br(inss));
+  }
+  if(val&&sim(t.retIrrf)){var tI='IRRF: '+br(val)+' X '+br(aR).replace(/,?0+$/,'')+'% = '+br(irrf);if(txt.length)txt[0]+=' / '+tI;else txt.push(tI);}
+  return {val:val,baseInss:baseInss,inss:inss,irrf:irrf,iss:iss,issRet:sim(t.retIss)?iss:0,texto:txt.join('\n'),liquido:val-inss-irrf-(sim(t.retIss)?iss:0)};
+}
+function infoFinal(t,v){var p=infoPartes(t),c=calculos(t,v);return [p.fixo,clean(v.compl),c.texto].filter(Boolean).join('\n');}
+
+/* ---------- estado por tomador + mês ---------- */
+function chave(t,mes){return 'pop42_nota_'+t.id+'_'+mes;}
+
+/* ============================================================ */
+window.EMITIR={render:render};
+
+var ctx, T, V, mes, sistema='pn', abaPN='Pessoas', svcIdx=0, corpoEditado=false;
+
+function render(el,c){
+  ctx=c;
+  var lista=ctx.tomadores;
+  if(!lista.length){el.innerHTML='<div class="card"><b>Nenhum tomador cadastrado para este emitente.</b><p class="mini">Cadastre na aba <b>Tomadores</b> da planilha'+(ctx.linkPlanilha?' (<a href="'+esc(ctx.linkPlanilha)+'" target="_blank" rel="noopener">abrir planilha</a>)':'')+' com o CNPJ do emitente na coluna "CNPJ emitente" e clique em ⟳ Atualizar.</p></div>';return;}
+  var est=lsGet('pop42_emitir')||{};
+  var sel=est[ctx.emitente];
+  T=lista.filter(function(x){return x.id===sel;})[0]||lista[0];
+  mes=est.mes||ymHoje();
+  carregar();
+  el.innerHTML=html(lista);
+  ligar(el);
+  atualizar(el);
+}
+function carregar(){
+  V=lsGet(chave(T,mes))||{};
+  if(!V.dataComp)V.dataComp=isoHoje();
+  if(flags(T).mes&&!V.mesRef){var d=new Date();d.setMonth(d.getMonth()-1);V.mesRef=d.getFullYear()+'-'+pad(d.getMonth()+1);}
+  corpoEditado=!!V.corpoEditado;
+}
+function salvar(){lsSet(chave(T,mes),V);}
+function emissao(){var comp=ymBR(mes);return (ctx.emissoes||[]).filter(function(x){return x.tomadorId===T.id&&x.competencia===comp;}).slice(-1)[0]||null;}
+
+function html(lista){
+  var f=flags(T), j=janela(T), p=infoPartes(T);
+  var opts=lista.slice().sort(function(a,b){return (a.tomador+a.rotina).localeCompare(b.tomador+b.rotina,'pt-BR');}).map(function(x){return '<option value="'+esc(x.id)+'"'+(x.id===T.id?' selected':'')+'>'+esc(x.tomador+(x.rotina?' — '+x.rotina:''))+'</option>';}).join('');
+  var fora=/fora/i.test(T.modalidade);
+  var alertas=[];
+  if(!j)alertas.push(['red','🛑','Sem data fixa de emissão','A emissão depende de pedido e/ou aprovação ('+esc(T.janela||'não informado')+'). Só emita depois da liberação.']);
+  else alertas.push(['blue','🗓️','Janela de emissão',esc(T.janela)]);
+  if(pendente(T))alertas.push(['red','📣','Pendência no cadastro',esc(T.obs||'Destinatário do envio não informado.')+' Resolva antes de enviar a nota.']);
+  else if(T.obs)alertas.push(['yellow','📝','Observação',esc(T.obs)]);
+  if(!ctx.reg)alertas.push(['yellow','⚠️','Parâmetros do contador ainda não recebidos','As telas abaixo mostram só os dados desta nota. Os códigos (tributação nacional, NBS etc.) aparecem quando o contador enviar o formulário deste emitente.']);
+  var H='';
+  H+='<div class="em-top card"><div class="em-sel"><label>Tomador / rotina</label><select id="em-tom">'+opts+'</select></div>'+
+     '<div class="em-sel em-mes"><label>Mês da emissão</label><input type="month" id="em-mes" value="'+esc(mes)+'"></div>'+
+     '<div class="em-prog"><div><span>Progresso desta nota</span><b id="em-pct">0%</b></div><i><u id="em-bar"></u></i></div></div>';
+  H+='<div class="card em-hero"><div class="em-h1">'+esc(T.tomador)+'</div><div class="mini">'+esc(T.doc)+' · '+esc(T.rotina||servicoBase(T))+' · ID '+esc(T.id)+(ctx.linkPlanilha?' · <a href="'+esc(ctx.linkPlanilha)+'" target="_blank" rel="noopener">editar cadastro na planilha</a>':'')+'</div>'+
+     '<div class="em-pills"><span class="em-pill '+(fora?'warn':'ok')+'">📍 '+esc(T.modalidade||'—')+' · '+esc(T.municipio||'—')+'</span><span class="em-pill">ISS '+esc(T.aliqIss||'—')+'</span>'+
+     '<span class="em-pill '+(sim(T.retIss)?'bad':'ok')+'">Reter ISS: '+(sim(T.retIss)?'SIM':'NÃO')+'</span><span class="em-pill '+(sim(T.retInss)?'bad':'ok')+'">Reter INSS: '+(sim(T.retInss)?'SIM':'NÃO')+'</span><span class="em-pill '+(sim(T.retIrrf)?'bad':'ok')+'">Reter IRRF: '+(sim(T.retIrrf)?'SIM':'NÃO')+'</span>'+
+     '<span class="em-pill">💰 '+esc(T.previsao||'—')+(T.meio?' · '+esc(T.meio):'')+'</span><span class="em-pill">'+(/whats/i.test(T.canal)?'💬 WhatsApp':'✉️ E-mail')+'</span></div>'+
+     alertas.map(function(a){return '<div class="em-al '+a[0]+'"><span>'+a[1]+'</span><div><b>'+a[2]+'</b><br>'+a[3]+'</div></div>';}).join('')+'</div>';
+
+  /* 1 */
+  H+=sec(1,'Antes de começar','Confirme que tem tudo o que precisa. Se faltar informação obrigatória, não emita.',
+     chk('a',[['Tenho o valor correto da nota','Valor aprovado / medição do período.'],['Estou dentro da janela de emissão','Ou tenho a liberação quando a data depende de pedido/aprovação.'],['Tenho pedido, contrato ou período quando exigido','Não reaproveite número de outro mês.'],['Conferi o emitente','CNPJ '+ctx.emitente+(ctx.reg?' · '+ctx.reg.cliente.razao:'')]]));
+
+  /* 2 */
+  var din='';
+  din+=campo('Valor da nota (R$)','<input id="v-valor" inputmode="decimal" placeholder="Ex.: 25.000,00">','Usado nas retenções, nas telas e no registro.');
+  din+=campo('Data de competência','<input type="date" id="v-dataComp">','Data que vai no campo "Data de Competência" do Portal.');
+  if(f.compras)din+=campo('Compras no dia','<input type="date" id="v-compraData">','Escrita como dd/mm/aaaa na descrição.');
+  if(f.mes)din+=campo('Referente ao mês de','<input type="month" id="v-mesRef">','Escrito por extenso, ex.: outubro/2026.');
+  if(f.periodo)din+=campo('Ref. aos dias — de','<input type="date" id="v-perIni">','')+campo('Ref. aos dias — até','<input type="date" id="v-perFim">','');
+  if(f.pedido)din+=campo('Pedido nº','<input id="v-pedido" placeholder="Pedido deste faturamento">','O pedido é do mês: não é reaproveitado.');
+  if(f.feriado)din+=campo('Feriado','<label class="em-ck"><input type="checkbox" id="v-temFeriado"> Houve feriado cobrável no período</label><div id="em-fer" class="em-2"><input type="date" id="v-ferData"><input id="v-ferValor" inputmode="decimal" placeholder="Diária, ex.: 801,00"></div>','Só entra na descrição se marcado.');
+  if(f.km)din+=campo('KM rodado','<input id="v-km" inputmode="numeric" placeholder="Ex.: 2.803">',franquia(T)?'Franquia cadastrada: '+franquia(T)+' (mantida automaticamente).':'Só entra na descrição quando informado.');
+  din+=campo('Complemento desta nota (opcional)','<textarea id="v-compl" rows="2" placeholder="'+esc(p.guia||'Texto extra para as informações complementares, se houver')+'"></textarea>',p.guia?'Orientação da planilha: '+p.guia:'Entra nas informações complementares, junto com o texto fixo e os cálculos.');
+  H+=sec(2,'Dados desta nota','Preencha os dados variáveis. O POP monta a descrição, as informações complementares e os cálculos das retenções.',
+     '<div class="em-grid">'+din+'</div><div id="em-falta"></div>'+
+     '<div class="em-out"><div><h4>Modelo da planilha</h4><div class="em-tpl">'+esc(T.modelo||'—')+'</div></div><div><h4>Descrição final do serviço</h4><div class="val em-big" id="o-desc" data-copy=""></div></div></div>'+
+     '<div class="em-out"><div><h4>Informações complementares</h4><div class="val" id="o-info" data-copy=""></div></div><div id="o-calc"></div></div>');
+
+  /* 3 */
+  var svcs=(ctx.reg&&ctx.reg.valores&&ctx.reg.valores.servicos)||[];
+  H+=sec(3,'Emitir a nota','Copie cada campo e cole no mesmo campo do sistema, na ordem das telas. Campos copiados ficam verdes.',
+     '<div class="em-sis"><button class="chip'+(sistema==='pn'?' on':'')+'" data-sis="pn">Portal Nacional NFS-e</button><button class="chip'+(sistema==='ca'?' on':'')+'" data-sis="ca">Conta Azul</button>'+
+     (svcs.length>1?'<select id="em-svc" style="width:auto;margin-left:auto">'+svcs.map(function(x,i){return '<option value="'+i+'"'+(i===svcIdx?' selected':'')+'>Serviço do contador '+(i+1)+(x.cTribNac?' — '+esc(x.cTribNac):'')+'</option>';}).join('')+'</select>':'')+'</div>'+
+     '<div id="em-passos"></div><details class="em-det" open><summary>Ver as telas preenchidas</summary><div id="em-mock" class="mk-wrap"></div></details>');
+
+  /* 4 */
+  H+=sec(4,'Conferência final antes de emitir','Olhe a prévia do sistema. Só clique em "Emitir" quando tudo conferir.',
+     chk('b',[['CPF/CNPJ do tomador confere','Dígito por dígito.'],['Município e local da prestação conferem',esc(T.modalidade+' · '+T.municipio)],['Alíquota do ISS confere',esc(T.aliqIss)],['Retenções conferem','ISS '+(sim(T.retIss)?'SIM':'NÃO')+' · INSS '+(sim(T.retInss)?'SIM':'NÃO')+' · IRRF '+(sim(T.retIrrf)?'SIM':'NÃO')],['Descrição e complemento conferem','Sem dd/mm/aaaa, mmmm/aaaa, XXXXXXXX ou [INFORMAR…].'],['Valor total confere','Igual à medição/autorização.'],['Revisei a prévia do sistema','Na tela "Emitir NFS-e" do Portal ou na prévia do Conta Azul.']]));
+
+  /* 5 */
+  H+=sec(5,'Salvar a nota emitida','Informe o número, anexe o PDF e o XML e registre. Os arquivos vão para a pasta "NFS-e emitidas" no Drive e a emissão fica registrada na planilha.',
+     '<div class="em-grid"><div class="em-f"><label>Nº da NFS-e emitida</label><input id="v-numero" placeholder="Ex.: 1548"></div>'+
+     '<div class="em-f"><label>PDF da nota (DANFSe)</label><input type="file" id="f-pdf" accept="application/pdf,.pdf"></div>'+
+     '<div class="em-f"><label>XML da nota</label><input type="file" id="f-xml" accept=".xml,text/xml,application/xml"></div></div>'+
+     '<div class="em-acts"><button class="bt pri" id="b-reg">Registrar emissão</button><span id="o-reg" class="mini"></span></div>');
+
+  /* 6 */
+  H+=sec(6,'Enviar a nota ao tomador','Confira os destinatários. O envio sai de '+esc(ctx.remetente||'financeiro@42adm.com')+' com os anexos registrados no passo 5.','<div id="em-envio"></div>');
+
+  /* 7 */
+  H+=sec(7,'Calendário do mês','Janelas de emissão deste emitente, lembrete 3 dias antes e situação de cada tomador no mês selecionado.','<div id="em-cal"></div>');
+  return '<div class="em">'+H+'</div>';
+}
+function sec(n,t,d,c){return '<section class="card em-sec" id="em-s'+n+'"><div class="em-st"><span class="em-n">'+n+'</span><div><h3>'+esc(t)+'</h3><p class="mini">'+d+'</p></div></div>'+c+'</section>';}
+function campo(l,inp,h){return '<div class="em-f"><label>'+esc(l)+'</label>'+inp+(h?'<small>'+esc(h)+'</small>':'')+'</div>';}
+function chk(g,itens){return '<div class="em-chk">'+itens.map(function(x,i){return '<label class="em-c"><input type="checkbox" class="em-ckb" data-k="'+g+i+'"><span>'+esc(x[0])+'<small>'+x[1]+'</small></span></label>';}).join('')+'</div>';}
+
+function ligar(el){
+  $('#em-tom',el).onchange=function(){var est=lsGet('pop42_emitir')||{};est[ctx.emitente]=this.value;lsSet('pop42_emitir',est);render(el,ctx);};
+  $('#em-mes',el).onchange=function(){var est=lsGet('pop42_emitir')||{};est.mes=this.value||ymHoje();lsSet('pop42_emitir',est);render(el,ctx);};
+  ['valor','dataComp','compraData','mesRef','perIni','perFim','pedido','temFeriado','ferData','ferValor','km','compl','numero'].forEach(function(k){
+    var i=$('#v-'+k,el); if(!i)return;
+    if(i.type==='checkbox')i.checked=!!V[k];else i.value=V[k]||'';
+    i.oninput=i.onchange=function(){V[k]=i.type==='checkbox'?i.checked:i.value;salvar();atualizar(el);};
+  });
+  if(V.ck)$$('.em-ckb',el).forEach(function(c){c.checked=!!V.ck[c.dataset.k];});
+  $$('.em-ckb',el).forEach(function(c){c.onchange=function(){V.ck=V.ck||{};V.ck[c.dataset.k]=c.checked;salvar();progresso(el);};});
+  $$('[data-sis]',el).forEach(function(b){b.onclick=function(){sistema=b.dataset.sis;$$('[data-sis]',el).forEach(function(x){x.classList.toggle('on',x===b);});atualizar(el);};});
+  var sv=$('#em-svc',el); if(sv)sv.onchange=function(){svcIdx=+sv.value;atualizar(el);};
+  $('#b-reg',el).onclick=function(){registrar(el);};
+}
+function progresso(el){
+  var t=$$('.em-ckb',el), n=t.filter(function(c){return c.checked;}).length, falta=faltando(T,V).length?0:1, em=emissao(), reg=em?1:0, env=em&&/enviad/i.test(em.situacao)?1:0;
+  var p=Math.round((n+falta+reg+env)/(t.length+3)*100);
+  $('#em-pct',el).textContent=p+'%';$('#em-bar',el).style.width=p+'%';
+}
+
+function N(){
+  var c=calculos(T,V), fora=/fora/i.test(T.modalidade);
+  return {dataComp:isoBR(V.dataComp), doc:T.doc, tomador:T.tomador, descricao:descricao(T,V), info:infoFinal(T,V), pedido:flags(T).pedido?clean(V.pedido):'',
+    valorNum:c.val, valorTxt:c.val?br(c.val):'', inssNum:c.inss, inssTxt:sim(T.retInss)&&c.val?br(c.inss):'', irrfNum:c.irrf, irrfTxt:sim(T.retIrrf)&&c.val?br(c.irrf):'',
+    retISSQN:sim(T.retIss)?'Retido pelo tomador':'Não retido', aliqISS:clean(T.aliqIss).replace('%','').replace('.',','), tomFora:fora, municipio:T.municipio};
+}
+function linha(rot,val,dica){var has=clean(val)!=='';return '<div class="lin"><div class="r">'+esc(rot)+(dica?'<br><small>'+esc(dica)+'</small>':'')+'</div><div class="val'+(has?'':' vz')+'" '+(has?'data-copy="'+esc(val)+'"':'')+'>'+(has?esc(val):'—')+'</div>'+(has?'<button class="cp">Copiar</button>':'<span></span>')+'</div>';}
+
+function atualizar(el){
+  var d=descricao(T,V), inf=infoFinal(T,V), c=calculos(T,V), falta=faltando(T,V);
+  var o=$('#o-desc',el);o.textContent=d;o.dataset.copy=d;o.classList.toggle('ruim',/\[INFORMAR|dd\/mm|mmmm|XXXX/i.test(d));
+  var oi=$('#o-info',el);oi.textContent=inf||'Sem informações complementares para esta nota.';oi.dataset.copy=inf;
+  var fer=$('#em-fer',el);if(fer)fer.classList.toggle('oculto',!V.temFeriado);
+  $('#em-falta',el).innerHTML=falta.length?'<div class="em-al yellow"><span>✏️</span><div><b>Complete antes de emitir</b><br>Falta: '+esc(falta.join(', '))+'.</div></div>':'<div class="em-al green"><span>✅</span><div><b>Dados completos</b><br>Confira o texto final antes de copiar.</div></div>';
+  var calc='';
+  if(sim(T.retInss)||sim(T.retIrrf)||sim(T.retIss)){
+    calc='<h4>Retenções desta nota</h4><div class="em-ret">'+
+      (sim(T.retIss)?'<div><span>ISS retido ('+esc(T.aliqIss)+')</span><b>R$ '+br(c.issRet)+'</b></div>':'')+
+      (sim(T.retInss)?'<div><span>Base INSS ('+esc(T.bcInss||'100%')+')</span><b>R$ '+br(c.baseInss)+'</b></div><div><span>INSS retido ('+esc(T.aliqInss||'11%')+')</span><b>R$ '+br(c.inss)+'</b></div>':'')+
+      (sim(T.retIrrf)?'<div><span>IRRF retido ('+esc(T.aliqIrrf||'1,5%')+')</span><b>R$ '+br(c.irrf)+'</b></div>':'')+
+      '<div class="tot"><span>Valor líquido a receber</span><b>R$ '+br(c.liquido)+'</b></div></div>'+(c.val?'':'<p class="mini">Informe o valor para calcular.</p>');
+  }
+  $('#o-calc',el).innerHTML=calc;
+  passos(el);
+  envio(el);
+  calendario(el);
+  ligarCopias(el);
+  var em=emissao();
+  $('#o-reg',el).innerHTML=em?('✅ Registrada em '+esc(em.criadoEm)+(em.numero?' · NFS-e nº '+esc(em.numero):'')+(em.arquivos?' · '+em.arquivos.split('\n').filter(String).length+' arquivo(s) no Drive':'')+' · '+esc(em.situacao)):'Ainda não registrada.';
+  if(em&&!V.numero&&em.numero){V.numero=em.numero;var ni=$('#v-numero',el);if(ni)ni.value=em.numero;}
+  progresso(el);
+}
+
+function svc(){var s=(ctx.reg&&ctx.reg.valores&&ctx.reg.valores.servicos)||[];return s[svcIdx]||s[0]||{};}
+function passos(el){
+  var n=N(), s=svc(), H='';
+  if(sistema==='pn'){
+    H+='<div class="tela"><h2>1. Pessoas</h2>'+linha('Data de Competência',n.dataComp)+linha('Tomador — CPF/CNPJ',n.doc,'O Portal busca o nome. Confira: '+n.tomador)+'</div>';
+    H+='<div class="tela"><h2>2. Serviço</h2>'+linha('Município (local da prestação)',T.municipio,/fora/i.test(T.modalidade)?'Fora do município do emitente':'Mesmo município do emitente')+
+      linha('Código de Tributação Nacional',s.cTribNac||'',s.descTribNac||'do formulário do contador')+linha('Item da NBS',s.nbs||'',s.descNbs||'')+
+      linha('Descrição do Serviço/Fornecimento',n.descricao)+linha('Informações complementares',n.info)+(n.pedido?linha('Número do Pedido / Ordem de Compra',n.pedido):'')+'</div>';
+    H+='<div class="tela"><h2>3. Valores</h2>'+linha('Valor da operação/serviço prestado',n.valorTxt)+
+      linha('Há retenção do ISSQN?',sim(T.retIss)?'Sim — Retido pelo Tomador':'Não')+(sim(T.retIss)?linha('Alíquota do ISS (%)',n.aliqISS):'')+
+      (sim(T.retIrrf)?linha('IRRF (R$)',n.irrfTxt):'')+(sim(T.retInss)?linha('Contribuição Previdenciária - Retida (R$)',n.inssTxt):'')+'</div>';
+    H+='<div class="tela"><h2>4. Emitir NFS-e</h2><p class="mini" style="padding:6px 14px">Revise a prévia: valor do serviço, ISS, retenções e valor líquido (R$ '+br(calculos(T,V).liquido)+'). Depois clique em "Emitir NFS-e" e baixe o PDF e o XML para o passo 5.</p></div>';
+  }else{
+    H+='<div class="tela"><h2>1. Nova venda de serviço</h2>'+linha('Cliente',n.tomador,'Busque pelo nome ou CPF/CNPJ '+n.doc)+linha('Data de venda',n.dataComp)+linha('Item (serviço)',s.cTribNac?'Serviço cadastrado com o código '+s.cTribNac:'Serviço cadastrado da rotina')+linha('Valor',n.valorTxt)+'</div>';
+    H+='<div class="tela"><h2>2. Informações fiscais</h2>'+linha('Natureza de operação',s.tribISSQN==='Imunidade'?'Imunidade':'Operação tributável')+linha('Observações complementares da nota fiscal',[n.descricao,n.info].filter(Boolean).join('\n'),'Aparecem em "Descrição do serviço" / "Informações complementares" da NFS-e')+'</div>';
+    H+='<div class="tela"><h2>3. Gerar a NFS-e</h2><p class="mini" style="padding:6px 14px">Salve a venda e use "Emitir NFS-e" na lista de vendas. Confira ISS retido ('+(sim(T.retIss)?'SIM':'NÃO')+') na cidade '+esc(T.municipio)+' antes de emitir. Baixe o PDF e o XML para o passo 5.</p></div>';
+  }
+  $('#em-passos',el).innerHTML=H;
+  var mk=$('#em-mock',el);
+  if(window.MOCK&&sistema==='pn'){
+    var V0=(ctx.reg&&ctx.reg.valores)||{};
+    mk.innerHTML=MOCK.html('pn',{cliente:V0.cliente||{razao:ctx.razao||'',cnpj:ctx.emitente},empresa:V0.empresa||{},servico:s,nota:n},abaPN,true);
+    $$('[data-aba]',mk).forEach(function(b){b.onclick=function(){abaPN=b.dataset.aba;passos(el);ligarCopias(el);};});
+  }else mk.innerHTML='<p class="mini" style="padding:8px">A tela de venda do Conta Azul não é simulada: siga os passos acima.</p>';
+}
+
+function envio(el){
+  var em=emissao(), n=N(), H='';
+  var assunto='NFS-e'+(V.numero?' nº '+V.numero:'')+' — '+T.tomador+' — '+(n.pedido?'Pedido '+n.pedido+' — ':'')+competencia();
+  var corpo=['Prezados, bom dia!','','Segue em anexo a NFS-e'+(V.numero?' nº '+V.numero:'')+', referente ao serviço de '+servicoBase(T).toLowerCase()+', competência/período '+competencia()+'.',
+    n.pedido?'Pedido: '+n.pedido+'.':'', '', 'Tomador: '+T.tomador, 'CPF/CNPJ: '+T.doc, n.valorTxt?'Valor: R$ '+n.valorTxt:'', '', 'Pedimos, por gentileza, a confirmação do recebimento.','','Atenciosamente,','Financeiro'].filter(function(x,i,a){return x!==''||a[i-1]!=='';}).join('\n');
+  if(!corpoEditado)V.corpo=corpo;
+  if(V.assuntoEditado!==true)V.assunto=assunto;
+  if(V.para==null)V.para=emails(T.para).join(', ');
+  if(V.cc==null)V.cc=emails(T.cc).join(', ');
+  var anexos=em&&em.arquivos?em.arquivos.split('\n').filter(String):[];
+  if(/whats/i.test(T.canal)){
+    var w=clean(T.whatsapp).replace(/\D/g,'');if(w.length<=11)w='55'+w;
+    H+='<div class="em-al blue"><span>💬</span><div><b>Envio por WhatsApp</b><br>'+esc(T.whatsapp||'número não cadastrado')+'. Envie o PDF pelo WhatsApp e marque como enviada.</div></div>'+
+       linha('Mensagem',corpo.replace(/Prezados, bom dia!/,'Olá! Tudo bem?'))+
+       '<div class="em-acts"><a class="bt" target="_blank" rel="noopener" href="https://wa.me/'+w+'?text='+encodeURIComponent(corpo.replace(/Prezados, bom dia!/,'Olá! Tudo bem?'))+'">Abrir WhatsApp</a><button class="bt pri" id="b-wpp"'+(em?'':' disabled')+'>Marcar como enviada</button></div>';
+  }else{
+    H+='<div class="em-grid em-mail"><div class="em-f"><label>Para</label><input id="m-para"></div><div class="em-f"><label>Cópia (CC)</label><input id="m-cc"></div>'+
+       '<div class="em-f w2"><label>Assunto</label><input id="m-assunto"></div><div class="em-f w2"><label>Mensagem</label><textarea id="m-corpo" rows="11"></textarea></div></div>'+
+       '<p class="mini">Anexos: '+(anexos.length?anexos.map(function(u,i){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">arquivo '+(i+1)+'</a>';}).join(' · '):'nenhum — registre a emissão com o PDF/XML no passo 5')+'</p>'+
+       '<div class="em-acts"><button class="bt pri" id="b-env"'+(em&&anexos.length?'':' disabled')+'>Enviar de '+esc(ctx.remetente||'financeiro@42adm.com')+'</button><button class="bt" id="b-cpmail">Copiar e-mail</button><span id="o-env" class="mini">'+(em&&em.enviadoEm?'✅ Enviado em '+esc(em.enviadoEm)+' de '+esc(em.enviadoPor)+' para '+esc(em.para):'')+'</span></div>';
+  }
+  var box=$('#em-envio',el), foco=document.activeElement&&box.contains(document.activeElement)?document.activeElement.id:null;
+  if(foco&&/^m-/.test(foco))return;      // não redesenha enquanto o operador edita o e-mail
+  box.innerHTML=H;
+  var pa=$('#m-para',el);
+  if(pa){
+    pa.value=V.para;$('#m-cc',el).value=V.cc;$('#m-assunto',el).value=V.assunto;$('#m-corpo',el).value=V.corpo;
+    pa.oninput=function(){V.para=pa.value;salvar();};$('#m-cc',el).oninput=function(){V.cc=this.value;salvar();};
+    $('#m-assunto',el).oninput=function(){V.assunto=this.value;V.assuntoEditado=true;salvar();};
+    $('#m-corpo',el).oninput=function(){V.corpo=this.value;V.corpoEditado=corpoEditado=true;salvar();};
+    $('#b-env',el).onclick=function(){enviar(el);};
+    $('#b-cpmail',el).onclick=function(){ctx.copiar('PARA: '+V.para+'\nCC: '+V.cc+'\nASSUNTO: '+V.assunto+'\n\n'+V.corpo).then(function(){ctx.toast('E-mail copiado');});};
+  }
+  var bw=$('#b-wpp',el);if(bw)bw.onclick=function(){var e=emissao();ctx.api('emissao',{emissao:{id:e.id,situacao:'Emitida e enviada (WhatsApp)',enviadoEm:new Date().toLocaleString('pt-BR'),enviadoPor:'WhatsApp',para:T.whatsapp}}).then(function(r){ok(r,el,'Marcada como enviada.');});};
+}
+function competencia(){if(flags(T).mes&&V.mesRef)return ymTexto(V.mesRef);if(V.perIni||V.perFim)return (isoBR(V.perIni)||'?')+' a '+(isoBR(V.perFim)||'?');if(V.compraData)return isoBR(V.compraData);return ymTexto(mes);}
+
+function lerArquivo(inp){return new Promise(function(res,rej){var f=inp&&inp.files&&inp.files[0];if(!f)return res(null);
+  if(f.size>15*1024*1024)return rej(new Error(f.name+' passa de 15 MB.'));
+  var r=new FileReader();r.onload=function(){res({nome:f.name,tipo:f.type||'application/octet-stream',base64:String(r.result).split(',')[1]});};r.onerror=function(){rej(r.error);};r.readAsDataURL(f);});}
+function registrar(el){
+  var falta=faltando(T,V);
+  if(!clean(V.numero)){ctx.toast('Informe o nº da NFS-e.');return;}
+  if(falta.length&&!confirm('Ainda falta: '+falta.join(', ')+'. Registrar mesmo assim?'))return;
+  var b=$('#b-reg',el);b.disabled=true;b.textContent='Enviando arquivos…';
+  var nomeBase='NFS-e '+clean(V.numero)+' - '+T.tomador.replace(/[\\/:*?"<>|]+/g,' ')+' - '+ymBR(mes).replace('/','-');
+  Promise.all([lerArquivo($('#f-pdf',el)),lerArquivo($('#f-xml',el))]).then(function(a){
+    var arqs=a.filter(Boolean).map(function(x){var ext=(x.nome.match(/\.\w+$/)||[''])[0].toLowerCase();x.nome=nomeBase+ext;return x;});
+    var em=emissao(), n=N();
+    return ctx.api('emissao',{emissao:{id:em?em.id:'',operador:ctx.operador||'',emitente:ctx.emitente,tomadorId:T.id,tomador:T.tomador,doc:T.doc,competencia:ymBR(mes),competenciaISO:mes,
+      numero:clean(V.numero),valor:n.valorTxt,pedido:n.pedido,descricao:n.descricao,info:n.info,situacao:em?em.situacao:'Emitida'},arquivos:arqs});
+  }).then(function(r){ok(r,el,'Emissão registrada.');}).catch(function(e){ctx.toast('Erro: '+e.message);}).then(function(){b.disabled=false;b.textContent='Registrar emissão';});
+}
+function enviar(el){
+  var para=emails(V.para), cc=emails(V.cc);
+  if(!para.length){ctx.toast('Informe um e-mail em Para.');return;}
+  if(/\[INFORMAR|dd\/mm|mmmm|XXXX/i.test(V.corpo+V.assunto)){ctx.toast('O e-mail ainda tem marcador para preencher.');return;}
+  if(!confirm('Enviar a NFS-e agora?\n\nDe: '+(ctx.remetente||'financeiro@42adm.com')+'\nPara: '+para.join(', ')+'\nCC: '+(cc.join(', ')||'—')+'\nAssunto: '+V.assunto))return;
+  var b=$('#b-env',el);b.disabled=true;b.textContent='Enviando…';
+  ctx.api('enviar',{id:emissao().id,para:para.join(','),cc:cc.join(','),assunto:V.assunto,corpo:V.corpo}).then(function(r){
+    ok(r,el,r.alias?'E-mail enviado de '+r.de+'.':'E-mail enviado de '+r.de+' (resposta vai para o financeiro). Configure o alias para sair do financeiro.');
+  }).catch(function(e){ctx.toast('Erro: '+e.message);b.disabled=false;});
+}
+function ok(r,el,msg){if(!r||!r.ok)throw new Error((r&&r.erro)||'Falha');ctx.toast(msg);ctx.recarregar().then(function(){atualizar(el);});}
+
+function calendario(el){
+  var y=+mes.split('-')[0], m=+mes.split('-')[1], lista=ctx.tomadores, grupos={}, variaveis=[], st={};
+  (ctx.emissoes||[]).forEach(function(e){if(e.competencia===ymBR(mes))st[e.tomadorId]=e;});
+  lista.forEach(function(t){var j=janela(t);if(!j){variaveis.push(t);return;}var k=j.ini+'-'+j.fim+'-'+j.nota;(grupos[k]=grupos[k]||{ini:j.ini,fim:j.fim,nota:j.nota,ts:[]}).ts.push(t);});
+  var gs=Object.keys(grupos).map(function(k){return grupos[k];}).sort(function(a,b){return a.ini-b.ini||a.fim-b.fim;});
+  function sit(t){var e=st[t.id];return e?(/enviad/i.test(e.situacao)?'<span class="em-st-ok">✉️ enviada</span>':'<span class="em-st-em">🧾 emitida</span>'):'<span class="em-st-pe">pendente</span>';}
+  function tl(t){return '<li><a href="#" data-tom="'+esc(t.id)+'">'+esc(t.tomador)+'</a> — '+esc(t.rotina||servicoBase(t))+' '+sit(t)+'</li>';}
+  var ev={};function add(d,h){(ev[d]=ev[d]||[]).push(h);}
+  gs.forEach(function(g){var di=new Date(y,m-1,g.ini),dl=new Date(di);dl.setDate(dl.getDate()-3);
+    if(dl.getMonth()===m-1)add(dl.getDate(),'<i class="ev rem">🔔 lembrete ('+g.ts.length+')</i>');add(g.ini,'<i class="ev iss">🧾 emitir '+pad(g.ini)+'–'+pad(g.fim)+' ('+g.ts.length+')</i>');});
+  var first=new Date(y,m-1,1), dias=new Date(y,m,0).getDate(), cel='';
+  ['DOM','SEG','TER','QUA','QUI','SEX','SÁB'].forEach(function(d){cel+='<div class="cal-h">'+d+'</div>';});
+  for(var i=0;i<first.getDay();i++)cel+='<div class="cal-d fora"></div>';
+  for(var d=1;d<=dias;d++)cel+='<div class="cal-d"><b>'+d+'</b>'+(ev[d]||[]).join('')+'</div>';
+  var H='<div class="cal-g">'+cel+'</div>';
+  H+='<table class="em-tab"><thead><tr><th>Lembrete</th><th>Janela</th><th>Tomadores</th></tr></thead><tbody>'+gs.map(function(g){var di=new Date(y,m-1,g.ini),dl=new Date(di);dl.setDate(dl.getDate()-3);
+    return '<tr><td>'+isoBR(dl.getFullYear()+'-'+pad(dl.getMonth()+1)+'-'+pad(dl.getDate()))+'</td><td>'+pad(g.ini)+' a '+pad(g.fim)+'/'+pad(m)+(g.nota?'<br><small>'+esc(g.nota)+'</small>':'')+'</td><td><ul>'+g.ts.map(tl).join('')+'</ul></td></tr>';}).join('')+'</tbody></table>';
+  if(variaveis.length)H+='<div class="em-al red"><span>⚠️</span><div><b>Sem data fixa — dependem de pedido/aprovação ('+variaveis.length+')</b><ul>'+variaveis.map(tl).join('')+'</ul></div></div>';
+  $('#em-cal',el).innerHTML=H;
+  $$('[data-tom]',$('#em-cal',el)).forEach(function(a){a.onclick=function(ev){ev.preventDefault();var est=lsGet('pop42_emitir')||{};est[ctx.emitente]=a.dataset.tom;lsSet('pop42_emitir',est);render(el,ctx);window.scrollTo(0,0);el.scrollIntoView();};});
+}
+
+function ligarCopias(el){
+  $$('[data-copy]',el).forEach(function(v){
+    if(v._lig)return;v._lig=1;
+    var alvo=v.classList.contains('val')?v.parentNode:v;
+    var fn=function(){var t=v.dataset.copy;if(!t)return;ctx.copiar(t).then(function(){v.classList.add('copiado');alvo.classList&&alvo.classList.add('feito');ctx.toast('Copiado: '+(t.length>60?t.slice(0,60)+'…':t));});};
+    v.onclick=fn;var b=v.parentNode&&v.parentNode.querySelector&&v.parentNode.querySelector('.cp');if(b&&v.classList.contains('val'))b.onclick=fn;
+  });
+}
+})();
+
+</script>
+<script>
 (function(){
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s);}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
@@ -658,6 +1063,7 @@ function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var cfg=Object.assign({},window.POP_CONFIG,lsGet('pop42_cfg')||{});
 var URL_FIXA=window.POP_CONFIG&&String(window.POP_CONFIG.ENDPOINT||'').indexOf('http')===0;if(URL_FIXA)cfg.ENDPOINT=window.POP_CONFIG.ENDPOINT;
 var regs=lsGet('pop42_regs')||[];          // todos os envios
+var EXTRA=lsGet('pop42_extra')||{tomadores:[],emissoes:[],linkPlanilha:''};   // tomadores e emissões (planilha)
 var feitos=lsGet('pop42_feitos')||{};      // campos já copiados (marcação visual)
 var estado={cnpj:null,sis:null,versao:null,item:0,aba:{}};
 var NOMES={emissor_nacional:'Emissor Nacional',conta_azul:'Conta Azul'};
@@ -687,16 +1093,26 @@ function clientes(){
     var k=chaveCnpj(r.cliente.cnpj)||r.cliente.razao;
     (m[k]=m[k]||{cnpj:k,regs:[]}).regs.push(r);
   });
+  (EXTRA.tomadores||[]).forEach(function(t){var k=chaveCnpj(t.emitente);if(!k)return;if(!m[k])m[k]={cnpj:k,regs:[],semForm:true,emitente:t.emitente};});
   return Object.keys(m).map(function(k){
-    var c=m[k];c.regs.sort(function(a,b){return (b.recebidoEm||b.preenchidoEm).localeCompare(a.recebidoEm||a.preenchidoEm);});
+    var c=m[k];c.tomadores=(EXTRA.tomadores||[]).filter(function(t){return chaveCnpj(t.emitente)===k;});
+    if(!c.regs.length){c.atual={cliente:{razao:'Emitente '+c.emitente,cnpj:c.emitente},contador:{},valores:{}};c.tipos=[];return c;}
+    c.regs.sort(function(a,b){return (b.recebidoEm||b.preenchidoEm).localeCompare(a.recebidoEm||a.preenchidoEm);});
     c.atual=c.regs[0];c.tipos=[];c.regs.forEach(function(r){if(c.tipos.indexOf(r.tipo)<0)c.tipos.push(r.tipo);});
     return c;
-  }).sort(function(a,b){return (a.atual.cliente.razao||'').localeCompare(b.atual.cliente.razao||'','pt-BR');});
+  }).sort(function(a,b){return (a.semForm?1:0)-(b.semForm?1:0)||(a.atual.cliente.razao||'').localeCompare(b.atual.cliente.razao||'','pt-BR');});
 }
 var ONLINE=!!(window.google&&google.script&&google.script.run);
+function guardarExtra(j){EXTRA={tomadores:j.tomadores||[],emissoes:j.emissoes||[],linkPlanilha:j.linkPlanilha||''};lsSet('pop42_extra',EXTRA);}
+function api(acao,dados){
+  var corpo=Object.assign({acao:acao,chave:cfg.CHAVE},dados||{});
+  if(ONLINE)return new Promise(function(res,rej){google.script.run.withSuccessHandler(res).withFailureHandler(rej).api(JSON.stringify(corpo));});
+  return fetch(cfg.ENDPOINT,{method:'POST',body:JSON.stringify(corpo)}).then(function(r){return r.json();});
+}
+function recarregar(){return api('dados').then(function(j){if(j&&j.ok){mesclar(j.registros||[],true);guardarExtra(j);}return j;});}
 function aplicar(j){
   if(!j||!j.ok)throw new Error((j&&j.erro)||'Falha');
-  var n=mesclar(j.registros||[],true);lsSet('pop42_sync',new Date().toISOString());
+  var n=mesclar(j.registros||[],true);guardarExtra(j);lsSet('pop42_sync',new Date().toISOString());
   $('#sync').textContent='Atualizado '+dataBR(new Date().toISOString())+(n?' · '+n+' novo(s)':'');
   lista();if(estado.cnpj)mostrar();
 }
@@ -714,7 +1130,7 @@ function atualizar(silencioso){
     .then(function(r){return r.json();})
     .then(function(j){
       if(!j.ok)throw new Error(j.erro||'Falha');
-      var n=mesclar(j.registros||[],true);lsSet('pop42_sync',new Date().toISOString());
+      var n=mesclar(j.registros||[],true);guardarExtra(j);lsSet('pop42_sync',new Date().toISOString());
       $('#sync').textContent='Atualizado '+dataBR(new Date().toISOString())+(n?' · '+n+' novo(s)':'');
       lista();if(estado.cnpj)mostrar();
     })
@@ -731,7 +1147,8 @@ function lista(){
   $('#lista').innerHTML=cs.length?cs.map(function(c){
     var a=c.atual;
     return '<div class="cli'+(estado.cnpj===c.cnpj?' sel':'')+'" data-c="'+esc(c.cnpj)+'"><b>'+esc(a.cliente.razao)+'</b><small>'+esc(a.cliente.cnpj)+' · '+esc(a.cliente.municipio||'')+(a.cliente.uf?'/'+esc(a.cliente.uf):'')+'</small><div>'+
-      sisDe(a).map(function(t){return '<span class="tag '+(t==='ca'?'ca':'en')+'">'+MOCK.nomes[t]+'</span>';}).join('')+'</div></div>';
+      (c.semForm?'<span class="tag" style="background:#fff3cd;color:#7a5a00">sem formulário do contador</span>':sisDe(a).map(function(t){return '<span class="tag '+(t==='ca'?'ca':'en')+'">'+MOCK.nomes[t]+'</span>';}).join(''))+
+      (c.tomadores.length?'<span class="tag" style="background:#e8f0fe;color:#1e4fa0">'+c.tomadores.length+' tomador(es)</span>':'')+'</div></div>';
   }).join(''):'<p class="mini" style="padding:12px">'+(regs.length?'Nenhum cliente encontrado.':'Nenhum formulário ainda. Clique em ⟳ Atualizar.')+'</p>';
   $$('.cli').forEach(function(el){el.onclick=function(){estado={cnpj:el.dataset.c,sis:null,versao:null,item:0,aba:{}};lista();mostrar();};});
 }
@@ -748,9 +1165,14 @@ function linhas(grupos,pre){
 function mostrar(){
   var c=clientes().filter(function(x){return x.cnpj===estado.cnpj;})[0];
   if(!c){$('#main').innerHTML='<div class="vazio">Selecione um cliente na lista.</div>';return;}
+  if(c.semForm){
+    estado.sis='emitir';
+    $('#main').innerHTML='<div class="card cab"><div><h1>'+esc(c.atual.cliente.razao)+'</h1><div class="sub">Este emitente tem tomadores cadastrados, mas o contador ainda não enviou o formulário de parâmetros. <a href="https://42adm.github.io/nfse-formulario/" target="_blank" rel="noopener">Link do formulário</a></div></div></div><div class="tabs"><button class="tab on">Emitir NFS-e</button></div><div id="emitir"></div>';
+    EMITIR.render($('#emitir'),ctxEmitir(c,null));return;
+  }
   var r=c.regs.filter(function(x){return (x.id||x.preenchidoEm)===estado.versao;})[0]||c.regs[0];
   estado.versao=r.id||r.preenchidoEm;
-  var sis=sisDe(r); if(sis.indexOf(estado.sis)<0&&estado.sis!=='lista') estado.sis=sis[0];
+  var sis=sisDe(r); if(!estado.sis) estado.sis=c.tomadores.length?'emitir':sis[0]; if(sis.indexOf(estado.sis)<0&&estado.sis!=='lista'&&estado.sis!=='emitir') estado.sis=sis[0];
   var V=r.valores||{}, servs=V.servicos||[]; if(estado.item>=servs.length) estado.item=0;
   var ct=r.contador, wa=String(ct.whatsapp||'').replace(/\D/g,''); if(wa&&wa.length<=11)wa='55'+wa;
   var pre=estado.versao;
@@ -758,10 +1180,16 @@ function mostrar(){
     '<div class="cont"><b>Contador:</b> '+esc(ct.nome)+(ct.escritorio?' · '+esc(ct.escritorio):'')+(ct.crc?' · CRC '+esc(ct.crc):'')+'<br>'+
     (wa?'<a href="https://wa.me/'+wa+'" target="_blank" rel="noopener">WhatsApp '+esc(ct.whatsapp)+'</a>':'')+
     (ct.email?'<a href="mailto:'+esc(ct.email)+'?subject='+encodeURIComponent('Dúvida NFS-e - '+r.cliente.razao)+'">'+esc(ct.email)+'</a>':'')+'</div></div>';
-  h+='<div class="tabs">'+sis.map(function(t){return '<button class="tab'+(t===estado.sis?' on':'')+'" data-t="'+t+'">'+MOCK.nomes[t]+'</button>';}).join('')+
+  h+='<div class="tabs"><button class="tab'+(estado.sis==='emitir'?' on':'')+'" data-t="emitir">Emitir NFS-e'+(c.tomadores.length?' ('+c.tomadores.length+')':'')+'</button>'+sis.map(function(t){return '<button class="tab'+(t===estado.sis?' on':'')+'" data-t="'+t+'">'+MOCK.nomes[t]+'</button>';}).join('')+
     '<button class="tab'+(estado.sis==='lista'?' on':'')+'" data-t="lista">Todos os dados (lista)</button><span style="flex:1"></span>'+
     (c.regs.length>1?'<select id="ver" style="width:auto">'+c.regs.map(function(x,i){var k=x.id||x.preenchidoEm;return '<option value="'+esc(k)+'"'+(k===estado.versao?' selected':'')+'>'+(i===0?'Atual':'Anterior')+' · '+dataBR(x.recebidoEm||x.preenchidoEm)+'</option>';}).join('')+'</select>':'')+
     ' <button class="bt" onclick="window.print()">Imprimir</button></div>';
+  if(estado.sis==='emitir'){
+    var m0=$('#main');m0.innerHTML=h+'<div id="emitir"></div>';
+    $$('.tab',m0).forEach(function(t){t.onclick=function(){estado.sis=t.dataset.t;mostrar();};});
+    var v0=$('#ver',m0);if(v0)v0.onchange=function(){estado.versao=v0.value;mostrar();};
+    EMITIR.render($('#emitir'),ctxEmitir(c,r));return;
+  }
   h+='<p class="mini">Protocolo '+esc(r.id||'—')+' · enviado em '+dataBR(r.recebidoEm||r.preenchidoEm)+'. Clique em qualquer campo preenchido para copiar e cole no mesmo campo do sistema. Campos copiados ficam verdes.</p>';
   var obs=V.final&&V.final.obs; if(obs)h+='<div class="obs"><b>Observações do contador:</b>\n'+esc(obs)+'</div>';
   if(servs.length>1||estado.sis!=='lista') h+='<div class="chips">'+servs.map(function(x,i){return '<button class="chip'+(i===estado.item?' on':'')+'" data-i="'+i+'">Serviço '+(i+1)+(x.cTribNac?' — '+esc(x.cTribNac+(x.descTribNac?' '+x.descTribNac:'')):'')+'</button>';}).join('')+'</div>';
@@ -795,16 +1223,23 @@ function mostrar(){
   });
 }
 
+function ctxEmitir(c,r){
+  var ctx={emitente:(r&&r.cliente.cnpj)||c.emitente,razao:r?r.cliente.razao:'',reg:r,tomadores:c.tomadores,emissoes:(EXTRA.emissoes||[]).filter(function(e){return chaveCnpj(e.emitente)===c.cnpj;}),
+    linkPlanilha:EXTRA.linkPlanilha,remetente:'financeiro@42adm.com',operador:cfg.OPERADOR||'',copiar:copiar,toast:toast,api:function(a,d){return api(a,d).then(function(j){if(!j||!j.ok)throw new Error((j&&j.erro)||'Falha');return j;});}};
+  ctx.recarregar=function(){return recarregar().then(function(){ctx.emissoes=(EXTRA.emissoes||[]).filter(function(e){return chaveCnpj(e.emitente)===c.cnpj;});ctx.tomadores=(EXTRA.tomadores||[]).filter(function(t){return chaveCnpj(t.emitente)===c.cnpj;});lista();});};
+  return ctx;
+}
 /* ---------- configuração / importação ---------- */
 function abrirCfg(){
   var d=document.createElement('div');d.className='modal';
   d.innerHTML='<div class="cx"><h3 style="margin:0">Conexão com o servidor</h3><p class="mini">Fica salvo apenas neste navegador.</p>'+
     ((ONLINE||URL_FIXA)?'':'<label>URL do Apps Script (termina em /exec)</label><input id="c-url" value="'+esc(cfg.ENDPOINT&&cfg.ENDPOINT.indexOf('http')===0?cfg.ENDPOINT:'')+'">')+
     '<label>Chave da equipe (CHAVE_POP)</label><input id="c-ch" type="password" value="'+esc(cfg.CHAVE||'')+'">'+
+    '<label>Seu nome (aparece no registro das emissões)</label><input id="c-op" value="'+esc(cfg.OPERADOR||'')+'">'+
     '<div class="ac"><button class="bt" data-a="x">Cancelar</button><button class="bt" data-a="ok" style="background:var(--ac);color:#fff">Salvar e atualizar</button></div></div>';
   document.body.appendChild(d);
   $('[data-a=x]',d).onclick=function(){d.remove();};
-  $('[data-a=ok]',d).onclick=function(){if($('#c-url',d))cfg.ENDPOINT=$('#c-url',d).value.trim();cfg.CHAVE=$('#c-ch',d).value.trim();lsSet('pop42_cfg',{ENDPOINT:cfg.ENDPOINT,CHAVE:cfg.CHAVE});d.remove();atualizar();};
+  $('[data-a=ok]',d).onclick=function(){if($('#c-url',d))cfg.ENDPOINT=$('#c-url',d).value.trim();cfg.CHAVE=$('#c-ch',d).value.trim();cfg.OPERADOR=$('#c-op',d).value.trim();lsSet('pop42_cfg',{ENDPOINT:cfg.ENDPOINT,CHAVE:cfg.CHAVE,OPERADOR:cfg.OPERADOR});d.remove();atualizar();};
 }
 $('#b-cfg').onclick=abrirCfg;
 $('#b-atual').onclick=function(){atualizar();};

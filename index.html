@@ -1927,7 +1927,8 @@ function tipoRetPN(s){if(s.tipoRetPCC) return s.tipoRetPCC;var k=(s.retPis?'P':'
 function cctPN(k){if(!k)return '';var P=window.PORTAL||{cct:{}};return k+(P.cct[k]?' - '+P.cct[k]:'');}
 function pctDe(lbl,v){return v?('R$ = '+v+'% do valor de cada nota'):'';}
 function portal(v,aba){
-  var c=v.cliente||{}, e=v.empresa||{}, s=v.servico||{}, ibs=e.ibsPreencher==='Sim';
+  var c=v.cliente||{}, e=v.empresa||{}, s=v.servico||{}, ibs=e.ibsPreencher==='Sim', N=v.nota||null;
+  if(N){ s=Object.assign({},s); if(N.retISSQN)s.retISSQN=N.retISSQN; if(N.aliqISS)s.aliqISS=N.aliqISS; if(N.tomFora){s.localPrest='Brasil - outro município';s.munPrest=N.municipio;} }
   var sn=pre(e.regime,'Simples Nacional'), snISS=pre(e.regApSN,'Regime de apuração dos tributos federais e municipal pelo Simples');
   var icones={"Pessoas": "<svg viewBox=\"0 0 24 24\"><circle cx=\"8\" cy=\"8\" r=\"3.2\"/><circle cx=\"16\" cy=\"8\" r=\"3.2\"/><path d=\"M2 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5zM10 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z\"/></svg>", "Serviço": "<svg viewBox=\"0 0 24 24\"><path d=\"M21 6.5a5 5 0 0 1-6.6 4.7L6 19.6a1.9 1.9 0 0 1-2.7-2.7l8.4-8.4A5 5 0 0 1 17.5 3l-3 3 .5 3 3 .5z\"/></svg>", "Valores": "<svg viewBox=\"0 0 24 24\"><text x=\"12\" y=\"18\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" font-family=\"Arial\">$</text></svg>", "Emitir NFS-e": "<svg viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M8 8h8M8 11h8M8 14h8M8 17h5\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg>"};
   var idx=PN_ABAS.indexOf(aba);
@@ -1935,7 +1936,7 @@ function portal(v,aba){
   var h='';
   if(aba==='Pessoas'){
     h+=PS('Informações Gerais',[
-      PF('Data de Competência','',{req:1,help:1,auto:'data de cada nota',cal:1}),
+      N?PF('Data de Competência',N.dataComp,{req:1,help:1}):PF('Data de Competência','',{req:1,help:1,auto:'data de cada nota',cal:1}),
       PINFO('O Sistema Nacional da NFS-e <b>permite</b> preencher as informações de IBS/CBS na emissão de NFS-e cuja <b>data de competência seja igual ou posterior à 01/01/2026</b>.<br><b>É obrigatório</b> preencher as informações de IBS/CBS na emissão de NFS-e cuja <b>data de competência seja igual ou posterior à 01/01/2027</b>.'),
       PF('Preencher as informações IBS/CBS?',e.ibsPreencher||'',{req:1,radio:['Sim','Não']}),
       PF('Você irá emitir esta NFS-e como?','Prestador/Fornecedor',{req:1,radio:['Prestador/Fornecedor','Tomador/Adquirente','Intermediário']}),
@@ -1949,7 +1950,7 @@ function portal(v,aba){
       sn?PF('Regime de Apuração dos Tributos no Simples Nacional',e.regApSN,{req:1,sel:1}):''
     ]);
     h+=PS('Compras Governamentais',[PF('A operação se trata de uma compra governamental?','',{help:1,auto:'conforme cada nota'})]);
-    h+=PS('Tomador/Adquirente do Serviço',[PF('CPF/CNPJ · Nome/Razão Social · Endereço','',{req:1,auto:'dados do cliente de cada nota'})]);
+    h+=PS('Tomador/Adquirente do Serviço',N?[PF('Onde está localizado o estabelecimento/domicílio?','Brasil',{req:1,radio:['Brasil','Exterior','Tomador/adquirente não informado']}),PF('CPF/CNPJ',N.doc,{req:1}),PF('Nome/Razão Social',N.tomador,{ro:1}),PINFO('Ao digitar o CPF/CNPJ, o Portal busca nome e endereço. Confira se o nome confere com <b>'+esc(N.tomador)+'</b>.')]:[PF('CPF/CNPJ · Nome/Razão Social · Endereço','',{req:1,auto:'dados do cliente de cada nota'})]);
     if(ibs) h+=PS('Destinatário do Serviço',[PF('Para fins de apuração do IBS/CBS, o destinatário é o próprio adquirente?','',{help:1,auto:'conforme cada nota'})]);
     h+=PS('Intermediário do Serviço',[PF('Onde está localizado o estabelecimento/domicílio?','',{req:1,auto:'conforme cada nota (em geral: Intermediário não informado)'})]);
   }else if(aba==='Serviço'){
@@ -1973,7 +1974,7 @@ function portal(v,aba){
     sv.push(PF('Código de Situação Tributária',ibs?s.cstIbsCbs:'',{req:ibs,help:1,sel:1,ro:!ibs}));
     sv.push(PF('Código de Classificação Tributária',ibs?cctPN(s.cClassTrib):'',{req:ibs,help:1,sel:1,ro:!ibs,copy:s.cClassTrib}));
     sv.push(PF('Código indicador da operação',ibs?iopCA(s.cIndOp):'',{req:ibs,help:1,sel:1,ro:!ibs,copy:s.cIndOp}));
-    sv.push(PF('Descrição do Serviço/Fornecimento','',{req:1,auto:'texto de cada nota (preenchido pela 42 ADM)'}));
+    sv.push(N?PF('Descrição do Serviço/Fornecimento',N.descricao,{req:1,area:1}):PF('Descrição do Serviço/Fornecimento','',{req:1,auto:'texto de cada nota (preenchido pela 42 ADM)'}));
     if(exp) sv.push(PF('Modo de Prestação',s.modoPrest,{req:1,sel:1}),PF('Vínculo entre as partes no negócio',s.vincPrest,{req:1,sel:1}),PF('Moeda','',{req:1,auto:'moeda de cada nota'}),
       PF('Mecanismo de apoio/fomento utilizado pelo prestador do serviço',s.mecApoio,{req:1,sel:1}),PF('Existe vínculo da operação à movimentação temporária de bens?',s.movTempBens,{req:1,sel:1}),
       PF('Deseja compartilhar a NFS-e que será gerada a partir desta DPS com o MDIC?',s.mdic,{req:1,radio:['Sim','Não']}));
@@ -1981,11 +1982,11 @@ function portal(v,aba){
     h+=PS('Informações Complementares',[
       PF('Número do documento de responsabilidade técnica','',{auto:'quando houver'}),
       PF('Documento de referência','',{auto:'quando houver'}),
-      PF('Informações complementares',[e.obsPadrao,s.infoCompl].filter(Boolean).join('\n'),{area:1,cont:1}),
-      PF('Número do Pedido, Ordem de Compra, Ordem de Serviço ou Projeto que autorize a prestação do serviço/fornecimento em operações B2B','',{auto:'quando houver'})
+      PF('Informações complementares',[e.obsPadrao,s.infoCompl,N&&N.info].filter(Boolean).join('\n'),{area:1,cont:1}),
+      PF('Número do Pedido, Ordem de Compra, Ordem de Serviço ou Projeto que autorize a prestação do serviço/fornecimento em operações B2B',N&&N.pedido||'',N&&N.pedido?{}:{auto:'quando houver'})
     ]);
   }else if(aba==='Emitir NFS-e'){
-    var BASE=1000;
+    var BASE=N&&N.valorNum?N.valorNum:1000;
     function num(p){var n=parseFloat(String(p||'').replace(/\./g,'').replace(',','.'));return isNaN(n)?0:n;}
     function brl(v){return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
     function RV(l,v){return '<div class="pn-rv"><span>'+esc(l)+(/\?$/.test(l)?'':':')+'</span><em>'+esc(v||'-')+'</em></div>';}
@@ -1993,34 +1994,34 @@ function portal(v,aba){
     function DL(l,v){return '<div class="pn-dl"><span>'+esc(l)+'</span><i></i><b>'+esc(v)+'</b></div>';}
     var retIss=pre(s.retISSQN,'Retido'), naoTrib2=s.tribISSQN&&s.tribISSQN!=='Operação tributável';
     var issCalc=(!snISS||retIss)&&!naoTrib2&&num(s.aliqISS)>0;
-    var vIss=issCalc?BASE*num(s.aliqISS)/100:0, vIr=BASE*num(s.retIRRF)/100, vCs=BASE*(num(s.retPis)+num(s.retCofins)+num(s.retCsll))/100, vCp=BASE*num(s.retINSS)/100;
+    var vIss=issCalc?BASE*num(s.aliqISS)/100:0, vIr=N&&N.valorNum?N.irrfNum||0:BASE*num(s.retIRRF)/100, vCs=BASE*(num(s.retPis)+num(s.retCofins)+num(s.retCsll))/100, vCp=N&&N.valorNum?N.inssNum||0:BASE*num(s.retINSS)/100;
     var tot=vIr+vCs+vCp+(retIss?vIss:0);
     var codComp=s.cTribNac?(String(s.cTribNac).replace(/\D/g,'').replace(/(\d{2})(\d{2})(\d{2})/,'$1.$2.$3')+'.'+(s.cTribMun?String(s.cTribMun).replace(/\D/g,'').padStart(3,'0').slice(-3):'000')):'';
     var locP=s.localPrest==='Exterior'?(s.paisPrest||'EXTERIOR'):(pre(s.localPrest,'Brasil - outro')?s.munPrest:(pre(s.localPrest,'Brasil - município do tomador')?'MUNICÍPIO DO TOMADOR':capMun(c).toUpperCase()));
     h+=PINFO('Por favor, revise sua Declaração de Prestação de Serviço (DPS) e confira o cálculo prévio do imposto devido. Se necessário, altere as informações prestadas nos passos anteriores. Em seguida, emita a sua Nota Fiscal de Serviço Eletrônica (NFS-e).');
     h+='<div class="pn-sec"><div class="pn-st">Pessoas</div>'+
-      RB('Informações Gerais',[RV('Data de Competência','data de cada nota'),RV('Preencher as informações IBS/CBS',(e.ibsPreencher||'').toUpperCase())])+
+      RB('Informações Gerais',[RV('Data de Competência',N&&N.dataComp||'data de cada nota'),RV('Preencher as informações IBS/CBS',(e.ibsPreencher||'').toUpperCase())])+
       RB('Informações do Emitente',[RV('Você irá emitir esta NFS-e como','PRESTADOR/FORNECEDOR'),RV('CNPJ',c.cnpj),RV('Nome/Razão Social',c.razao)])+
-      RB('Tomador/Adquirente do Serviço',[RV('CNPJ · Nome · Endereço','dados do cliente de cada nota')])+
+      RB('Tomador/Adquirente do Serviço',N?[RV('CPF/CNPJ',N.doc),RV('Nome/Razão Social',N.tomador)]:[RV('CNPJ · Nome · Endereço','dados do cliente de cada nota')])+
       '<div class="pn-ed"><span class="pn-bt v">Editar Pessoas</span></div></div>';
     h+='<div class="pn-sec"><div class="pn-st">Serviço</div>'+
       RB('Serviço Prestado',[RV('Código completo do serviço',codComp),RV('Descrição do serviço',s.descTribNac),RV('Item da NBS correspondente ao serviço/fornecimento prestado',s.nbs?(s.nbs+(s.descNbs?' - '+s.descNbs:'')):''),
-        RV('Local do Fornecimento/Prestação do Serviço',locP),RV('Local de Incidência do ISSQN',naoTrib2?'-':(capMun(c).toUpperCase()||'')),RV('Descrição do Serviço/Fornecimento','texto de cada nota')])+
+        RV('Local do Fornecimento/Prestação do Serviço',locP),RV('Local de Incidência do ISSQN',naoTrib2?'-':(capMun(c).toUpperCase()||'')),RV('Descrição do Serviço/Fornecimento',N&&N.descricao||'texto de cada nota')])+
       '<div class="pn-ed"><span class="pn-bt v">Editar Serviço</span></div></div>';
     h+='<div class="pn-sec"><div class="pn-st">Valores</div>'+
-      RB('Valores do Serviço Prestado',[RV('Valor da operação/serviço prestado','valor de cada nota')])+
+      RB('Valores do Serviço Prestado',[RV('Valor da operação/serviço prestado',N&&N.valorNum?brl(BASE):'valor de cada nota')])+
       RB('ISSQN',[RV('Tributação do ISSQN sobre o serviço prestado',s.tribISSQN?({'Operação tributável':'Operação Tributável','Exportação de serviço':'Exportação de Serviço','Não incidência':'Não Incidência'}[s.tribISSQN]||s.tribISSQN):''),
         RV('Regime Especial de Tributação',e.regEspTrib),RV('A exigibilidade do recolhimento do ISSQN devido nesta operação está suspensa?',s.suspensao?(pre(s.suspensao,'Exigibilidade')?'Sim':'Não'):''),
         RV('Há retenção do ISSQN pelo Tomador ou pelo Intermediário?',s.retISSQN?(retIss?'Sim':(pre(s.retISSQN,'Depende')?'Depende do tomador':'Não')):''),RV('Este serviço prestado está amparado por algum benefício municipal?',s.beneficio)])+
       RB('Outros Tributos',[RV('Situação Tributária do PIS/COFINS/CSLL',s.cstPisCofins),RV('Descrição Contribuições Sociais PIS/COFINS/CSLL',tipoRetPN(s))])+
       '<div class="pn-ed"><span class="pn-bt v">Editar Tributação</span></div></div>';
-    h+='<div class="pn-sec pn-prev"><div class="pn-st">Prévia dos valores da NFS-e</div><p class="pn-ex">Exemplo calculado para uma nota de <b>R$ 1.000,00</b>.</p>'+
+    h+='<div class="pn-sec pn-prev"><div class="pn-st">Prévia dos valores da NFS-e</div>'+(N&&N.valorNum?'<p class="pn-ex">Valores desta nota. Confira com a prévia do Portal antes de emitir.</p>':'<p class="pn-ex">Exemplo calculado para uma nota de <b>R$ 1.000,00</b>.</p>')+''+
       '<div class="pn-rbt">ISSQN Calculado</div><div class="pn-rbox">'+DL('Serviço prestado:',brl(BASE))+DL('Base de cálculo:',issCalc?brl(BASE):'-')+DL('Alíquota aplicada:',issCalc?s.aliqISS+'%':'-')+DL('ISSQN'+(retIss?' (retido)':'')+':',issCalc?brl(vIss):'-')+'</div>'+
       '<div class="pn-rbt">Outros Tributos</div><div class="pn-rbox">'+DL('PIS - Débito Apuração Própria:',brl(0))+DL('COFINS - Débito Apuração Própria:',brl(0))+DL('Imposto de Renda Retido na Fonte (IRRF):',brl(vIr))+DL('Contribuições Sociais - Retidas:',brl(vCs))+DL('Contribuição Previdenciária - Retida:',brl(vCp))+'</div>'+
       '<div class="pn-rbt">Valor líquido da NFS-e</div><div class="pn-rbox">'+DL('Serviço prestado:',brl(BASE))+DL('Valor total de tributos retidos:',brl(tot))+DL('Valor líquido da NFS-e:',brl(BASE-tot))+'</div></div>';
   }else{
     h+=PS('Valores do Fornecimento/Serviço Prestado',[
-      PF('Valor da operação/serviço prestado','',{req:1,help:1,pre:'R$',auto:'valor de cada nota',livre:1}),
+      N&&N.valorTxt?PF('Valor da operação/serviço prestado',N.valorTxt,{req:1,help:1,pre:'R$'}):PF('Valor da operação/serviço prestado','',{req:1,help:1,pre:'R$',auto:'valor de cada nota',livre:1}),
       PF('Desconto incondicionado','',{help:1,pre:'R$',auto:'quando houver'}),
       PF('Desconto condicionado','',{help:1,pre:'R$',auto:'quando houver'})
     ]);
@@ -2056,9 +2057,9 @@ function portal(v,aba){
       PF('Situação Tributária do PIS/COFINS',s.cstPisCofins,{sel:1}),
       (s.cstPisCofins&&!/^(00|04|06) /.test(s.cstPisCofins))?PF('Alíquotas PIS / COFINS',[s.aliqPis?'PIS '+s.aliqPis+'%':'',s.aliqCofins?'COFINS '+s.aliqCofins+'%':''].filter(Boolean).join(' · '),{}):'',
       PF('Tipo de retenção do PIS/COFINS/CSLL',tipoRetPN(s),{sel:1}),
-      PF('IRRF','',{help:1,pre:'R$',auto:s.retIRRF?pctDe('IRRF',s.retIRRF):'sem retenção'}),
+      N&&N.irrfTxt?PF('IRRF',N.irrfTxt,{help:1,pre:'R$'}):PF('IRRF','',{help:1,pre:'R$',auto:s.retIRRF?pctDe('IRRF',s.retIRRF):'sem retenção'}),
       PF('Contribuições Sociais - Retidas','',{help:1,pre:'R$',auto:soc?('R$ = '+[s.retPis?s.retPis+'% PIS':'',s.retCofins?s.retCofins+'% COFINS':'',s.retCsll?s.retCsll+'% CSLL':''].filter(Boolean).join(' + ')+' do valor da nota'):'sem retenção'}),
-      PF('Contribuição Previdenciária - Retida','',{help:1,pre:'R$',auto:s.retINSS?pctDe('CP',s.retINSS):'sem retenção'})
+      N&&N.inssTxt?PF('Contribuição Previdenciária - Retida',N.inssTxt,{help:1,pre:'R$'}):PF('Contribuição Previdenciária - Retida','',{help:1,pre:'R$',auto:s.retINSS?pctDe('CP',s.retINSS):'sem retenção'})
     ]);
     var ap=s.tribAprox||'';
     var va=[PF('Selecione abaixo uma das opções disponíveis:',ap,{req:1,radio:['Preencher os valores monetários em cada NFS-e emitida','Configurar os valores percentuais correspondentes','Não informar nenhum valor estimado para os Tributos (Decreto 8.264/2014)','Informar alíquota do Simples Nacional']})];
