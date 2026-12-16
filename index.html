@@ -124,7 +124,7 @@ main.duo>.col-form{min-width:0}
 @supports (grid-template-rows:subgrid){
   .grid{row-gap:0;column-gap:14px}
   .campo{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:4px;padding-bottom:12px;align-content:start}
-  .campo>label,.campo>span:first-child{align-self:end}
+  .campo>label,.campo>span:first-child{align-self:start}
   .campo>.dica,.campo>.erro{align-self:start}
 }
 .campo>label .sis{white-space:nowrap}
@@ -365,7 +365,7 @@ window.SCHEMA={
          opcoes:['Regime de apuração dos tributos federais e municipal pelo Simples Nacional','Regime de apuração dos tributos federais pelo Simples Nacional e o ISSQN pela NFS-e conforme respectiva legislação municipal do tributo','Regime de apuração dos tributos federais e municipal pela NFS-e conforme respectivas legislações federal e municipal de cada tributo']}
       ]},
       {titulo:'IBS e CBS (Reforma Tributária)',nota:'No Portal Nacional, os campos de IBS/CBS são opcionais para competências de 2026 e obrigatórios a partir de 01/01/2027. No Conta Azul, a configuração do Simples Nacional precisa estar feita até 31/12/2026 para valer nas notas emitidas a partir de 01/01/2027.',campos:[
-        {id:'ibsPreencher',rotulo:'Preencher as informações de IBS/CBS nas notas?',tipo:'select',obrig:true,larg:'1-2',sis:AMBOS,opcoes:['Sim','Não']},
+        {id:'ibsPreencher',rotulo:'Preencher IBS/CBS nas notas?',tipo:'select',obrig:true,larg:'1-2',sis:AMBOS,opcoes:['Sim','Não']},
         {id:'ibsModoSN',rotulo:'Regime Regular do IBS/CBS?',tipo:'select',larg:'1-2',sis:CA,obrig:true,se:{campo:'regime',comeca:['Simples Nacional']},opcoes:['Não','Sim'],dica:'<b>Não</b> = Simples "puro" (IBS e CBS recolhidos no DAS). <b>Sim</b> = Simples híbrido (opção feita no Portal do Simples Nacional). Dá para conferir na Consulta Optantes da Receita.'},
         {id:'ativSN',rotulo:'Código da atividade do Simples Nacional',tipo:'select',sis:CA,obrig:true,se:{campo:'regime',comeca:['Simples Nacional']},opcoes:['7 - Prestação de serviços, cessão de direitos, de uso ou de espaço com incidência do ISS, tributados exclusivamente pelo Anexo III','8 - Prestação de serviços contábeis autorizados a pagar o ISS em valor fixo em guia do Município - Anexo III','9 - Prestação de serviços - Sujeitos ao Fator "R" - Anexo III ou V','10 - Prestação de serviços de transporte municipal rodoviário, metroviário, ferroviário e aquaviário de passageiros relacionados no subitem 16.01 da lista anexa à LC 116/2003 - Anexo III','11 - Locação de bens móveis e operações com serviços, bens imateriais e direitos, inclusive com bens imóveis, sem incidência de ISS - Anexo III','12 - Prestação de serviços da área da construção civil relacionados nos subitens 7.02 e 7.05 da lista anexa à LC 116/2003 - Anexo III','13 - Prestação de serviços da área da construção civil relacionados nos subitens 7.02 e 7.05 da lista anexa à LC 116/2003 - Anexo IV','14 - Prestação de serviços - Anexo IV','90 - Operações não tributadas'],dica:'No Conta Azul o código é único para a empresa. Deixar sem informar pode gerar rejeição das notas a partir de 01/01/2027.'},
         {id:'precoIbs',rotulo:'IBS e CBS no preço de venda (a partir de 2027)',tipo:'select',sis:CA,obrig:true,se:{ou:[{campo:'regime',em:['Lucro Presumido','Lucro Real']},{campo:'ibsModoSN',em:['Sim']}]},opcoes:['O preço de venda já inclui IBS e CBS (padrão)','Somar IBS e CBS ao preço de venda'],dica:'Já inclui: o cliente paga o preço cadastrado e os tributos são separados do preço. Somar: o cliente paga o preço + IBS e CBS.'}
