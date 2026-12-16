@@ -1101,7 +1101,7 @@ function campoHTML(f,pfx){
     case 'area':
       input='<textarea id="'+id+'" data-f="'+f.id+'" rows="'+(f.linhas||3)+'"'+ph+'></textarea>';break;
     case 'pct':
-      input='<div class="suf"><input id="'+id+'" data-f="'+f.id+'" inputmode="decimal"'+(f.ph?ph:' placeholder="0,00"')+'><span>%</span></div>';break;
+      input='<div class="suf"><input id="'+id+'" data-f="'+f.id+'" inputmode="numeric"'+(f.ph?ph:' placeholder="0,00"')+'><span>%</span></div>';break;
     default:
       var t=f.tipo==='email'?'email':(f.tipo==='tel'?'tel':'text');
       input='<input id="'+id+'" data-f="'+f.id+'" type="'+t+'"'+ph+(f.tipo==='cnpj'?' maxlength="18" autocomplete="off"':'')+(f.tipo==='tel'?' maxlength="16"':'')+(f.lista?' list="dl-'+f.lista+'" autocomplete="off"':'')+(f.auto?' readonly tabindex="-1" class="auto"':'')+'>';
@@ -1278,6 +1278,13 @@ function cnpjValido(v){
   var d1=dv(c.slice(0,12)), d2=dv(c.slice(0,12)+d1);
   return c.slice(12)===''+d1+d2;
 }
+function mascPct(v){
+  var d=String(v).replace(/\D/g,'').replace(/^0+/,'').slice(0,5);
+  if(!d) return '';
+  while(d.length<3) d='0'+d;
+  var r=d.slice(0,-2)+','+d.slice(-2);
+  return parseFloat(r.replace(',','.'))>100?'100,00':r;
+}
 function numPct(v){var s=v.replace(/\s|%/g,'').replace(',','.');if(!/^\d+(\.\d+)?$/.test(s))return NaN;return parseFloat(s);}
 function fmtPct(v){var n=numPct(v);return isNaN(n)?v:n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:4});}
 
@@ -1389,6 +1396,7 @@ function onInput(e){
     var pos=t.selectionStart, ant=t.value.length;
     if(f.tipo==='cnpj'){t.value=mascCNPJ(t.value);}
     if(f.tipo==='tel'){t.value=mascTel(t.value);}
+    if(f.tipo==='pct'){t.value=mascPct(t.value);try{t.setSelectionRange(t.value.length,t.value.length);}catch(x){} ant=t.value.length;pos=null;}
     if(f.caixa){var nv=caixa(f,t.value);if(nv!==t.value){t.value=nv;}}
     try{if(pos!=null&&t.setSelectionRange){var np=pos+(t.value.length-ant);t.setSelectionRange(np,np);}}catch(x){}
   }
