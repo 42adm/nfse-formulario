@@ -120,6 +120,14 @@ main.duo>.col-form{min-width:0}
 
 .campo.okv input{border-color:#8fb33a;background:#fbfdf5}
 .campo.okv label:after{content:' ✓ válido';color:#5f7d1a;font-weight:600;font-size:12px}
+/* alinhamento: rótulo, campo, dica e erro na mesma linha entre colunas (subgrid) */
+@supports (grid-template-rows:subgrid){
+  .grid{row-gap:0;column-gap:14px}
+  .campo{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:4px;padding-bottom:12px;align-content:start}
+  .campo>label,.campo>span:first-child{align-self:end}
+  .campo>.dica,.campo>.erro{align-self:start}
+}
+.campo>label .sis{white-space:nowrap}
 
 /* ===== simulação das telas ===== */
 .mk{border:1px solid #cfd6df;border-radius:8px;overflow:hidden;font-size:13px;background:#fff}
