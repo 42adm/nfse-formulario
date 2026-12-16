@@ -314,6 +314,72 @@ textarea.auto:not(:placeholder-shown){background:var(--vd2);border:1px solid #c5
 .pn-dl b{font-weight:400}
 @container (max-width:480px){.pn-rv{grid-template-columns:1fr;gap:0}.pn-rv span{text-align:left}}
 .pn-rv em{border:0;margin:0;padding:0;font-size:12.5px;opacity:1;font-style:italic;color:#222;text-transform:none}
+/* ===== Portal — cabeçalho e detalhes fiéis (v3) ===== */
+.pn .pn-hd{display:flex;align-items:center;gap:14px;padding:10px 16px 8px;background:linear-gradient(#fafafa,#ececec);border-top:5px solid #f2c200}
+.pn .pn-logo{font-weight:900;font-size:30px;letter-spacing:-2px;color:#5b8a4f;line-height:1;font-family:Arial,sans-serif}.pn .pn-logo span{color:#2f3f8f;font-size:24px}
+.pn-ics{display:flex;gap:16px;margin-left:auto;color:#5b8a4f;font-size:20px}.pn-ics i{font-style:normal}.pn-ics sup{color:#e07b00;font-size:11px}
+.pn-user{display:flex;align-items:center;gap:8px;color:#666;font-size:12px;font-weight:600;border-left:1px solid #ccc;padding-left:14px}.pn-user i{font-style:normal;color:#5b8a4f;font-size:18px}
+.pn-bc{display:flex;align-items:center;gap:10px;padding:4px 16px;background:#f4f4f4;border-bottom:1px solid #ddd;font-size:12px;color:#666}
+.pn-bc .pn-sim{margin-left:auto}
+.pn-tempo{background:#6b9a6b;color:#fff;padding:1px 8px;font-size:11.5px}.pn-tempo b{font-size:13px}
+.pn .pn-wiz:before{top:38px}
+.pn .pn-step{font-size:14px;color:#777;padding-top:6px}
+.pn .pn-step span{width:46px;height:46px;border:2px solid #777;color:#666}
+.pn .pn-step span svg{width:26px;height:26px;fill:currentColor}
+.pn .pn-step.on{color:#2f3f8f;font-weight:400}.pn .pn-step.on span{background:#2f3f8f;border-color:#2f3f8f;color:#fff}
+.pn .pn-step.ok span{background:#5b8a5b;border-color:#5b8a5b;color:#fff}
+.pn .pn-st{font-size:16px;color:#5b8a6a;margin:4px 0 10px}
+.pn-f label{font-size:14px;color:#333;margin-bottom:5px}
+.pn-in{min-height:42px;font-size:15px;border-color:#c8c8c8}
+.pn-in .pn-v{padding:10px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pn-in.area .pn-v{white-space:pre-wrap}
+.pn-in.sel:after{content:'';width:9px;height:9px;border-right:2px solid #5b8a5b;border-bottom:2px solid #5b8a5b;transform:rotate(45deg);top:13px;right:16px}
+.pn-in.ro{background:#e6e6e6;border-color:#e6e6e6}
+.pn-in.auto>span{padding:10px 14px}
+.pn-in.com-cal{display:flex}.pn-in.com-cal>span:first-child{flex:1}.pn-cal{background:#e9f0e9;border-left:1px solid #c8c8c8;color:#5b8a4f;padding:8px 14px!important;font-style:normal;font-size:18px}
+.pn .mk-rd{font-size:15px;color:#333;font-weight:400}.pn .mk-rd.on{font-weight:400;color:#333}
+.pn .mk-rd i{width:15px;height:15px;border:1px solid #888;border-width:1px}
+.pn .mk-rd.on i{border-color:#4f7a4f;background:radial-gradient(#4f7a4f 38%,#fff 44%)}
+.pn-rds{gap:10px;padding:4px 0}
+.pn-chk{font-size:15px}
+.pn-info{font-size:14px;line-height:1.5;padding:10px 14px}
+.pn-bt{font-size:16px;padding:9px 20px}
+@container (max-width:600px){.pn-ics,.pn-user{display:none}.pn-tempo{display:none}}
+/* ===== Conta Azul — detalhes fiéis (v3) ===== */
+.ca-f.w1{grid-column:span 1}.ca-f.w5{grid-column:span 5}
+.ca-in{min-height:36px;font-size:13px;border-color:#c4cad2}
+.ca-in .ca-v{padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ca-in.area .ca-v{white-space:pre-wrap}
+.ca-in.sel{padding-right:24px}
+.ca-in.sel:after{content:'';width:7px;height:7px;border-right:1.8px solid #333;border-bottom:1.8px solid #333;transform:rotate(45deg);top:12px;right:11px;font-size:0}
+.ca-in.ro{background:#eef0f3;color:#8a929c}
+.ca-in.auto .ca-v{font-style:italic}
+.ca-in.com-ad{padding-right:0}.ca-in.com-ad.sel{padding-right:24px}
+.ca-ad{align-self:stretch;display:flex;align-items:center;padding:0 10px;background:#eef0f3;color:#555;font-size:12px;font-weight:700;font-style:normal;border-right:1px solid #c4cad2}
+.ca-in .ca-v+.ca-ad,.ca-x+.ca-ad{border-right:0;border-left:1px solid #c4cad2}
+.ca-f label{font-size:12.5px;color:#3a4350}
+.ca-h5{grid-column:span 12;font-size:15px;font-weight:600;color:#232a33;margin:10px 0 2px}
+.ca-card h4{font-size:16px}
+.ca-passo{display:flex;align-items:center;gap:14px;font-size:14px;color:#333}
+.ca-ilu{width:46px;height:46px;border-radius:50%;background:#e8f0fe;color:#1e6fd9;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.ca-lk{color:#1e6fd9;text-decoration:underline;font-size:12.5px;cursor:default}
+.ca-tb{font-size:12.5px}
+.ca-th,.ca-tr{display:grid;grid-template-columns:2.4fr 1fr 1.2fr 1.3fr .9fr;gap:10px;align-items:center;padding:9px 12px}
+.ca-th{background:#f1f3f6;font-weight:600;color:#333}.ca-th b{color:#d33}
+.ca-tr{border-bottom:1px solid #e3e6ea}
+.ca-mu{color:#888;font-style:italic}
+.ca-pill{display:block;background:#7be07f;color:#1d4d20;border-radius:10px;text-align:center;font-style:normal;font-size:11px;font-weight:700;padding:2px 0}
+.ca-imp .ca-th,.ca-imp .ca-tr{grid-template-columns:1.5fr .9fr 1.5fr 1.1fr 1.1fr .9fr}
+.ca-imp .ca-tr{padding:8px 12px}
+.ca-imp .ca-f{grid-column:auto}
+.ca-rep{text-decoration:none;border:1px solid #d5dae1;border-radius:4px;padding:6px 4px;text-align:center;font-size:11.5px;color:#7fa7e0}
+.ca-bt2{display:inline-block;border:1px solid #9cc0ef;color:#1e6fd9;border-radius:4px;padding:3px 9px;font-size:12px;margin-top:8px;font-weight:600}
+.ca-svc .ca-mh small{font-size:12px;color:#444;margin-left:6px;text-transform:uppercase}
+.ca-mh-r{display:flex;gap:14px;align-items:center}.ca-ajuda{border:1px solid #9cc0ef;color:#1e6fd9;border-radius:4px;padding:2px 8px;font-size:12px;background:#eef5ff}
+.ca-mb1{display:block}
+.ca-nota{font-size:12px;color:#555;background:#fff8e1;border:1px solid #f0dd9c;border-radius:6px;padding:8px 10px;margin:10px 0 0}
+@container (max-width:720px){.ca-imp .ca-th{display:none}.ca-imp .ca-tr{grid-template-columns:1fr 1fr}.ca-th,.ca-tr{grid-template-columns:1fr 1fr}.ca-f.w1,.ca-f.w5{grid-column:span 6}}
+.ca-row{align-items:end}
 
 </style>
 </head>
@@ -1843,11 +1909,11 @@ var PN_ABAS=['Pessoas','Serviço','Valores','Emitir NFS-e'];
 function PF(label,v,o){ // campo no estilo do Portal
   o=o||{};
   var inner, cls='pn-in'+(o.ro?' ro':'')+(o.area?' area':'')+(o.sel?' sel':'');
-  if(o.auto!==undefined) inner='<div class="pn-in ro auto'+(o.pre?' com-pre':'')+'">'+(o.pre?'<span class="pn-ad">'+o.pre+'</span>':'')+'<span>'+esc(o.auto)+'</span></div>';
+  if(o.auto!==undefined) inner='<div class="pn-in'+(o.livre?'':' ro')+' auto'+(o.pre?' com-pre':'')+(o.cal?' com-cal':'')+'">'+(o.pre?'<span class="pn-ad">'+o.pre+'</span>':'')+'<span>'+esc(o.auto)+'</span>'+(o.cal?'<span class="pn-cal">▦</span>':'')+'</div>';
   else if(o.radio) inner='<div class="pn-rds">'+o.radio.map(function(op){return '<span class="mk-rd'+(op===v?' on':'')+'"><i></i>'+esc(op)+'</span>';}).join('')+'</div>';
   else{
     var has=v!==''&&v!=null;
-    var val='<span class="pn-v"'+(COP&&has?' data-copy="'+esc(v)+'" title="Clique para copiar"':'')+'>'+(has?esc(v):'&nbsp;')+'</span>';
+    var val='<span class="pn-v"'+(COP&&has?' data-copy="'+esc(o.copy||v)+'" title="Clique para copiar"':'')+'>'+(has?esc(v):'&nbsp;')+'</span>';
     inner='<div class="'+cls+(o.pre?' com-pre':'')+(o.suf?' com-suf':'')+(has?'':' mk-vz')+'">'+(o.pre?'<span class="pn-ad">'+o.pre+'</span>':'')+val+(o.suf?'<span class="pn-ad">'+o.suf+'</span>':'')+'</div>';
     if(o.cont) inner+='<div class="pn-cont">Total de caracteres: '+String(v||'').length+' / 2000</div>';
   }
@@ -1858,17 +1924,18 @@ function PINFO(t){return '<div class="pn-info">'+t+'</div>';}
 function capMun(c){if(!c.municipio)return '';var m=c.municipio.toLowerCase().replace(/(^|\s)(\S)/g,function(x,a,b){return a+b.toUpperCase();}).replace(/\s(Da|De|Do|Das|Dos|E)\s/g,function(x){return x.toLowerCase();});return m+(c.uf?'/'+c.uf:'');}
 var RET_PN={'---':'0 - PIS/COFINS/CSLL Não Retidos','PCL':'3 - PIS/COFINS/CSLL Retidos','PC-':'4 - PIS/COFINS Retidos, CSLL Não Retido','P--':'5 - PIS Retido, COFINS/CSLL Não Retido','-C-':'6 - COFINS Retido, PIS/CSLL Não Retido'};
 function tipoRetPN(s){if(s.tipoRetPCC) return s.tipoRetPCC;var k=(s.retPis?'P':'-')+(s.retCofins?'C':'-')+(s.retCsll?'L':'-');return RET_PN[k]||('Retidos: '+[s.retPis?'PIS':'',s.retCofins?'COFINS':'',s.retCsll?'CSLL':''].filter(Boolean).join(', ')+' (escolha a opção correspondente na lista)');}
+function cctPN(k){if(!k)return '';var P=window.PORTAL||{cct:{}};return k+(P.cct[k]?' - '+P.cct[k]:'');}
 function pctDe(lbl,v){return v?('R$ = '+v+'% do valor de cada nota'):'';}
 function portal(v,aba){
   var c=v.cliente||{}, e=v.empresa||{}, s=v.servico||{}, ibs=e.ibsPreencher==='Sim';
   var sn=pre(e.regime,'Simples Nacional'), snISS=pre(e.regApSN,'Regime de apuração dos tributos federais e municipal pelo Simples');
-  var icones={Pessoas:'&#128101;','Serviço':'&#128295;',Valores:'$','Emitir NFS-e':'&#128196;'};
+  var icones={"Pessoas": "<svg viewBox=\"0 0 24 24\"><circle cx=\"8\" cy=\"8\" r=\"3.2\"/><circle cx=\"16\" cy=\"8\" r=\"3.2\"/><path d=\"M2 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5zM10 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z\"/></svg>", "Serviço": "<svg viewBox=\"0 0 24 24\"><path d=\"M21 6.5a5 5 0 0 1-6.6 4.7L6 19.6a1.9 1.9 0 0 1-2.7-2.7l8.4-8.4A5 5 0 0 1 17.5 3l-3 3 .5 3 3 .5z\"/></svg>", "Valores": "<svg viewBox=\"0 0 24 24\"><text x=\"12\" y=\"18\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" font-family=\"Arial\">$</text></svg>", "Emitir NFS-e": "<svg viewBox=\"0 0 24 24\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M8 8h8M8 11h8M8 14h8M8 17h5\" stroke=\"currentColor\" stroke-width=\"1.4\"/></svg>"};
   var idx=PN_ABAS.indexOf(aba);
   var steps='<div class="pn-wiz">'+PN_ABAS.map(function(a,i){return '<button type="button" class="pn-step'+(a===aba?' on':(i<idx?' ok':''))+'" data-aba="'+a+'"><span>'+icones[a]+'</span>'+a+'</button>';}).join('')+'</div>';
   var h='';
   if(aba==='Pessoas'){
     h+=PS('Informações Gerais',[
-      PF('Data de Competência','',{req:1,help:1,auto:'data de cada nota'}),
+      PF('Data de Competência','',{req:1,help:1,auto:'data de cada nota',cal:1}),
       PINFO('O Sistema Nacional da NFS-e <b>permite</b> preencher as informações de IBS/CBS na emissão de NFS-e cuja <b>data de competência seja igual ou posterior à 01/01/2026</b>.<br><b>É obrigatório</b> preencher as informações de IBS/CBS na emissão de NFS-e cuja <b>data de competência seja igual ou posterior à 01/01/2027</b>.'),
       PF('Preencher as informações IBS/CBS?',e.ibsPreencher||'',{req:1,radio:['Sim','Não']}),
       PF('Você irá emitir esta NFS-e como?','Prestador/Fornecedor',{req:1,radio:['Prestador/Fornecedor','Tomador/Adquirente','Intermediário']}),
@@ -1893,7 +1960,7 @@ function portal(v,aba){
       tom?PF('Município','',{req:1,auto:'município do tomador de cada nota'}):PF('Município',mun,{req:1,sel:1})
     ]);
     var naoTrib=s.tribISSQN&&s.tribISSQN!=='Operação tributável';
-    var sv=[PF('Código de Tributação Nacional',s.cTribNac?(s.cTribNac+(s.descTribNac?' - '+s.descTribNac:'')):'',{req:1,sel:1})];
+    var sv=[PF('Código de Tributação Nacional',s.cTribNac?(s.cTribNac+(s.descTribNac?' - '+s.descTribNac:'')):'',{req:1,sel:1,copy:s.cTribNac})];
     if(s.cTribMun) sv.push(PF('Código de Tributação Municipal',s.cTribMun,{sel:1}));
     sv.push(PF('O serviço/fornecimento prestado é um caso de: imunidade, exportação de serviço ou não incidência do ISSQN?',s.tribISSQN?(naoTrib?'Sim':'Não'):'',{req:1,radio:['Não','Sim']}));
     if(naoTrib){
@@ -1901,11 +1968,11 @@ function portal(v,aba){
       if(s.tribISSQN==='Imunidade') sv.push(PF('Tipo de imunidade',s.tpImun,{req:1,sel:1}));
     }
     var exp=s.tribISSQN==='Exportação de serviço';
-    if(exp) sv.push(PF('Informe o país em que se verificou o resultado do serviço/fornecimento prestado',s.paisResult,{req:1,sel:1}));else sv.push(PF('Município de incidência do ISSQN','',{help:1,auto:'preenchido pelo sistema'}));
-    sv.push(PF('Item da NBS correspondente ao serviço/fornecimento prestado',s.nbs?(s.nbs+(s.descNbs?' - '+s.descNbs:'')):'',{req:1,help:1,sel:1}));
+    if(exp) sv.push(PF('Informe o país em que se verificou o resultado do serviço/fornecimento prestado',s.paisResult,{req:1,sel:1}));else if(!naoTrib) sv.push(PF('Município de incidência do ISSQN',tom?'':mun,tom?{help:1,auto:'município do tomador de cada nota'}:{help:1,ro:1}));
+    sv.push(PF('Item da NBS correspondente ao serviço/fornecimento prestado',s.nbs?(s.nbs+(s.descNbs?' - '+s.descNbs:'')):'',{req:1,help:1,sel:1,copy:s.nbs}));
     sv.push(PF('Código de Situação Tributária',ibs?s.cstIbsCbs:'',{req:ibs,help:1,sel:1,ro:!ibs}));
-    sv.push(PF('Código de Classificação Tributária',ibs?s.cClassTrib:'',{req:ibs,help:1,sel:1,ro:!ibs}));
-    sv.push(PF('Código indicador da operação',ibs?s.cIndOp:'',{help:1,sel:1,ro:!ibs}));
+    sv.push(PF('Código de Classificação Tributária',ibs?cctPN(s.cClassTrib):'',{req:ibs,help:1,sel:1,ro:!ibs,copy:s.cClassTrib}));
+    sv.push(PF('Código indicador da operação',ibs?iopCA(s.cIndOp):'',{req:ibs,help:1,sel:1,ro:!ibs,copy:s.cIndOp}));
     sv.push(PF('Descrição do Serviço/Fornecimento','',{req:1,auto:'texto de cada nota (preenchido pela 42 ADM)'}));
     if(exp) sv.push(PF('Modo de Prestação',s.modoPrest,{req:1,sel:1}),PF('Vínculo entre as partes no negócio',s.vincPrest,{req:1,sel:1}),PF('Moeda','',{req:1,auto:'moeda de cada nota'}),
       PF('Mecanismo de apoio/fomento utilizado pelo prestador do serviço',s.mecApoio,{req:1,sel:1}),PF('Existe vínculo da operação à movimentação temporária de bens?',s.movTempBens,{req:1,sel:1}),
@@ -1953,7 +2020,7 @@ function portal(v,aba){
       '<div class="pn-rbt">Valor líquido da NFS-e</div><div class="pn-rbox">'+DL('Serviço prestado:',brl(BASE))+DL('Valor total de tributos retidos:',brl(tot))+DL('Valor líquido da NFS-e:',brl(BASE-tot))+'</div></div>';
   }else{
     h+=PS('Valores do Fornecimento/Serviço Prestado',[
-      PF('Valor da operação/serviço prestado','',{req:1,help:1,pre:'R$',auto:'valor de cada nota'}),
+      PF('Valor da operação/serviço prestado','',{req:1,help:1,pre:'R$',auto:'valor de cada nota',livre:1}),
       PF('Desconto incondicionado','',{help:1,pre:'R$',auto:'quando houver'}),
       PF('Desconto condicionado','',{help:1,pre:'R$',auto:'quando houver'})
     ]);
@@ -1961,7 +2028,7 @@ function portal(v,aba){
     var susp=pre(s.suspensao,'Exigibilidade'), ret=pre(s.retISSQN,'Retido');
     var iss=[
       PF('Tributação do ISSQN sobre o serviço prestado',s.tribISSQN?({'Operação tributável':'Operação Tributável','Exportação de serviço':'Exportação de Serviço','Não incidência':'Não Incidência'}[s.tribISSQN]||s.tribISSQN):'',{ro:1,sel:1}),
-      PF('Regime Especial de Tributação',e.regEspTrib,{req:1,help:1,sel:1,ro:snISS})
+      PF('Regime Especial de Tributação',e.regEspTrib,{req:1,help:1,sel:1})
     ];
     if(s.tribISSQN==='Operação tributável'){
       iss.push(PF('A exigibilidade do recolhimento do ISSQN devido nesta operação está suspensa?',s.suspensao?(susp?'Sim':'Não'):'',{req:1,sep:1,radio:['Não','Sim']}));
@@ -2001,28 +2068,30 @@ function portal(v,aba){
     h+=PS('Valor Aproximado dos Tributos',va);
   }
   var nav='<div class="pn-nav">'+(idx>0?'<button type="button" class="pn-bt v" data-aba="'+PN_ABAS[idx-1]+'">&lsaquo; Voltar</button>':'<span></span>')+(idx<3?'<button type="button" class="pn-bt a" data-aba="'+PN_ABAS[idx+1]+'">Avançar &rsaquo;</button>':'<span class="pn-bt a dis">Emitir NFS-e &rsaquo;</span>')+'</div>';
-  return '<div class="mk pn"><div class="pn-top"><span class="pn-logo">NFS<span>e</span></span><span class="pn-tt">Emissão Completa :: '+aba+'</span><em class="pn-sim">simulação para conferência</em></div>'+
-    '<div class="pn-emp">'+esc(c.razao||'EMPRESA DO CLIENTE')+' · CNPJ '+esc(c.cnpj||'—')+'</div>'+steps+'<div class="pn-body">'+h+nav+'</div></div>';
+  var bc={Pessoas:'Pessoas','Serviço':'Serviço',Valores:'Tributação','Emitir NFS-e':'Emitir NFS-e'}[aba]||aba;
+  return '<div class="mk pn"><div class="pn-hd"><span class="pn-logo">NFS<span>e</span></span><span class="pn-ics"><i>⌂</i><i>▤<sup>+</sup></i><i>▤</i></span><span class="pn-user"><i>◯</i>CNPJ: '+esc(c.cnpj||'00.000.000/0000-00')+'</span></div>'+
+    '<div class="pn-bc"><span>⌂ Home :: Emissão Completa :: '+esc(bc)+'</span><em class="pn-sim">simulação para conferência</em><span class="pn-tempo">Tempo restante da sessão: <b>15:00</b></span></div>'+
+    steps+'<div class="pn-body">'+h+nav+'</div></div>';
 }
 
 /* ---- Conta Azul (segue a janela "Configurações de emissão de NFS-e") ---- */
-var CA_ABAS=['Configurações de NFS-e','Cadastro do serviço','Impostos federais'];
+var CA_ABAS=['Configurações de NFS-e','Cadastro do serviço'];
 var CA_REGAP={'Regime de apuração dos tributos federais e municipal pelo Simples Nacional':'Regime de apuração dos tributos federais e municipais pelo Simples Nacional',
  'Regime de apuração dos tributos federais pelo Simples Nacional e o ISSQN pela NFS-e conforme respectiva legislação municipal do tributo':'Regime de apuração dos tributos federais pelo SN e ISSQN fora do SN conforme legislação municipal',
  'Regime de apuração dos tributos federais e municipal pela NFS-e conforme respectivas legislações federal e municipal de cada tributo':'Regime de apuração dos tributos federais e municipais fora do SN conforme legislações federal e municipal'};
 var CA_NAT={'Operação tributável':'Operação tributável','Imunidade':'Imunidade','Exportação de serviço':'Exportação de serviço','Não incidência':'Não Incidência'};
 function CF(label,v,o){ // campo no estilo Conta Azul
   o=o||{};
-  var inner;
-  if(o.auto!==undefined) inner='<div class="ca-in auto">'+esc(o.auto)+'</div>';
+  var inner, ad=function(t){return '<span class="ca-ad">'+t+'</span>';};
+  if(o.auto!==undefined) inner='<div class="ca-in auto'+(o.sel?' sel':'')+(o.pre?' com-ad':'')+'">'+(o.pre?ad(o.pre):'')+'<span class="ca-v">'+esc(o.auto)+'</span></div>';
   else if(o.toggle!==undefined) inner='<div class="ca-tg'+(o.toggle?' on':'')+'"><i>✓</i></div>';
   else if(o.radio) inner='<div class="ca-rds">'+o.radio.map(function(op){return '<span class="mk-rd'+(op===v?' on':'')+'"><i></i>'+esc(op)+'</span>';}).join('')+'</div>';
   else if(o.texto) inner='<div class="ca-txt">'+esc(v||'')+(o.nota?'<small>'+esc(o.nota)+'</small>':'')+'</div>';
   else{
     var has=v!==''&&v!=null;
-    inner='<div class="ca-in'+(o.sel?' sel':'')+(o.area?' area':'')+(has?'':' mk-vz')+'"><span class="ca-v"'+(COP&&has?' data-copy="'+esc(o.copy||v)+'" title="Clique para copiar"':'')+'>'+(has?esc(v):(o.sel?'<em>Selecione uma opção</em>':'&nbsp;'))+'</span>'+(o.sel&&has?'<i class="ca-x">✕</i>':'')+'</div>';
+    inner='<div class="ca-in'+(o.sel?' sel':'')+(o.area?' area':'')+(o.ro?' ro':'')+((o.pre||o.suf)?' com-ad':'')+(has?'':' mk-vz')+'">'+(o.pre?ad(o.pre):'')+'<span class="ca-v"'+(COP&&has?' data-copy="'+esc(o.copy||v)+'" title="Clique para copiar"':'')+'>'+(has?esc(v):(o.sel&&!o.ro?'<em>Selecione uma opção</em>':'&nbsp;'))+'</span>'+(o.sel&&has&&!o.ro&&!o.nox?'<i class="ca-x">✕</i>':'')+(o.suf?ad(o.suf):'')+'</div>';
   }
-  return '<div class="ca-f w'+(o.w||12)+'"><label>'+esc(label)+(o.req?' <b>*</b>':'')+(o.help?' <i class="ca-q">?</i>':'')+(o.novo?' <span class="ca-novo">Novo</span>':'')+'</label>'+inner+'</div>';
+  return '<div class="ca-f w'+(o.w||12)+'">'+(label?'<label>'+esc(label)+(o.req?' <b>*</b>':'')+(o.help?' <i class="ca-q">?</i>':'')+(o.novo?' <span class="ca-novo">Novo</span>':'')+'</label>':'')+inner+'</div>';
 }
 function CC(t,html,id){return '<div class="ca-card"'+(id?' id="'+id+'"':'')+'><h4>'+esc(t)+'</h4><hr>'+html+'</div>';}
 function contaAzul(v,aba){
@@ -2032,7 +2101,10 @@ function contaAzul(v,aba){
   var h='';
   if(aba==='Configurações de NFS-e'){
     var cards='';
-    cards+=CC('Configuração do Certificado Digital','<p class="ca-p">Para emitir NFS-e pela Conta Azul para a sua cidade é obrigatório importar um Certificado Digital.</p>'+CF('Certificado','',{auto:'certificado digital do cliente (e-CNPJ A1)'}));
+    var cid=capMun(c).replace(/\/.*/,'')||'Sua cidade';
+    cards+='<div class="ca-card ca-passo"><span class="ca-ilu">?</span><div><b>'+esc(cid)+': Passo a passo para configurar a emissão de NFS-e</b><br><span class="ca-lk">Artigo: Como configurar para emitir sua NFS-e na cidade de '+esc(cid)+' pela Conta Azul ↗</span></div></div>';
+    cards+=CC('Configuração do Certificado Digital','<p class="ca-p">Para emitir NFS-e pela Conta Azul para a sua cidade é obrigatório importar um Certificado Digital. Sem um certificado digital não será possível integrar com a sua Prefeitura.</p>'+
+      '<div class="ca-tb"><div class="ca-th"><span>Configurar</span><span>Tipo</span><span>Vencimento</span><span>Status</span><span></span></div><div class="ca-tr"><span>Importar certificado digital (Modelo A1 e-CNPJ)</span><span>e-CNPJ</span><span class="ca-mu">do certificado</span><span><i class="ca-pill">Válido</i></span><span class="ca-lk">Configurar</span></div></div>');
     cards+=CC('Informações para emissão da NFS-e','<p class="ca-p">Utilizaremos estas informações para comunicação com a prefeitura da sua cidade, e assim, emitir sua nota fiscal.</p><div class="ca-row">'+
       CF('Inscrição Municipal',c.im,{req:1,help:1,w:3})+CF('Último RPS/DPS','',{req:1,help:1,w:3,auto:'42 ADM'})+CF('Série do RPS/DPS','',{req:1,help:1,w:3,auto:'42 ADM'})+CF('Emitir NFS-e no Padrão Nacional','',{help:1,w:3,toggle:true})+
       CF('Regime especial de tributação',e.regEspTrib,{help:1,w:6,sel:1})+CF('Natureza de operação padrão',CA_NAT[s.tribISSQN]||'',{help:1,w:6,sel:1})+
@@ -2054,33 +2126,32 @@ function contaAzul(v,aba){
     var nav=['Configuração do Certificado Digital','Informações para emissão da NFS-e'].concat(sn?['IBS/CBS - Simples Nacional']:[]).concat(normal||hib?['IBS e CBS no preço de venda']:[]);
     h='<div class="ca-modal"><div class="ca-mh"><span>Configurações de emissão de NFS-e</span><i>✕</i></div><div class="ca-mb"><div class="ca-main">'+cards+'</div><div class="ca-nav">'+nav.map(function(n,i){return '<div class="'+(i===0?'on':'')+'">'+esc(n)+'</div>';}).join('')+'</div></div><div class="ca-mf"><span class="ca-bt c">Cancelar</span><span class="ca-bt s">Salvar</span></div></div>';
   }else if(aba==='Cadastro do serviço'){
-    var sub='<div class="ca-sub"><span>Informações do serviço</span><span>Dados fiscais</span><span>Impostos municipais</span></div>';
-    var cards2=CC('Informações do serviço','<div class="ca-row">'+CF('Nome do serviço','',{req:1,help:1,w:6,auto:'cadastrado pela 42 ADM'})+CF('Código interno','',{w:3})+CF('Tipo','Prestado',{req:1,w:3,sel:1})+
-      CF('Centro de custo','',{help:1,w:4,auto:'definido pela 42 ADM'})+CF('Valor de venda','',{w:4,auto:'R$ definido pela 42 ADM'})+CF('Valor de custo','',{w:4,auto:'R$'})+'</div>');
+    var sub='';
+    var cards2=CC('Informações do serviço','<div class="ca-row">'+CF('Nome do serviço','',{req:1,help:1,w:5,auto:'cadastrado pela 42 ADM'})+CF('Código interno','',{w:3})+CF('Tipo','Prestado',{req:1,w:3,sel:1})+CF('Serviço ativo','',{w:1,toggle:true})+
+      CF('Centro de custo','',{help:1,w:4,sel:1,auto:'definido pela 42 ADM'})+CF('Valor de venda','',{w:4,pre:'R$',auto:'definido pela 42 ADM'})+CF('Valor de custo','',{w:4,pre:'R$',auto:''})+'</div>');
     var semCnae=!s.cnae, imun=s.tribISSQN==='Imunidade';
     var df='<p class="ca-p">Consulte os dados abaixo com seu contador, ou valide em uma nota fiscal emitida com este serviço na sua prefeitura.</p>'+
       '<div class="ca-chk'+(semCnae?' on':'')+'"><i>'+(semCnae?'✓':'')+'</i>Utilizar o CNAE principal - Dados Empresa</div><div class="ca-row">'+
-      (semCnae?CF('CNAE principal','',{w:6,auto:'CNAE principal do cadastro da empresa'}):CF('CNAE secundário',s.cnae+(s.descCnae?' - '+s.descCnae:''),{help:1,w:6,sel:1,copy:s.cnae}))+
+      (semCnae?CF('CNAE principal','',{w:6,sel:1,auto:'CNAE principal do cadastro da empresa'}):CF('CNAE secundário',s.cnae+(s.descCnae?' - '+s.descCnae:''),{help:1,w:6,sel:1,copy:s.cnae}))+
       CF('Natureza de operação',CA_NAT[s.tribISSQN]||'',{w:6,sel:1})+
       (imun?CF('Tipo de imunidade',s.tpImun,{req:1,w:6,sel:1}):'')+
       CF('Código de serviço municipal',s.cTribNac?(String(s.cTribNac).replace(/\D/g,'')+(s.descTribNac?' | '+s.descTribNac:'')):'',{help:1,w:3,sel:1,copy:String(s.cTribNac||'').replace(/\D/g,'')})+
       CF('Código NBS (Nomenclatura Brasileira de Serviços)',s.nbs?(nbsCA(s.nbs)+(s.descNbs?' - '+s.descNbs:'')):'',{help:1,w:3,sel:1,copy:s.nbs})+
       CF('Código complementar municipal',s.cTribMun,{help:1,w:3})+CF('Identificador do benefício municipal',s.beneficio==='Sim'?s.beneficioDet:'',{help:1,w:3})+
-      CF('Código de Lei Complementar 116',lc116(s.cTribNac)?(lc116(s.cTribNac)+' - preenchido pelo código municipal'):'',{help:1,w:3,auto:lc116(s.cTribNac)?lc116(s.cTribNac)+' (automático)':'automático'});
-    if(sn) df+='<div class="ca-subt">IBS/CBS - Simples Nacional</div>'+CF('Código da atividade do Simples Nacional',(!s.ativSNServ||pre(s.ativSNServ,'Usar'))?'Usar padrão das configurações':s.ativSNServ,{help:1,sel:1});
-    if(ibs) df+='<div class="ca-subt">Reforma Tributária – IBS/CBS</div>'+CF('Código de Classificação Tributária',cctCA(s.cClassTrib),{help:1,w:6,sel:1,copy:s.cClassTrib});
+      CF('Código de Lei Complementar 116',lc116(s.cTribNac)?(lc116(s.cTribNac)+(s.descTribNac?' - '+s.descTribNac:'')):'',{help:1,w:3,sel:1,ro:1});
+    if(sn) df+='<div class="ca-h5">IBS/CBS - Simples Nacional</div>'+CF('Código da atividade do Simples Nacional',(!s.ativSNServ||pre(s.ativSNServ,'Usar'))?'Usar padrão das configurações':s.ativSNServ,{help:1,sel:1});
+    if(ibs) df+='<div class="ca-h5">Reforma Tributária – IBS/CBS</div>'+CF('Código de Classificação Tributária',cctCA(s.cClassTrib),{help:1,w:6,sel:1,copy:s.cClassTrib});
     cards2+=CC('Dados fiscais',df+'</div>');
     var loc=s.localPrest?(pre(s.localPrest,'Brasil - mesmo')?capMun(c):(s.munPrest||s.localPrest)):'';
-    cards2+=CC('Impostos municipais','<p class="ca-p">Informe nos campos abaixo as alíquotas devidas aos municípios onde o serviço está sendo prestado.</p><div class="ca-row">'+
-      CF('Local de prestação do serviço',loc,{req:1,w:3,sel:1})+CF('ISS retido',issRetCA(s.retISSQN),{req:1,w:2,sel:1})+
-      CF('Responsável pelo recolhimento do ISS',respISS(s.retISSQN),{req:1,w:3,sel:1})+CF('ISS',pct(s.aliqISS)?pct(s.aliqISS)+' %':'',{req:1,w:2,copy:pct(s.aliqISS)})+CF('INSS',pct(s.retINSS)?pct(s.retINSS)+' %':'',{w:2,copy:pct(s.retINSS)})+'</div>'+
+    cards2+=CC('Impostos municipais','<p class="ca-p">Informe nos campos abaixo as alíquotas devidas aos municípios onde o serviço está sendo prestado.</p>'+
+      '<div class="ca-tb ca-imp"><div class="ca-th"><span>Local de prestação do serviço <b>*</b></span><span>ISS retido <b>*</b></span><span>Responsável pelo recolhimento do ISS <b>*</b></span><span>ISS <b>*</b></span><span>INSS</span><span></span></div>'+
+      '<div class="ca-tr">'+CF('',loc,{sel:1,nox:1})+CF('',issRetCA(s.retISSQN),{sel:1,nox:1})+CF('',respISS(s.retISSQN),{sel:1,ro:1})+CF('',pct(s.aliqISS),{suf:'%',copy:pct(s.aliqISS)})+CF('',pct(s.retINSS),{suf:'%',copy:pct(s.retINSS)})+'<span class="ca-lk ca-rep">Replicar impostos</span></div></div>'+
+      '<span class="ca-bt2">+ Nova cidade</span>'+
       (pre(s.retISSQN,'Retido pelo intermediário')?'<p class="ca-p"><b>Atenção:</b> o Conta Azul não tem a opção "intermediário": com ISS retido o responsável fica sempre "Meu cliente (Tomador)".</p>':'')+
       (pre(s.retISSQN,'Depende')?'<p class="ca-p"><b>Atenção:</b> no Conta Azul a retenção é fixa por serviço e cidade. Para tomadores diferentes, cadastre serviços separados ou use "+ Nova cidade".</p>':''));
-    h='<div class="ca-page">'+sub+cards2+'</div>';
-  }else{
-    h='<div class="ca-page">'+CC('Retenção de PIS, Cofins e CSLL','<div class="ca-row">'+CF('Alíquotas',retCA(s),{})+CF('Quando reter',s.regraRet,{area:1})+'</div>')+
-      CC('Retenção de IRRF','<div class="ca-row">'+CF('Alíquota IR (%)',pct(s.retIRRF),{w:6})+'</div>')+
-      '<p class="ca-p">Notas emitidas até 31/12/2026 mantêm a retenção configurada. Para 2027, confirme com o contador se PIS e Cofins continuam sendo retidos.</p></div>';
+    var fed=[s.retIRRF?'IRRF '+pct(s.retIRRF)+'%':'',s.retPis?'PIS '+pct(s.retPis)+'%':'',s.retCofins?'COFINS '+pct(s.retCofins)+'%':'',s.retCsll?'CSLL '+pct(s.retCsll)+'%':''].filter(Boolean).join(' · ');
+    h='<div class="ca-modal ca-svc"><div class="ca-mh"><span>Editar serviço <small>nome definido pela 42 ADM</small></span><span class="ca-mh-r"><span class="ca-ajuda">? Ajuda</span><i>✕</i></span></div><div class="ca-mb ca-mb1"><div class="ca-main">'+cards2+'</div></div><div class="ca-mf"><span class="ca-bt c">Fechar</span><span class="ca-bt s">Salvar ▾</span></div></div>'+
+      (fed?'<p class="ca-nota">O cadastro do serviço no Conta Azul não tem campos de retenção federal. Retenções informadas pelo contador: '+esc(fed)+'.</p>':'');
   }
   return '<div class="mk ca"><div class="ca-top"><b>conta azul</b><span>Notas fiscais · Configurações</span><em class="pn-sim">simulação para conferência</em></div>'+tabs+'<div class="ca-body">'+h+'</div></div>';
 }
