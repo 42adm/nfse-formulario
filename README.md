@@ -5,10 +5,10 @@ Formulário para os contadores dos clientes da 42 ADM informarem, uma única vez
 ## Como funciona
 - `index.html` é a página publicada pelo GitHub Pages: um arquivo só, sem dependências.
 - Quando o contador confirma, os dados vão para um **Google Apps Script** da 42 ADM, que grava tudo numa planilha e envia um PDF para juliano@42adm.com.
-- O **POP interno** fica em outro repositório e lê os mesmos dados nesse script, protegido pela chave da equipe.
+- O **POP interno** da equipe fica em `pop/` (https://42adm.github.io/nfse-formulario/pop/). Ele é gerado junto com o formulário, então toda mudança no formulário já sai no POP. Os dados só aparecem com a chave da equipe.
 
 ## Configuração
-No topo do `index.html`, troque:
+No topo do `index.html` e do `pop/index.html`, troque:
 
 ```js
 ENDPOINT: 'COLE_AQUI_A_URL_DO_APPS_SCRIPT'

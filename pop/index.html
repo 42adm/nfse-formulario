@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="icon" href="data:image/png;base64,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">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POP · Emissão de NFS-e · 42 ADM</title>
+<script>
+/* ===== CONFIGURAÇÃO (uso interno) — opcional: deixe em branco e informe pela engrenagem ===== */
+window.POP_CONFIG = window.POP_CONFIG || {
+  ENDPOINT: 'COLE_AQUI_A_URL_DO_APPS_SCRIPT',
+  CHAVE: ''   // a mesma CHAVE_POP do Apps Script. Se ficar vazio, cada operador digita uma vez na engrenagem.
+};
+</script>
+<style>
+/* ===== simulação das telas ===== */
+.mk{border:1px solid #cfd6df;border-radius:8px;overflow:hidden;font-size:13px;background:#fff}
+.mk-body{padding:10px 12px 14px}
+.mk-sec{margin-top:10px}
+.mk-st{font-weight:700;font-size:13.5px;padding:6px 0;border-bottom:1px solid #e3e7ec;margin-bottom:6px}
+.mk-row{display:grid;grid-template-columns:repeat(12,1fr);gap:6px 10px}
+.mk-f{grid-column:span 12;min-width:0}
+.mk-f.w4{grid-column:span 4}.mk-f.w6{grid-column:span 6}.mk-f.w8{grid-column:span 8}
+.mk-f label{display:block;font-size:11.5px;font-weight:600;color:#333;margin-bottom:2px}
+.mk-f label b{color:#d0021b}
+.mk-in{border:1px solid #c9cfd6;border-radius:4px;padding:6px 8px;min-height:31px;background:#fff;white-space:pre-wrap;word-break:break-word;font-size:12.5px}
+.mk-in.sel{padding-right:22px;position:relative}
+.mk-in.sel:after{content:'▾';position:absolute;right:7px;top:6px;color:#777}
+.mk-in.area{min-height:46px}
+.mk-in.mk-vz{background:#fbfcfd}
+.mk-in.auto{background:#f1f3f5;color:#8a949e;font-style:italic;border-style:dashed}
+.mk-in[data-copy]{cursor:copy}
+.mk-in[data-copy]:hover{outline:2px solid #7fb2e5}
+.mk-in.copiado{background:#e7f5ee;border-color:#7cc8a0}
+.mk-radios{display:flex;flex-wrap:wrap;gap:4px 12px;padding:3px 0}
+.mk-rd{display:inline-flex;align-items:center;gap:5px;color:#555;font-size:12.5px}
+.mk-rd i{width:13px;height:13px;border:2px solid #9aa3ad;border-radius:50%;display:inline-block}
+.mk-rd.on{color:#111;font-weight:600}.mk-rd.on i{border-color:#344389;background:radial-gradient(#344389 40%,#fff 45%)}
+.mk-tg{display:inline-flex;align-items:center;gap:8px;color:#555}
+.mk-tg i{width:30px;height:16px;border-radius:9px;background:#c9cfd6;position:relative}
+.mk-tg i:after{content:'';position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:.15s}
+.mk-tg.on i{background:#0b62b5}.mk-tg.on i:after{left:16px}
+.mk-sub{grid-column:span 12;font-weight:700;font-size:12px;color:#0b62b5;margin-top:6px}
+/* Portal */
+.pn-top{background:#344389;color:#fff;padding:7px 12px;display:flex;gap:8px;align-items:baseline}
+.pn-top b{font-size:15px;letter-spacing:.5px}.pn-top span{opacity:.85;font-size:12px}
+.mk em{margin-left:auto;font-size:10px;opacity:.75;font-style:normal;border:1px solid currentColor;border-radius:3px;padding:0 4px}
+.pn-emp{background:#eef0f7;color:#344389;font-size:11.5px;padding:4px 12px;font-weight:600}
+.pn-wiz{display:flex;align-items:center;padding:10px 8px 6px;gap:4px}
+.pn-ln{flex:1;height:2px;background:#d6d9e0}
+.pn-step{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;font-size:11px;color:#8a8f99;cursor:pointer;padding:0 2px}
+.pn-step span{width:28px;height:28px;border-radius:50%;border:2px solid #b8bdc7;display:grid;place-items:center;font-weight:700;background:#fff}
+.pn-step.on{color:#344389;font-weight:700}.pn-step.on span{background:#344389;border-color:#344389;color:#fff}
+.pn-step[disabled]{cursor:default;opacity:.6}
+.pn .mk-st{color:#344389;text-transform:none}
+/* Conta Azul */
+.ca{background:#f5f7fa}
+.ca-top{background:#fff;border-bottom:1px solid #e1e6ec;padding:8px 12px;display:flex;gap:10px;align-items:baseline;color:#0b62b5}
+.ca-top b{font-size:15px;font-weight:800;letter-spacing:-.2px}.ca-top span{color:#6b7785;font-size:12px}
+.ca-tabs{display:flex;gap:2px;background:#fff;padding:0 8px;border-bottom:1px solid #e1e6ec}
+.ca-tab{background:none;border:0;border-bottom:3px solid transparent;padding:8px 8px;font-size:12px;color:#6b7785;cursor:pointer;border-radius:0}
+.ca-tab.on{color:#0b62b5;border-bottom-color:#0b62b5;font-weight:700}
+.ca .mk-sec.ca-card{background:#fff;border:1px solid #e1e6ec;border-radius:8px;padding:8px 10px 12px}
+.ca .mk-st{border:0;color:#1d2b3a;font-size:13px}
+.ca .mk-in{border-radius:6px;border-color:#cdd5df}
+.ca-help{grid-column:span 12;color:#6b7785;font-size:11.5px;margin:0 0 4px}
+.ca-sub{display:flex;gap:14px;font-size:12px;color:#6b7785;margin-top:6px;border-bottom:1px solid #e1e6ec}
+.ca-sub span{padding:4px 0}.ca-sub .on{color:#0b62b5;border-bottom:2px solid #0b62b5;font-weight:600}
+/* ===== Portal Nacional — fiel às telas ===== */
+.mk.pn{background:#fff;font-family:Roboto,"Segoe UI",Arial,sans-serif;color:#333}
+.pn .pn-top{background:#f3f3f3;color:#555;border-top:4px solid #f2c200;border-bottom:1px solid #ddd;padding:8px 12px;display:flex;align-items:center;gap:10px}
+.pn-logo{font-weight:900;font-size:20px;letter-spacing:-1px;color:#5b8f3a}.pn-logo span{color:#2f3f8f}
+.pn-tt{font-size:11.5px;color:#666}
+.pn-sim{margin-left:auto;font-size:10px;font-style:normal;border:1px solid #999;border-radius:3px;padding:0 4px;color:#777}
+.pn .pn-emp{background:#fff;color:#5b8f3a;border-bottom:1px solid #eee}
+.pn .pn-wiz{display:flex;justify-content:space-between;padding:12px 10px 8px;position:relative}
+.pn .pn-wiz:before{content:'';position:absolute;left:12%;right:12%;top:30px;height:2px;background:#ddd}
+.pn .pn-step{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;font-size:12.5px;color:#888;cursor:pointer}
+.pn .pn-step span{width:38px;height:38px;border-radius:50%;border:2px solid #9a9a9a;background:#fff;display:grid;place-items:center;font-size:16px;color:#666;font-weight:700}
+.pn .pn-step.on{color:#2f3f8f}.pn .pn-step.on span{background:#2f3f8f;border-color:#2f3f8f;color:#fff}
+.pn .pn-step.ok{color:#666}.pn .pn-step.ok span{background:#5f8f5f;border-color:#5f8f5f;color:#fff}
+.pn .pn-step[disabled]{cursor:default}
+.pn-body{padding:0 10px 12px}
+.pn-sec{background:#f7f7f7;border-top:1px solid #e3e3e3;padding:10px 12px 12px;margin-top:10px}
+.pn-st{color:#5f8a6a;text-transform:uppercase;font-size:14.5px;margin:2px 0 8px;letter-spacing:.2px}
+.pn-f{margin-top:8px}.pn-f.sep{border-top:1px solid #e3e3e3;padding-top:10px;margin-top:12px}
+.pn-f label{display:block;font-size:12.5px;color:#333;margin-bottom:3px;font-weight:400}
+.pn-f label b{color:#d33}
+.pn-q{display:inline-grid;place-items:center;width:12px;height:12px;border-radius:50%;background:#9ab;color:#fff;font-size:9px;font-style:normal;vertical-align:1px}
+.pn-in{display:flex;align-items:stretch;background:#fff;border:1px solid #ccc;border-radius:2px;min-height:34px;font-size:13px;position:relative}
+.pn-in .pn-v{flex:1;padding:7px 10px;white-space:pre-wrap;word-break:break-word}
+.pn-in.sel .pn-v{padding-right:26px}.pn-in.sel:after{content:'⌄';position:absolute;right:10px;top:4px;color:#777;font-size:15px}
+.pn-in.ro{background:#e8e8e8;border-color:#e8e8e8}
+.pn-in.area .pn-v{min-height:60px}
+.pn-in.auto{color:#8a8a8a;font-style:italic;border-style:dashed;border-color:#ccc}
+.pn-in.auto>span:last-child{padding:7px 10px}
+.pn-ad{background:#eee;border-right:1px solid #ccc;padding:7px 9px;font-size:11px;color:#666;font-style:normal;display:flex;align-items:center}
+.pn-in .pn-v+.pn-ad{border-right:0;border-left:1px solid #ccc}
+.pn-in.com-suf .pn-v{text-align:right}
+.pn-v[data-copy]{cursor:copy}.pn-v[data-copy]:hover{background:#eef4ff}
+.pn-v.copiado{background:#eaf5e3}
+.pn-cont{text-align:right;font-size:11px;color:#777;margin-top:2px}
+.pn-rds{display:flex;flex-direction:column;gap:5px;padding:2px 0}
+.pn .mk-rd{font-size:13px}.pn .mk-rd.on i{border-color:#555;background:radial-gradient(#555 38%,#fff 44%)}
+.pn-chk{margin-top:12px;font-size:13px;display:flex;align-items:center;gap:7px}.pn-chk i{width:13px;height:13px;border:1px solid #777;border-radius:2px;display:inline-block}
+.pn-info{background:#e8f3fc;border-left:4px solid #5aa0d8;padding:8px 10px;font-size:12px;color:#333;margin-top:10px}
+.pn-nav{display:flex;justify-content:space-between;margin-top:14px}
+.pn-bt{border:0;border-radius:3px;padding:7px 16px;font-size:13px;cursor:pointer;color:#fff}
+.pn-bt.v{background:#777e94}.pn-bt.a{background:#2f3f8f}.pn-bt.dis{opacity:.5;cursor:default}
+/* ===== Conta Azul — fiel às telas ===== */
+.mk.ca{background:#f4f5f7;font-family:"Nunito Sans",Nunito,"Segoe UI",Arial,sans-serif;color:#2b3440}
+.ca .ca-top{background:#fff;border-bottom:1px solid #e3e6ea;padding:8px 12px;display:flex;gap:10px;align-items:baseline;color:#1e6fd9}
+.ca-body{padding:10px}
+.ca-modal{background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.12);overflow:hidden}
+.ca-mh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #e6e9ed;font-size:17px;color:#232a33}
+.ca-mh i{font-style:normal;color:#777;font-size:13px}
+.ca-mb{display:flex;gap:12px;padding:12px;background:#f2f3f5}
+.ca-main{flex:1;min-width:0}
+.ca-nav{width:32%;flex:none;align-self:flex-start;background:#fff;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.1);font-size:11.5px}
+.ca-nav div{padding:10px 12px;color:#1e6fd9;border-bottom:1px solid #eef0f3}
+.ca-nav div.on{background:#1e6fd9;color:#fff;border-radius:4px 4px 0 0}
+.ca-card{background:#fff;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:12px 14px;margin-bottom:10px}
+.ca-card h4{margin:0;font-size:15px;font-weight:600;color:#232a33}
+.ca-card hr{border:0;border-top:1px solid #e6e9ed;margin:8px 0}
+.ca-p{font-size:12px;color:#444;margin:4px 0 8px}
+.ca-row{display:grid;grid-template-columns:repeat(12,1fr);gap:8px 10px}
+.ca-f{grid-column:span 12;min-width:0}.ca-f.w3{grid-column:span 3}.ca-f.w4{grid-column:span 4}.ca-f.w6{grid-column:span 6}.ca-f.w8{grid-column:span 8}.ca-f.w2{grid-column:span 2}
+.ca-chk{display:flex;align-items:center;gap:7px;font-size:12px;margin:4px 0 10px}.ca-chk i{width:14px;height:14px;border:1px solid #8a94a6;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;color:#fff}.ca-chk.on i{background:#1e6fd9;border-color:#1e6fd9}
+.ca-f label{display:block;font-size:11.5px;color:#333;margin-bottom:3px}
+.ca-f label b{color:#d33}
+.ca-q{display:inline-grid;place-items:center;width:12px;height:12px;border:1.5px solid #333;border-radius:50%;font-size:8px;font-style:normal;font-weight:700}
+.ca-novo{background:#dbeafe;color:#1e4fa0;font-size:10px;border-radius:3px;padding:0 5px;font-weight:600}
+.ca-in{display:flex;align-items:center;border:1px solid #c7ccd3;border-radius:4px;min-height:32px;background:#fff;font-size:12.5px;position:relative}
+.ca-in .ca-v{flex:1;padding:6px 9px;white-space:pre-wrap;word-break:break-word}
+.ca-in .ca-v em{color:#555;font-style:normal}
+.ca-in.sel{padding-right:20px}.ca-in.sel:after{content:'⌄';position:absolute;right:8px;top:3px;font-size:15px;color:#333}
+.ca-x{font-style:normal;color:#fff;background:#3b82f6;border-radius:50%;width:12px;height:12px;font-size:7px;display:grid;place-items:center;margin-right:6px}
+.ca-in.area .ca-v{min-height:50px}
+.ca-in.auto{color:#8a929c;font-style:italic;border-style:dashed;padding:6px 9px;background:#f7f8fa}
+.ca-v[data-copy]{cursor:copy}.ca-v[data-copy]:hover{background:#eef4ff}
+.ca-v.copiado{background:#eaf5e3}
+.ca-tg{width:50px;height:28px;border-radius:14px;background:#e3e6ea;position:relative}
+.ca-tg i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);font-style:normal;font-size:11px;display:grid;place-items:center;color:transparent}
+.ca-tg.on{background:#d9f2dc}.ca-tg.on i{left:auto;right:3px;color:#2e9d48}
+.ca-rds{display:flex;flex-direction:column;gap:6px;padding-top:2px}
+.ca .mk-rd.on i{border-color:#1e6fd9;background:radial-gradient(#1e6fd9 40%,#fff 46%)}
+.ca-txt{font-size:12.5px;padding-top:4px}.ca-txt small{display:block;color:#666;font-size:11px;margin-top:3px}
+.ca-info{border:1px solid #1e6fd9;border-left:6px solid #1e6fd9;border-radius:4px;padding:8px 10px;font-size:11.5px;margin:6px 0 10px;color:#333}
+.ca-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ca-opt{border:1px solid #d5d9df;border-radius:4px;padding:8px 10px;font-size:12px}
+.ca-opt.on{border:2px solid #1e6fd9}
+.ca-opt small{display:block;color:#555;margin-top:6px;font-size:11px}
+.ca-mf{display:flex;justify-content:space-between;padding:10px 14px;border-top:1px solid #e6e9ed}
+.ca-bt{padding:7px 14px;border-radius:4px;font-size:12.5px;font-weight:700}
+.ca-bt.c{border:1px solid #c7ccd3;color:#1e4fa0;background:#f5f7fa}.ca-bt.s{background:#2e9d48;color:#fff}
+.ca-page .ca-sub{background:#fff;border-radius:4px;padding:0 10px;margin-bottom:10px;display:flex;gap:16px;font-size:12px;color:#1e6fd9;border:0}
+.ca-page .ca-sub span{padding:8px 0}
+.ca-subt{grid-column:span 12;font-weight:700;font-size:12px;color:#1e6fd9;margin-top:4px}
+/* ===== responsivo (prévia estreita / celular) ===== */
+.mk{container-type:inline-size}
+@container (max-width:720px){
+  .ca-mb{flex-direction:column-reverse;padding:8px}
+  .ca-nav{width:auto;display:flex;flex-wrap:wrap}
+  .ca-nav div{flex:1 1 auto;border-bottom:0;border-right:1px solid #eef0f3;padding:7px 9px;font-size:11px}
+  .ca-nav div.on{border-radius:4px 0 0 4px}
+  .ca-f.w2{grid-column:span 6}
+  .ca-f.w3{grid-column:span 6}
+  .ca-opts{grid-template-columns:1fr}
+  .ca-mh{font-size:15px}
+  .ca-tabs{overflow-x:auto;white-space:nowrap}
+}
+@container (max-width:480px){
+  .ca-f.w2,.ca-f.w3,.ca-f.w4,.ca-f.w6,.ca-f.w8{grid-column:span 12}
+  .mk-f.w4,.mk-f.w6,.mk-f.w8{grid-column:span 12}
+  .ca-nav{display:none}
+  .ca-card{padding:10px}
+  .pn .pn-wiz{padding:10px 2px 6px}.pn .pn-step{font-size:11px}.pn .pn-step span{width:32px;height:32px}
+  .pn-sim,.ca .pn-sim{display:none}
+}
+.ca-in .ca-v em{border:0;margin:0;padding:0;font-size:inherit;opacity:1;color:#555}
+.mk .ca-f label{font-weight:400}
+.mk .mk-f label{font-weight:600}
+.pn-rbt{font-weight:600;font-size:13.5px;margin:12px 0 6px;color:#333}
+.pn-rbox{background:#ececec;padding:8px 10px;border-top:1px solid #ddd}
+.pn-rv{display:grid;grid-template-columns:44% 1fr;gap:10px;padding:4px 0;font-size:12.5px}
+.pn-rv span{text-align:right;color:#777}.pn-rv em{color:#222}
+.pn-ed{text-align:center;margin-top:10px}.pn-ed .pn-bt{display:inline-block}
+.pn-prev{background:#e4f1e3}.pn-prev .pn-rbox{background:#d9eadb}
+.pn-ex{font-size:11.5px;color:#555;margin:0 0 4px}
+.pn-dl{display:flex;align-items:baseline;gap:4px;font-size:12.5px;padding:3px 0}
+.pn-dl i{flex:1;border-bottom:1px dotted #8a8a8a;transform:translateY(-3px)}
+.pn-dl b{font-weight:400}
+@container (max-width:480px){.pn-rv{grid-template-columns:1fr;gap:0}.pn-rv span{text-align:left}}
+.pn-rv em{border:0;margin:0;padding:0;font-size:12.5px;opacity:1;font-style:italic;color:#222;text-transform:none}
+
+:root{--bg:#f1f2f6;--card:#fff;--tx:#393738;--mut:#6a6869;--ln:#dcdfe8;--ac:#3E4B7B;--ac2:#eceef5;--vd:#A9CA54;--ok:#5f7d1a;--okbg:#f2f7e3;--warn:#9a6700;--warnbg:#fff6db}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column}
+header.topo{background:var(--ac);color:#fff;display:flex;align-items:center;gap:14px;padding:8px 16px;flex:none;border-bottom:4px solid var(--vd)}
+header.topo img{height:54px;display:block}
+header.topo b{font-size:17px}header.topo span{opacity:.85}
+header.topo .sp{flex:1}
+header.topo button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:7px;padding:6px 11px;cursor:pointer;font:inherit}
+.app{flex:1;display:flex;min-height:0}
+aside{width:300px;flex:none;background:var(--card);border-right:1px solid var(--ln);display:flex;flex-direction:column}
+aside .busca{padding:10px;border-bottom:1px solid var(--ln)}
+input,select{font:inherit;padding:7px 9px;border:1px solid #b9c3cf;border-radius:7px;width:100%}
+#lista{overflow:auto;flex:1}
+.cli{padding:10px 12px;border-bottom:1px solid #eef1f4;cursor:pointer}
+.cli:hover{background:#f6f7fa}.cli.sel{background:var(--ac2);border-left:4px solid var(--vd);padding-left:8px}
+.cli b{display:block}.cli small{color:var(--mut)}
+.tag{display:inline-block;font-size:11px;border-radius:999px;padding:1px 8px;margin:3px 4px 0 0;background:#eef1f4;color:var(--mut)}
+.tag.en{background:#eceef5;color:#3E4B7B}.tag.ca{background:#f2f7e3;color:#5f7d1a}
+main{flex:1;overflow:auto;padding:18px 22px 60px}
+.vazio{color:var(--mut);text-align:center;margin-top:12vh}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.cab{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+.cab h1{margin:0;font-size:20px}
+.cab .sub{color:var(--mut)}
+.cont{background:#f7f9fb;border:1px solid var(--ln);border-radius:8px;padding:8px 12px;font-size:13px}
+.cont a{color:var(--ac);font-weight:600;text-decoration:none;margin-right:10px}
+.tabs{display:flex;gap:6px;margin:4px 0 12px;flex-wrap:wrap;align-items:center}
+.tab{border:1px solid var(--ln);background:#fff;border-radius:8px 8px 0 0;padding:8px 14px;cursor:pointer;font-weight:600;color:var(--mut)}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac);box-shadow:inset 0 -3px 0 var(--vd)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.chip{border:1px solid var(--ac);color:var(--ac);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit}
+.chip.on{background:var(--ac);color:#fff}
+.tela{background:var(--card);border:1px solid var(--ln);border-radius:10px;margin-bottom:14px;overflow:hidden}
+.tela>h2{margin:0;font-size:15px;background:#f4f7fa;border-bottom:1px solid var(--ln);padding:9px 14px;display:flex;justify-content:space-between;align-items:center}
+.tela h3{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--ac);margin:12px 14px 4px}
+.lin{display:grid;grid-template-columns:minmax(160px,38%) 1fr auto;gap:10px;align-items:center;padding:5px 14px;border-bottom:1px solid #f0f2f5}
+.lin .r{color:var(--mut);font-size:13px}
+.val{font-family:ui-monospace,Consolas,monospace;background:#f7f9fb;border:1px solid #e3e8ee;border-radius:6px;padding:5px 8px;cursor:copy;white-space:pre-wrap;word-break:break-word}
+.val:hover{border-color:var(--ac)}
+.cp{border:1px solid var(--ln);background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12px;min-width:76px}
+.val.copiado{background:#e7f5ee}
+.mk-wrap{max-width:900px}
+.mk-wrap .mk{font-size:14px}.mk-wrap .mk-in{font-size:13.5px}
+.lin.feito .cp{background:var(--okbg);border-color:#a7d8bf;color:var(--ok)}
+.lin.feito .val{border-color:#a7d8bf}
+.obs{background:var(--warnbg);border:1px solid #f0d58a;color:#6b4b00;border-radius:8px;padding:10px 14px;margin-bottom:14px;white-space:pre-wrap}
+.mini{font-size:12px;color:var(--mut)}
+.bt{border:1px solid var(--ac);background:#fff;color:var(--ac);border-radius:7px;padding:5px 10px;cursor:pointer;font:inherit;font-size:13px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1b2430;color:#fff;padding:8px 16px;border-radius:8px;opacity:0;transition:.2s;pointer-events:none;max-width:80vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toast.on{opacity:.95}
+.modal{position:fixed;inset:0;background:rgba(15,25,40,.55);display:flex;align-items:center;justify-content:center;z-index:9}
+.modal .cx{background:#fff;border-radius:12px;padding:18px 20px;width:min(520px,92vw)}
+.modal label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+.modal .ac{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.oculto{display:none!important}
+@media(max-width:760px){.app{flex-direction:column}aside{width:auto;max-height:38vh}.lin{grid-template-columns:1fr auto}.lin .r{grid-column:1/-1}}
+@media print{header.topo,aside,.tabs .bt,.cp,.chips{display:none!important}.app{display:block}main{overflow:visible}.tela{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="topo"><img src="data:image/png;base64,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" alt="42 ADM"><span>POP · Emissão de NFS-e</span><div class="sp"></div>
+  <small id="sync" style="opacity:.8"></small>
+  <button id="b-atual" title="Buscar envios novos">⟳ Atualizar</button>
+  <button id="b-imp" title="Importar o arquivo .json recebido por e-mail">Importar .json</button>
+  <button id="b-cfg" title="Configurar conexão">⚙</button>
+  <input type="file" id="arq" accept=".json,application/json" multiple class="oculto">
+</header>
+<div class="app">
+  <aside><div class="busca"><input id="q" placeholder="Buscar cliente, CNPJ ou contador…"></div><div id="lista"></div></aside>
+  <main id="main"><div class="vazio">Selecione um cliente na lista.</div></main>
+</div>
+<div id="toast"></div>
+<script>
+/* Simulação visual das telas do Portal Nacional NFS-e e do Conta Azul.
+   Usada no formulário (prévia ao vivo) e no POP (cópia por clique). */
+(function(){
+'use strict';
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pct(v){return v?v:'';}
+function pre(v,p){return v&&v.indexOf(p)===0;}
+
+/* ---- valores derivados ---- */
+function opcaoSN(reg){
+  if(!reg) return '';
+  if(reg==='MEI') return 'Optante - Microempreendedor Individual (MEI)';
+  if(pre(reg,'Simples Nacional')) return 'Optante - Microempresa ou Empresa de Pequeno Porte (ME/EPP)';
+  return 'Não Optante';
+}
+function lc116(c){var d=String(c||'').replace(/\D/g,'');return d.length>=4?d.slice(0,2)+'.'+d.slice(2,4):'';}
+function tipoRetFed(s){
+  var p=!!s.retPis,c=!!s.retCofins,l=!!s.retCsll;
+  if(!p&&!c&&!l) return 'PIS/COFINS/CSLL Não Retidos';
+  if(p&&c&&l) return 'PIS/COFINS/CSLL Retidos';
+  if(p&&c) return 'PIS/COFINS Retidos, CSLL Não Retido';
+  if(l&&!p&&!c) return 'CSLL Retido, PIS/COFINS Não Retidos';
+  return 'Retenção parcial (ver observações)';
+}
+function respISS(r){
+  if(!r) return '';
+  if(pre(r,'Não retido')) return 'Minha empresa (Prestador)';
+  if(pre(r,'Retido')) return 'Meu cliente (Tomador)';
+  return 'Depende do cliente (ver regra)';
+}
+function issRetCA(r){if(!r)return '';if(pre(r,'Não retido'))return 'Não';if(pre(r,'Retido'))return 'Sim';return 'Depende (ver regra)';}
+function nbsCA(n){var d=String(n||'').replace(/\D/g,'');return d.length===9?d[0]+'.'+d.slice(1,5)+'.'+d.slice(5,7)+'.'+d.slice(7,9):n||'';}
+function cctCA(k){if(!k)return '';var P=window.PORTAL||{cst:{},cct:{}};var cs=P.cst[k.slice(0,3)];return k+(cs?' - '+cs:'')+(P.cct[k]?' | '+P.cct[k]:'');}
+function iopCA(k){if(!k)return '';var P=window.PORTAL||{indop:{}};return k+(P.indop[k]?' - '+P.indop[k]:'');}
+function retCA(s){
+  var a=[];if(s.retPis)a.push('PIS: '+s.retPis+'%');if(s.retCofins)a.push('Cofins: '+s.retCofins+'%');if(s.retCsll)a.push('CSLL: '+s.retCsll+'%');
+  return a.join(' | ');
+}
+
+/* ---- peças visuais ---- */
+var COP=false;
+function box(v,cls){
+  var has=v!==''&&v!=null;
+  return '<div class="mk-in'+(cls?' '+cls:'')+(has?'':' mk-vz')+'"'+(COP&&has?' data-copy="'+esc(v)+'" title="Clique para copiar"':'')+'>'+(has?esc(v):'&nbsp;')+'</div>';
+}
+function F(label,v,o){
+  o=o||{};
+  var inner;
+  if(o.auto) inner='<div class="mk-in auto">'+esc(o.auto)+'</div>';
+  else if(o.radio) inner='<div class="mk-radios">'+o.radio.map(function(op){return '<span class="mk-rd'+(op===v?' on':'')+'"><i></i>'+esc(op)+'</span>';}).join('')+'</div>';
+  else if(o.toggle!==undefined) inner='<div class="mk-tg'+(o.toggle?' on':'')+'"><i></i><span>'+(o.toggle?'Ativado':'Desativado')+'</span></div>';
+  else inner=box(v,(o.sel?'sel':'')+(o.area?' area':''));
+  return '<div class="mk-f w'+(o.w||12)+'"><label>'+esc(label)+(o.req?' <b>*</b>':'')+'</label>'+inner+'</div>';
+}
+function S(t,campos,cls){return '<div class="mk-sec '+(cls||'')+'"><div class="mk-st">'+esc(t)+'</div><div class="mk-row">'+campos.join('')+'</div></div>';}
+
+/* ---- Portal Nacional (segue as telas do Emissor Nacional) ---- */
+var PN_ABAS=['Pessoas','Serviço','Valores','Emitir NFS-e'];
+function PF(label,v,o){ // campo no estilo do Portal
+  o=o||{};
+  var inner, cls='pn-in'+(o.ro?' ro':'')+(o.area?' area':'')+(o.sel?' sel':'');
+  if(o.auto!==undefined) inner='<div class="pn-in ro auto'+(o.pre?' com-pre':'')+'">'+(o.pre?'<span class="pn-ad">'+o.pre+'</span>':'')+'<span>'+esc(o.auto)+'</span></div>';
+  else if(o.radio) inner='<div class="pn-rds">'+o.radio.map(function(op){return '<span class="mk-rd'+(op===v?' on':'')+'"><i></i>'+esc(op)+'</span>';}).join('')+'</div>';
+  else{
+    var has=v!==''&&v!=null;
+    var val='<span class="pn-v"'+(COP&&has?' data-copy="'+esc(v)+'" title="Clique para copiar"':'')+'>'+(has?esc(v):'&nbsp;')+'</span>';
+    inner='<div class="'+cls+(o.pre?' com-pre':'')+(o.suf?' com-suf':'')+(has?'':' mk-vz')+'">'+(o.pre?'<span class="pn-ad">'+o.pre+'</span>':'')+val+(o.suf?'<span class="pn-ad">'+o.suf+'</span>':'')+'</div>';
+    if(o.cont) inner+='<div class="pn-cont">Total de caracteres: '+String(v||'').length+' / 2000</div>';
+  }
+  return '<div class="pn-f'+(o.sep?' sep':'')+'"><label>'+esc(label)+(o.req?' <b>*</b>':'')+(o.help?' <i class="pn-q">?</i>':'')+'</label>'+inner+'</div>';
+}
+function PS(t,campos){return '<div class="pn-sec"><div class="pn-st">'+esc(t)+'</div>'+campos.join('')+'</div>';}
+function PINFO(t){return '<div class="pn-info">'+t+'</div>';}
+function capMun(c){if(!c.municipio)return '';var m=c.municipio.toLowerCase().replace(/(^|\s)(\S)/g,function(x,a,b){return a+b.toUpperCase();}).replace(/\s(Da|De|Do|Das|Dos|E)\s/g,function(x){return x.toLowerCase();});return m+(c.uf?'/'+c.uf:'');}
+var RET_PN={'---':'0 - PIS/COFINS/CSLL Não Retidos','PCL':'3 - PIS/COFINS/CSLL Retidos','PC-':'4 - PIS/COFINS Retidos, CSLL Não Retido','P--':'5 - PIS Retido, COFINS/CSLL Não Retido','-C-':'6 - COFINS Retido, PIS/CSLL Não Retido'};
+function tipoRetPN(s){if(s.tipoRetPCC) return s.tipoRetPCC;var k=(s.retPis?'P':'-')+(s.retCofins?'C':'-')+(s.retCsll?'L':'-');return RET_PN[k]||('Retidos: '+[s.retPis?'PIS':'',s.retCofins?'COFINS':'',s.retCsll?'CSLL':''].filter(Boolean).join(', ')+' (escolha a opção correspondente na lista)');}
+function pctDe(lbl,v){return v?('R$ = '+v+'% do valor de cada nota'):'';}
+function portal(v,aba){
+  var c=v.cliente||{}, e=v.empresa||{}, s=v.servico||{}, ibs=e.ibsPreencher==='Sim';
+  var sn=pre(e.regime,'Simples Nacional'), snISS=pre(e.regApSN,'Regime de apuração dos tributos federais e municipal pelo Simples');
+  var icones={Pessoas:'&#128101;','Serviço':'&#128295;',Valores:'$','Emitir NFS-e':'&#128196;'};
+  var idx=PN_ABAS.indexOf(aba);
+  var steps='<div class="pn-wiz">'+PN_ABAS.map(function(a,i){return '<button type="button" class="pn-step'+(a===aba?' on':(i<idx?' ok':''))+'" data-aba="'+a+'"><span>'+icones[a]+'</span>'+a+'</button>';}).join('')+'</div>';
+  var h='';
+  if(aba==='Pessoas'){
+    h+=PS('Informações Gerais',[
+      PF('Data de Competência','',{req:1,help:1,auto:'data de cada nota'}),
+      PINFO('O Sistema Nacional da NFS-e <b>permite</b> preencher as informações de IBS/CBS na emissão de NFS-e cuja <b>data de competência seja igual ou posterior à 01/01/2026</b>.<br><b>É obrigatório</b> preencher as informações de IBS/CBS na emissão de NFS-e cuja <b>data de competência seja igual ou posterior à 01/01/2027</b>.'),
+      PF('Preencher as informações IBS/CBS?',e.ibsPreencher||'',{req:1,radio:['Sim','Não']}),
+      PF('Você irá emitir esta NFS-e como?','Prestador/Fornecedor',{req:1,radio:['Prestador/Fornecedor','Tomador/Adquirente','Intermediário']}),
+      '<div class="pn-chk"><i></i>Informar série e número da DPS</div>'
+    ]);
+    h+=PS('Emitente da NFS-e',[
+      PF('Município',capMun(c),{req:1,ro:1,sel:1}),
+      PF('Indicador Municipal',c.im,{ro:1,sel:1}),
+      PF('CNPJ',c.cnpj,{ro:1}),PF('Razão Social',c.razao,{ro:1}),
+      PF('Opção no Simples Nacional',opcaoSN(e.regime),{req:1,help:1,ro:1}),
+      sn?PF('Regime de Apuração dos Tributos no Simples Nacional',e.regApSN,{req:1,sel:1}):''
+    ]);
+    h+=PS('Compras Governamentais',[PF('A operação se trata de uma compra governamental?','',{help:1,auto:'conforme cada nota'})]);
+    h+=PS('Tomador/Adquirente do Serviço',[PF('CPF/CNPJ · Nome/Razão Social · Endereço','',{req:1,auto:'dados do cliente de cada nota'})]);
+    if(ibs) h+=PS('Destinatário do Serviço',[PF('Para fins de apuração do IBS/CBS, o destinatário é o próprio adquirente?','',{help:1,auto:'conforme cada nota'})]);
+    h+=PS('Intermediário do Serviço',[PF('Onde está localizado o estabelecimento/domicílio?','',{req:1,auto:'conforme cada nota (em geral: Intermediário não informado)'})]);
+  }else if(aba==='Serviço'){
+    var ext=s.localPrest==='Exterior', tom=pre(s.localPrest,'Brasil - município do tomador');
+    var mun=ext?'':(pre(s.localPrest,'Brasil - outro')?s.munPrest:(s.localPrest&&!tom?capMun(c):''));
+    h+=PS('Local do Fornecimento/Prestação do Serviço',[
+      PF('País',ext?(s.paisPrest||''):(s.localPrest?'Brasil':''),{req:1,sel:1}),
+      tom?PF('Município','',{req:1,auto:'município do tomador de cada nota'}):PF('Município',mun,{req:1,sel:1})
+    ]);
+    var naoTrib=s.tribISSQN&&s.tribISSQN!=='Operação tributável';
+    var sv=[PF('Código de Tributação Nacional',s.cTribNac?(s.cTribNac+(s.descTribNac?' - '+s.descTribNac:'')):'',{req:1,sel:1})];
+    if(s.cTribMun) sv.push(PF('Código de Tributação Municipal',s.cTribMun,{sel:1}));
+    sv.push(PF('O serviço/fornecimento prestado é um caso de: imunidade, exportação de serviço ou não incidência do ISSQN?',s.tribISSQN?(naoTrib?'Sim':'Não'):'',{req:1,radio:['Não','Sim']}));
+    if(naoTrib){
+      sv.push(PF('Qual o motivo da não tributação do ISSQN sobre o serviço/fornecimento prestado?',s.tribISSQN==='Exportação de serviço'?'Exportação de Serviço':s.tribISSQN,{req:1,sel:1}));
+      if(s.tribISSQN==='Imunidade') sv.push(PF('Tipo de imunidade',s.tpImun,{req:1,sel:1}));
+    }
+    var exp=s.tribISSQN==='Exportação de serviço';
+    if(exp) sv.push(PF('Informe o país em que se verificou o resultado do serviço/fornecimento prestado',s.paisResult,{req:1,sel:1}));else sv.push(PF('Município de incidência do ISSQN','',{help:1,auto:'preenchido pelo sistema'}));
+    sv.push(PF('Item da NBS correspondente ao serviço/fornecimento prestado',s.nbs?(s.nbs+(s.descNbs?' - '+s.descNbs:'')):'',{req:1,help:1,sel:1}));
+    sv.push(PF('Código de Situação Tributária',ibs?s.cstIbsCbs:'',{req:ibs,help:1,sel:1,ro:!ibs}));
+    sv.push(PF('Código de Classificação Tributária',ibs?s.cClassTrib:'',{req:ibs,help:1,sel:1,ro:!ibs}));
+    sv.push(PF('Código indicador da operação',ibs?s.cIndOp:'',{help:1,sel:1,ro:!ibs}));
+    sv.push(PF('Descrição do Serviço/Fornecimento','',{req:1,auto:'texto de cada nota (preenchido pela 42 ADM)'}));
+    if(exp) sv.push(PF('Modo de Prestação',s.modoPrest,{req:1,sel:1}),PF('Vínculo entre as partes no negócio',s.vincPrest,{req:1,sel:1}),PF('Moeda','',{req:1,auto:'moeda de cada nota'}),
+      PF('Mecanismo de apoio/fomento utilizado pelo prestador do serviço',s.mecApoio,{req:1,sel:1}),PF('Existe vínculo da operação à movimentação temporária de bens?',s.movTempBens,{req:1,sel:1}),
+      PF('Deseja compartilhar a NFS-e que será gerada a partir desta DPS com o MDIC?',s.mdic,{req:1,radio:['Sim','Não']}));
+    h+=PS('Serviço/Fornecimento Prestado',sv);
+    h+=PS('Informações Complementares',[
+      PF('Número do documento de responsabilidade técnica','',{auto:'quando houver'}),
+      PF('Documento de referência','',{auto:'quando houver'}),
+      PF('Informações complementares',[e.obsPadrao,s.infoCompl].filter(Boolean).join('\n'),{area:1,cont:1}),
+      PF('Número do Pedido, Ordem de Compra, Ordem de Serviço ou Projeto que autorize a prestação do serviço/fornecimento em operações B2B','',{auto:'quando houver'})
+    ]);
+  }else if(aba==='Emitir NFS-e'){
+    var BASE=1000;
+    function num(p){var n=parseFloat(String(p||'').replace(/\./g,'').replace(',','.'));return isNaN(n)?0:n;}
+    function brl(v){return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+    function RV(l,v){return '<div class="pn-rv"><span>'+esc(l)+(/\?$/.test(l)?'':':')+'</span><em>'+esc(v||'-')+'</em></div>';}
+    function RB(t,rows){return '<div class="pn-rbt">'+esc(t)+'</div><div class="pn-rbox">'+rows.join('')+'</div>';}
+    function DL(l,v){return '<div class="pn-dl"><span>'+esc(l)+'</span><i></i><b>'+esc(v)+'</b></div>';}
+    var retIss=pre(s.retISSQN,'Retido'), naoTrib2=s.tribISSQN&&s.tribISSQN!=='Operação tributável';
+    var issCalc=(!snISS||retIss)&&!naoTrib2&&num(s.aliqISS)>0;
+    var vIss=issCalc?BASE*num(s.aliqISS)/100:0, vIr=BASE*num(s.retIRRF)/100, vCs=BASE*(num(s.retPis)+num(s.retCofins)+num(s.retCsll))/100, vCp=BASE*num(s.retINSS)/100;
+    var tot=vIr+vCs+vCp+(retIss?vIss:0);
+    var codComp=s.cTribNac?(String(s.cTribNac).replace(/\D/g,'').replace(/(\d{2})(\d{2})(\d{2})/,'$1.$2.$3')+'.'+(s.cTribMun?String(s.cTribMun).replace(/\D/g,'').padStart(3,'0').slice(-3):'000')):'';
+    var locP=s.localPrest==='Exterior'?(s.paisPrest||'EXTERIOR'):(pre(s.localPrest,'Brasil - outro')?s.munPrest:(pre(s.localPrest,'Brasil - município do tomador')?'MUNICÍPIO DO TOMADOR':capMun(c).toUpperCase()));
+    h+=PINFO('Por favor, revise sua Declaração de Prestação de Serviço (DPS) e confira o cálculo prévio do imposto devido. Se necessário, altere as informações prestadas nos passos anteriores. Em seguida, emita a sua Nota Fiscal de Serviço Eletrônica (NFS-e).');
+    h+='<div class="pn-sec"><div class="pn-st">Pessoas</div>'+
+      RB('Informações Gerais',[RV('Data de Competência','data de cada nota'),RV('Preencher as informações IBS/CBS',(e.ibsPreencher||'').toUpperCase())])+
+      RB('Informações do Emitente',[RV('Você irá emitir esta NFS-e como','PRESTADOR/FORNECEDOR'),RV('CNPJ',c.cnpj),RV('Nome/Razão Social',c.razao)])+
+      RB('Tomador/Adquirente do Serviço',[RV('CNPJ · Nome · Endereço','dados do cliente de cada nota')])+
+      '<div class="pn-ed"><span class="pn-bt v">Editar Pessoas</span></div></div>';
+    h+='<div class="pn-sec"><div class="pn-st">Serviço</div>'+
+      RB('Serviço Prestado',[RV('Código completo do serviço',codComp),RV('Descrição do serviço',s.descTribNac),RV('Item da NBS correspondente ao serviço/fornecimento prestado',s.nbs?(s.nbs+(s.descNbs?' - '+s.descNbs:'')):''),
+        RV('Local do Fornecimento/Prestação do Serviço',locP),RV('Local de Incidência do ISSQN',naoTrib2?'-':(capMun(c).toUpperCase()||'')),RV('Descrição do Serviço/Fornecimento','texto de cada nota')])+
+      '<div class="pn-ed"><span class="pn-bt v">Editar Serviço</span></div></div>';
+    h+='<div class="pn-sec"><div class="pn-st">Valores</div>'+
+      RB('Valores do Serviço Prestado',[RV('Valor da operação/serviço prestado','valor de cada nota')])+
+      RB('ISSQN',[RV('Tributação do ISSQN sobre o serviço prestado',s.tribISSQN?({'Operação tributável':'Operação Tributável','Exportação de serviço':'Exportação de Serviço','Não incidência':'Não Incidência'}[s.tribISSQN]||s.tribISSQN):''),
+        RV('Regime Especial de Tributação',e.regEspTrib),RV('A exigibilidade do recolhimento do ISSQN devido nesta operação está suspensa?',s.suspensao?(pre(s.suspensao,'Exigibilidade')?'Sim':'Não'):''),
+        RV('Há retenção do ISSQN pelo Tomador ou pelo Intermediário?',s.retISSQN?(retIss?'Sim':(pre(s.retISSQN,'Depende')?'Depende do tomador':'Não')):''),RV('Este serviço prestado está amparado por algum benefício municipal?',s.beneficio)])+
+      RB('Outros Tributos',[RV('Situação Tributária do PIS/COFINS/CSLL',s.cstPisCofins),RV('Descrição Contribuições Sociais PIS/COFINS/CSLL',tipoRetPN(s))])+
+      '<div class="pn-ed"><span class="pn-bt v">Editar Tributação</span></div></div>';
+    h+='<div class="pn-sec pn-prev"><div class="pn-st">Prévia dos valores da NFS-e</div><p class="pn-ex">Exemplo calculado para uma nota de <b>R$ 1.000,00</b>.</p>'+
+      '<div class="pn-rbt">ISSQN Calculado</div><div class="pn-rbox">'+DL('Serviço prestado:',brl(BASE))+DL('Base de cálculo:',issCalc?brl(BASE):'-')+DL('Alíquota aplicada:',issCalc?s.aliqISS+'%':'-')+DL('ISSQN'+(retIss?' (retido)':'')+':',issCalc?brl(vIss):'-')+'</div>'+
+      '<div class="pn-rbt">Outros Tributos</div><div class="pn-rbox">'+DL('PIS - Débito Apuração Própria:',brl(0))+DL('COFINS - Débito Apuração Própria:',brl(0))+DL('Imposto de Renda Retido na Fonte (IRRF):',brl(vIr))+DL('Contribuições Sociais - Retidas:',brl(vCs))+DL('Contribuição Previdenciária - Retida:',brl(vCp))+'</div>'+
+      '<div class="pn-rbt">Valor líquido da NFS-e</div><div class="pn-rbox">'+DL('Serviço prestado:',brl(BASE))+DL('Valor total de tributos retidos:',brl(tot))+DL('Valor líquido da NFS-e:',brl(BASE-tot))+'</div></div>';
+  }else{
+    h+=PS('Valores do Fornecimento/Serviço Prestado',[
+      PF('Valor da operação/serviço prestado','',{req:1,help:1,pre:'R$',auto:'valor de cada nota'}),
+      PF('Desconto incondicionado','',{help:1,pre:'R$',auto:'quando houver'}),
+      PF('Desconto condicionado','',{help:1,pre:'R$',auto:'quando houver'})
+    ]);
+    if(snISS) h+=PINFO('As informações de Tributação Municipal abaixo, exceto retenção, não podem ser alteradas pois o tributo (ISSQN) será apurado pelo Simples Nacional. Para alguns serviços, dedução/redução pode ser alterada. Confira as regras do sistema.');
+    var susp=pre(s.suspensao,'Exigibilidade'), ret=pre(s.retISSQN,'Retido');
+    var iss=[
+      PF('Tributação do ISSQN sobre o serviço prestado',s.tribISSQN?({'Operação tributável':'Operação Tributável','Exportação de serviço':'Exportação de Serviço','Não incidência':'Não Incidência'}[s.tribISSQN]||s.tribISSQN):'',{ro:1,sel:1}),
+      PF('Regime Especial de Tributação',e.regEspTrib,{req:1,help:1,sel:1,ro:snISS})
+    ];
+    if(s.tribISSQN==='Operação tributável'){
+      iss.push(PF('A exigibilidade do recolhimento do ISSQN devido nesta operação está suspensa?',s.suspensao?(susp?'Sim':'Não'):'',{req:1,sep:1,radio:['Não','Sim']}));
+      if(susp) iss.push(PF('Tipo de suspensão',s.suspensao,{req:1,sel:1}),PF('Número do processo',s.procSusp,{req:1}));
+    }
+    iss.push(PF('Há retenção do ISSQN pelo Tomador ou pelo Intermediário?',s.retISSQN&&!pre(s.retISSQN,'Depende')?(ret?'Sim':'Não'):'',{req:1,sep:1,radio:['Não','Sim']}));
+    if(pre(s.retISSQN,'Depende')) iss.push(PINFO('<b>Retenção depende do tomador:</b> '+esc(s.regraRetISS||'ver regra do contador')));
+    if(ret){
+      iss.push(PF('Informe abaixo por quem o imposto será retido',s.retISSQN==='Retido pelo tomador'?'Retido pelo Tomador':'Retido pelo Intermediário',{req:1,radio:['Retido pelo Tomador','Retido pelo Intermediário']}));
+      if(sn) iss.push(PINFO('Para o prestador de serviço ME/EPP com apuração do ISSQN pelo Simples Nacional, é obrigatório informar alíquota quando há indicação de retenção do ISSQN.'),PF('Informe o valor da alíquota',pct(s.aliqISS),{req:1,suf:'%'}));
+    }
+    iss.push(PF('Este serviço prestado está amparado por algum benefício municipal?',s.beneficio||'',{req:1,sep:1,radio:['Não','Sim']}));
+    if(s.beneficio==='Sim') iss.push(PF('Benefício municipal',s.beneficioDet,{req:1}));
+    if(!(ret&&sn)) iss.push(PF('Alíquota',pct(s.aliqISS),{help:1,suf:'%',ro:snISS}));
+    iss.push(PF('BC ISSQN','',{help:1,pre:'R$',auto:'calculado pelo sistema'}),PF('Valor ISSQN','',{help:1,pre:'R$',auto:'calculado pelo sistema'}));
+    h+=PS('ISSQN',iss);
+    if(ibs) h+=PS('IBS/CBS',[PF('Código de Situação Tributária',s.cstIbsCbs,{ro:1}),PF('Código de Classificação Tributária',s.cClassTrib,{ro:1})]);
+    var aj=pre(s.deducao,'Sim');
+    h+=PS('Ajuste da Base de Cálculo do ISSQN e/ou IBS/CBS',[
+      PF('Será aplicado algum tipo de ajuste à base de cálculo do ISSQN e/ou IBS/CBS?',s.deducao?(aj?'Sim':'Não'):'',{radio:['Não','Sim']}),
+      aj?PF(s.deducao==='Sim - por documentos'?'Documentos':(s.deducao==='Sim - em valor'?'Valor monetário':'Valor percentual'),s.deducaoDet,{}):''
+    ]);
+    var soc=[s.retPis,s.retCofins,s.retCsll].filter(Boolean).length;
+    h+=PS('Outros Tributos',[
+      PF('Situação Tributária do PIS/COFINS',s.cstPisCofins,{sel:1}),
+      (s.cstPisCofins&&!/^(00|04|06) /.test(s.cstPisCofins))?PF('Alíquotas PIS / COFINS',[s.aliqPis?'PIS '+s.aliqPis+'%':'',s.aliqCofins?'COFINS '+s.aliqCofins+'%':''].filter(Boolean).join(' · '),{}):'',
+      PF('Tipo de retenção do PIS/COFINS/CSLL',tipoRetPN(s),{sel:1}),
+      PF('IRRF','',{help:1,pre:'R$',auto:s.retIRRF?pctDe('IRRF',s.retIRRF):'sem retenção'}),
+      PF('Contribuições Sociais - Retidas','',{help:1,pre:'R$',auto:soc?('R$ = '+[s.retPis?s.retPis+'% PIS':'',s.retCofins?s.retCofins+'% COFINS':'',s.retCsll?s.retCsll+'% CSLL':''].filter(Boolean).join(' + ')+' do valor da nota'):'sem retenção'}),
+      PF('Contribuição Previdenciária - Retida','',{help:1,pre:'R$',auto:s.retINSS?pctDe('CP',s.retINSS):'sem retenção'})
+    ]);
+    var ap=s.tribAprox||'';
+    var va=[PF('Selecione abaixo uma das opções disponíveis:',ap,{req:1,radio:['Preencher os valores monetários em cada NFS-e emitida','Configurar os valores percentuais correspondentes','Não informar nenhum valor estimado para os Tributos (Decreto 8.264/2014)','Informar alíquota do Simples Nacional']})];
+    if(pre(ap,'Preencher')) va.push(PF('Federal','',{req:1,help:1,pre:'R$',auto:'valor de cada nota'}),PF('Estadual','',{req:1,help:1,pre:'R$',auto:'valor de cada nota'}),PF('Municipal','',{req:1,help:1,pre:'R$',auto:'valor de cada nota'}));
+    if(pre(ap,'Configurar')) va.push(PF('Federal',pct(s.pctFed),{req:1,help:1,suf:'%'}),PF('Estadual',pct(s.pctEst),{req:1,help:1,suf:'%'}),PF('Municipal',pct(s.pctMun),{req:1,help:1,suf:'%'}));
+    if(pre(ap,'Informar')) va.push(PF('Alíquota no Simples Nacional',pct(s.pctSN),{req:1,help:1,suf:'%'}));
+    h+=PS('Valor Aproximado dos Tributos',va);
+  }
+  var nav='<div class="pn-nav">'+(idx>0?'<button type="button" class="pn-bt v" data-aba="'+PN_ABAS[idx-1]+'">&lsaquo; Voltar</button>':'<span></span>')+(idx<3?'<button type="button" class="pn-bt a" data-aba="'+PN_ABAS[idx+1]+'">Avançar &rsaquo;</button>':'<span class="pn-bt a dis">Emitir NFS-e &rsaquo;</span>')+'</div>';
+  return '<div class="mk pn"><div class="pn-top"><span class="pn-logo">NFS<span>e</span></span><span class="pn-tt">Emissão Completa :: '+aba+'</span><em class="pn-sim">simulação para conferência</em></div>'+
+    '<div class="pn-emp">'+esc(c.razao||'EMPRESA DO CLIENTE')+' · CNPJ '+esc(c.cnpj||'—')+'</div>'+steps+'<div class="pn-body">'+h+nav+'</div></div>';
+}
+
+/* ---- Conta Azul (segue a janela "Configurações de emissão de NFS-e") ---- */
+var CA_ABAS=['Configurações de NFS-e','Cadastro do serviço','Impostos federais'];
+var CA_REGAP={'Regime de apuração dos tributos federais e municipal pelo Simples Nacional':'Regime de apuração dos tributos federais e municipais pelo Simples Nacional',
+ 'Regime de apuração dos tributos federais pelo Simples Nacional e o ISSQN pela NFS-e conforme respectiva legislação municipal do tributo':'Regime de apuração dos tributos federais pelo SN e ISSQN fora do SN conforme legislação municipal',
+ 'Regime de apuração dos tributos federais e municipal pela NFS-e conforme respectivas legislações federal e municipal de cada tributo':'Regime de apuração dos tributos federais e municipais fora do SN conforme legislações federal e municipal'};
+var CA_NAT={'Operação tributável':'Operação tributável','Imunidade':'Imunidade','Exportação de serviço':'Exportação de serviço','Não incidência':'Não Incidência'};
+function CF(label,v,o){ // campo no estilo Conta Azul
+  o=o||{};
+  var inner;
+  if(o.auto!==undefined) inner='<div class="ca-in auto">'+esc(o.auto)+'</div>';
+  else if(o.toggle!==undefined) inner='<div class="ca-tg'+(o.toggle?' on':'')+'"><i>✓</i></div>';
+  else if(o.radio) inner='<div class="ca-rds">'+o.radio.map(function(op){return '<span class="mk-rd'+(op===v?' on':'')+'"><i></i>'+esc(op)+'</span>';}).join('')+'</div>';
+  else if(o.texto) inner='<div class="ca-txt">'+esc(v||'')+(o.nota?'<small>'+esc(o.nota)+'</small>':'')+'</div>';
+  else{
+    var has=v!==''&&v!=null;
+    inner='<div class="ca-in'+(o.sel?' sel':'')+(o.area?' area':'')+(has?'':' mk-vz')+'"><span class="ca-v"'+(COP&&has?' data-copy="'+esc(o.copy||v)+'" title="Clique para copiar"':'')+'>'+(has?esc(v):(o.sel?'<em>Selecione uma opção</em>':'&nbsp;'))+'</span>'+(o.sel&&has?'<i class="ca-x">✕</i>':'')+'</div>';
+  }
+  return '<div class="ca-f w'+(o.w||12)+'"><label>'+esc(label)+(o.req?' <b>*</b>':'')+(o.help?' <i class="ca-q">?</i>':'')+(o.novo?' <span class="ca-novo">Novo</span>':'')+'</label>'+inner+'</div>';
+}
+function CC(t,html,id){return '<div class="ca-card"'+(id?' id="'+id+'"':'')+'><h4>'+esc(t)+'</h4><hr>'+html+'</div>';}
+function contaAzul(v,aba){
+  var c=v.cliente||{}, e=v.empresa||{}, s=v.servico||{}, ibs=e.ibsPreencher==='Sim';
+  var sn=pre(e.regime,'Simples Nacional'), hib=e.ibsModoSN==='Sim', normal=e.regime==='Lucro Presumido'||e.regime==='Lucro Real';
+  var tabs='<div class="ca-tabs">'+CA_ABAS.map(function(a){return '<button type="button" class="ca-tab'+(a===aba?' on':'')+'" data-aba="'+a+'">'+a+'</button>';}).join('')+'</div>';
+  var h='';
+  if(aba==='Configurações de NFS-e'){
+    var cards='';
+    cards+=CC('Configuração do Certificado Digital','<p class="ca-p">Para emitir NFS-e pela Conta Azul para a sua cidade é obrigatório importar um Certificado Digital.</p>'+CF('Certificado','',{auto:'certificado digital do cliente (e-CNPJ A1)'}));
+    cards+=CC('Informações para emissão da NFS-e','<p class="ca-p">Utilizaremos estas informações para comunicação com a prefeitura da sua cidade, e assim, emitir sua nota fiscal.</p><div class="ca-row">'+
+      CF('Inscrição Municipal',c.im,{req:1,help:1,w:3})+CF('Último RPS/DPS','',{req:1,help:1,w:3,auto:'42 ADM'})+CF('Série do RPS/DPS','',{req:1,help:1,w:3,auto:'42 ADM'})+CF('Emitir NFS-e no Padrão Nacional','',{help:1,w:3,toggle:true})+
+      CF('Regime especial de tributação',e.regEspTrib,{help:1,w:6,sel:1})+CF('Natureza de operação padrão',CA_NAT[s.tribISSQN]||'',{help:1,w:6,sel:1})+
+      (sn?CF('Regime de apuração de tributos',CA_REGAP[e.regApSN]||e.regApSN||'',{help:1,novo:1,sel:1}):'')+
+      (s.tribISSQN==='Imunidade'?CF('Tipo de imunidade',s.tpImun,{sel:1}):'')+'</div>');
+    if(sn){
+      var blk='<div class="ca-info"><b>Novidade da Reforma Tributária: prepare sua empresa para 2027</b><br>A partir de janeiro, a NFS-e passa a trazer as informações do IBS e da CBS. Preenchendo agora, você define o padrão da sua empresa no Simples Nacional e não precisa ajustar serviço por serviço.</div><div class="ca-row">'+
+        CF('Regime Regular do IBS/CBS',e.ibsModoSN||'',{help:1,w:6,radio:['Não','Sim']})+CF('Regime de tributação',e.regime==='MEI'?'MEI':'Simples Nacional',{help:1,w:6,texto:1,nota:'Esta informação vem de Dados da Empresa.'})+
+        CF('Código da atividade do Simples Nacional',e.ativSN,{help:1,sel:1});
+      if(!hib) blk+=CF('Código de Classificação Tributária',ibs?cctCA(s.cClassTrib):'',{help:1,w:6,sel:1,copy:s.cClassTrib})+CF('Código indicador de operação',ibs?iopCA(s.cIndOp):'',{help:1,w:6,sel:1,copy:s.cIndOp});
+      cards+=CC('IBS/CBS - Simples Nacional',blk+'</div>');
+    }
+    if(normal||hib){
+      var inc=!pre(e.precoIbs,'Somar');
+      cards+=CC('IBS e CBS no preço de venda','<p class="ca-p">A partir de 2027, defina como o IBS e a CBS entram no preço das suas vendas de produtos e serviços.</p><div class="ca-opts">'+
+        '<div class="ca-opt'+(e.precoIbs&&inc?' on':'')+'"><span class="mk-rd'+(e.precoIbs&&inc?' on':'')+'"><i></i><b>O preço de venda já inclui IBS e CBS</b></span><small>O cliente paga o preço cadastrado. Na nota, os tributos são separados do preço (cálculo reverso). Padrão.</small></div>'+
+        '<div class="ca-opt'+(!inc?' on':'')+'"><span class="mk-rd'+(!inc?' on':'')+'"><i></i><b>Somar IBS e CBS ao preço de venda</b></span><small>O cliente paga o preço cadastrado + IBS e CBS.</small></div></div>');
+    }
+    var nav=['Configuração do Certificado Digital','Informações para emissão da NFS-e'].concat(sn?['IBS/CBS - Simples Nacional']:[]).concat(normal||hib?['IBS e CBS no preço de venda']:[]);
+    h='<div class="ca-modal"><div class="ca-mh"><span>Configurações de emissão de NFS-e</span><i>✕</i></div><div class="ca-mb"><div class="ca-main">'+cards+'</div><div class="ca-nav">'+nav.map(function(n,i){return '<div class="'+(i===0?'on':'')+'">'+esc(n)+'</div>';}).join('')+'</div></div><div class="ca-mf"><span class="ca-bt c">Cancelar</span><span class="ca-bt s">Salvar</span></div></div>';
+  }else if(aba==='Cadastro do serviço'){
+    var sub='<div class="ca-sub"><span>Informações do serviço</span><span>Dados fiscais</span><span>Impostos municipais</span></div>';
+    var cards2=CC('Informações do serviço','<div class="ca-row">'+CF('Nome do serviço','',{req:1,help:1,w:6,auto:'cadastrado pela 42 ADM'})+CF('Código interno','',{w:3})+CF('Tipo','Prestado',{req:1,w:3,sel:1})+
+      CF('Centro de custo','',{help:1,w:4,auto:'definido pela 42 ADM'})+CF('Valor de venda','',{w:4,auto:'R$ definido pela 42 ADM'})+CF('Valor de custo','',{w:4,auto:'R$'})+'</div>');
+    var semCnae=!s.cnae, imun=s.tribISSQN==='Imunidade';
+    var df='<p class="ca-p">Consulte os dados abaixo com seu contador, ou valide em uma nota fiscal emitida com este serviço na sua prefeitura.</p>'+
+      '<div class="ca-chk'+(semCnae?' on':'')+'"><i>'+(semCnae?'✓':'')+'</i>Utilizar o CNAE principal - Dados Empresa</div><div class="ca-row">'+
+      (semCnae?CF('CNAE principal','',{w:6,auto:'CNAE principal do cadastro da empresa'}):CF('CNAE secundário',s.cnae+(s.descCnae?' - '+s.descCnae:''),{help:1,w:6,sel:1,copy:s.cnae}))+
+      CF('Natureza de operação',CA_NAT[s.tribISSQN]||'',{w:6,sel:1})+
+      (imun?CF('Tipo de imunidade',s.tpImun,{req:1,w:6,sel:1}):'')+
+      CF('Código de serviço municipal',s.cTribNac?(String(s.cTribNac).replace(/\D/g,'')+(s.descTribNac?' | '+s.descTribNac:'')):'',{help:1,w:3,sel:1,copy:String(s.cTribNac||'').replace(/\D/g,'')})+
+      CF('Código NBS (Nomenclatura Brasileira de Serviços)',s.nbs?(nbsCA(s.nbs)+(s.descNbs?' - '+s.descNbs:'')):'',{help:1,w:3,sel:1,copy:s.nbs})+
+      CF('Código complementar municipal',s.cTribMun,{help:1,w:3})+CF('Identificador do benefício municipal',s.beneficio==='Sim'?s.beneficioDet:'',{help:1,w:3})+
+      CF('Código de Lei Complementar 116',lc116(s.cTribNac)?(lc116(s.cTribNac)+' - preenchido pelo código municipal'):'',{help:1,w:3,auto:lc116(s.cTribNac)?lc116(s.cTribNac)+' (automático)':'automático'});
+    if(sn) df+='<div class="ca-subt">IBS/CBS - Simples Nacional</div>'+CF('Código da atividade do Simples Nacional',(!s.ativSNServ||pre(s.ativSNServ,'Usar'))?'Usar padrão das configurações':s.ativSNServ,{help:1,sel:1});
+    if(ibs) df+='<div class="ca-subt">Reforma Tributária – IBS/CBS</div>'+CF('Código de Classificação Tributária',cctCA(s.cClassTrib),{help:1,w:6,sel:1,copy:s.cClassTrib});
+    cards2+=CC('Dados fiscais',df+'</div>');
+    var loc=s.localPrest?(pre(s.localPrest,'Brasil - mesmo')?capMun(c):(s.munPrest||s.localPrest)):'';
+    cards2+=CC('Impostos municipais','<p class="ca-p">Informe nos campos abaixo as alíquotas devidas aos municípios onde o serviço está sendo prestado.</p><div class="ca-row">'+
+      CF('Local de prestação do serviço',loc,{req:1,w:3,sel:1})+CF('ISS retido',issRetCA(s.retISSQN),{req:1,w:2,sel:1})+
+      CF('Responsável pelo recolhimento do ISS',respISS(s.retISSQN),{req:1,w:3,sel:1})+CF('ISS',pct(s.aliqISS)?pct(s.aliqISS)+' %':'',{req:1,w:2,copy:pct(s.aliqISS)})+CF('INSS',pct(s.retINSS)?pct(s.retINSS)+' %':'',{w:2,copy:pct(s.retINSS)})+'</div>'+
+      (pre(s.retISSQN,'Retido pelo intermediário')?'<p class="ca-p"><b>Atenção:</b> o Conta Azul não tem a opção "intermediário": com ISS retido o responsável fica sempre "Meu cliente (Tomador)".</p>':'')+
+      (pre(s.retISSQN,'Depende')?'<p class="ca-p"><b>Atenção:</b> no Conta Azul a retenção é fixa por serviço e cidade. Para tomadores diferentes, cadastre serviços separados ou use "+ Nova cidade".</p>':''));
+    h='<div class="ca-page">'+sub+cards2+'</div>';
+  }else{
+    h='<div class="ca-page">'+CC('Retenção de PIS, Cofins e CSLL','<div class="ca-row">'+CF('Alíquotas',retCA(s),{})+CF('Quando reter',s.regraRet,{area:1})+'</div>')+
+      CC('Retenção de IRRF','<div class="ca-row">'+CF('Alíquota IR (%)',pct(s.retIRRF),{w:6})+'</div>')+
+      '<p class="ca-p">Notas emitidas até 31/12/2026 mantêm a retenção configurada. Para 2027, confirme com o contador se PIS e Cofins continuam sendo retidos.</p></div>';
+  }
+  return '<div class="mk ca"><div class="ca-top"><b>conta azul</b><span>Notas fiscais · Configurações</span><em class="pn-sim">simulação para conferência</em></div>'+tabs+'<div class="ca-body">'+h+'</div></div>';
+}
+
+window.MOCK={
+  abas:{pn:PN_ABAS,ca:CA_ABAS},
+  nomes:{pn:'Portal Nacional NFS-e',ca:'Conta Azul'},
+  html:function(sis,v,aba,copiavel){COP=!!copiavel;var a=aba||(sis==='pn'?PN_ABAS[0]:CA_ABAS[0]);return sis==='pn'?portal(v,a):contaAzul(v,a);},
+  derivados:{opcaoSN:opcaoSN,lc116:lc116,tipoRetFed:tipoRetFed,respISS:respISS}
+};
+})();
+
+</script>
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var cfg=Object.assign({},window.POP_CONFIG,lsGet('pop42_cfg')||{});
+var regs=lsGet('pop42_regs')||[];          // todos os envios
+var feitos=lsGet('pop42_feitos')||{};      // campos já copiados (marcação visual)
+var estado={cnpj:null,sis:null,versao:null,item:0,aba:{}};
+var NOMES={emissor_nacional:'Emissor Nacional',conta_azul:'Conta Azul'};
+
+function chaveCnpj(c){return String(c||'').toUpperCase().replace(/[^0-9A-Z]/g,'');}
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on');},1400);}
+function copiarAntigo(txt){
+  var t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+  try{document.execCommand('copy');}finally{t.remove();}
+}
+function copiar(txt){
+  if(navigator.clipboard&&navigator.clipboard.writeText) return navigator.clipboard.writeText(txt).catch(function(){copiarAntigo(txt);});
+  copiarAntigo(txt);return Promise.resolve();
+}
+function dataBR(s){try{return new Date(s).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});}catch(e){return s;}}
+
+/* ---------- dados ---------- */
+function mesclar(novos){
+  var porId={};regs.forEach(function(r){porId[r.id||r.preenchidoEm]=r;});
+  var n=0;novos.forEach(function(r){if(!r||!r.blocos||!r.cliente)return;var k=r.id||r.preenchidoEm;if(!porId[k])n++;porId[k]=r;});
+  regs=Object.keys(porId).map(function(k){return porId[k];});
+  lsSet('pop42_regs',regs);return n;
+}
+function clientes(){
+  var m={};
+  regs.forEach(function(r){
+    var k=chaveCnpj(r.cliente.cnpj)||r.cliente.razao;
+    (m[k]=m[k]||{cnpj:k,regs:[]}).regs.push(r);
+  });
+  return Object.keys(m).map(function(k){
+    var c=m[k];c.regs.sort(function(a,b){return (b.recebidoEm||b.preenchidoEm).localeCompare(a.recebidoEm||a.preenchidoEm);});
+    c.atual=c.regs[0];c.tipos=[];c.regs.forEach(function(r){if(c.tipos.indexOf(r.tipo)<0)c.tipos.push(r.tipo);});
+    return c;
+  }).sort(function(a,b){return (a.atual.cliente.razao||'').localeCompare(b.atual.cliente.razao||'','pt-BR');});
+}
+var ONLINE=!!(window.google&&google.script&&google.script.run);
+function aplicar(j){
+  if(!j||!j.ok)throw new Error((j&&j.erro)||'Falha');
+  var n=mesclar(j.registros||[]);lsSet('pop42_sync',new Date().toISOString());
+  $('#sync').textContent='Atualizado '+dataBR(new Date().toISOString())+(n?' · '+n+' novo(s)':'');
+  lista();if(estado.cnpj)mostrar();
+}
+function atualizar(silencioso){
+  if(ONLINE){
+    if(!cfg.CHAVE){if(!silencioso)abrirCfg();return;}
+    $('#sync').textContent='Atualizando…';
+    google.script.run.withSuccessHandler(function(j){try{aplicar(j);}catch(e){$('#sync').textContent='';toast(e.message);if(/negado/i.test(e.message))abrirCfg();}})
+      .withFailureHandler(function(e){$('#sync').textContent='Falha ao atualizar';toast(String(e.message||e));}).listar(cfg.CHAVE);
+    return;
+  }
+  if(!cfg.ENDPOINT||cfg.ENDPOINT.indexOf('http')!==0||!cfg.CHAVE){if(!silencioso)abrirCfg();return;}
+  $('#sync').textContent='Atualizando…';
+  fetch(cfg.ENDPOINT+(cfg.ENDPOINT.indexOf('?')<0?'?':'&')+'chave='+encodeURIComponent(cfg.CHAVE))
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(!j.ok)throw new Error(j.erro||'Falha');
+      var n=mesclar(j.registros||[]);lsSet('pop42_sync',new Date().toISOString());
+      $('#sync').textContent='Atualizado '+dataBR(new Date().toISOString())+(n?' · '+n+' novo(s)':'');
+      lista();if(estado.cnpj)mostrar();
+    })
+    .catch(function(e){$('#sync').textContent='Sem conexão (usando dados salvos)';if(!silencioso)toast('Não foi possível atualizar: '+e.message);});
+}
+
+/* ---------- lista ---------- */
+function lista(){
+  var q=$('#q').value.trim().toLowerCase();
+  var cs=clientes().filter(function(c){
+    if(!q)return true;var a=c.atual;
+    return [a.cliente.razao,a.cliente.fantasia,a.cliente.cnpj,c.cnpj,a.contador.nome,a.contador.escritorio].join(' ').toLowerCase().indexOf(q)>=0;
+  });
+  $('#lista').innerHTML=cs.length?cs.map(function(c){
+    var a=c.atual;
+    return '<div class="cli'+(estado.cnpj===c.cnpj?' sel':'')+'" data-c="'+esc(c.cnpj)+'"><b>'+esc(a.cliente.razao)+'</b><small>'+esc(a.cliente.cnpj)+' · '+esc(a.cliente.municipio||'')+(a.cliente.uf?'/'+esc(a.cliente.uf):'')+'</small><div>'+
+      sisDe(a).map(function(t){return '<span class="tag '+(t==='ca'?'ca':'en')+'">'+MOCK.nomes[t]+'</span>';}).join('')+'</div></div>';
+  }).join(''):'<p class="mini" style="padding:12px">'+(regs.length?'Nenhum cliente encontrado.':'Nenhum formulário ainda. Clique em ⟳ Atualizar ou importe um .json recebido por e-mail.')+'</p>';
+  $$('.cli').forEach(function(el){el.onclick=function(){estado={cnpj:el.dataset.c,sis:null,versao:null,item:0,aba:{}};lista();mostrar();};});
+}
+
+/* ---------- tela do cliente ---------- */
+function sisDe(r){var v=(r.valores&&r.valores.empresa&&r.valores.empresa.sistemas)||'';var l=[];if(v.indexOf('Portal')>=0)l.push('pn');if(v.indexOf('Conta Azul')>=0)l.push('ca');return l.length?l:['pn','ca'];}
+function linhas(grupos,pre){
+  return grupos.map(function(g){
+    return '<h3>'+esc(g.titulo)+'</h3>'+g.campos.map(function(c){
+      return '<div class="lin"><div class="r">'+esc(c.rotulo)+'</div><div class="val" data-copy="'+esc(c.valor)+'">'+esc(c.valor)+(c.unidade?' '+esc(c.unidade):'')+'</div><button class="cp">Copiar</button></div>';
+    }).join('');
+  }).join('');
+}
+function mostrar(){
+  var c=clientes().filter(function(x){return x.cnpj===estado.cnpj;})[0];
+  if(!c){$('#main').innerHTML='<div class="vazio">Selecione um cliente na lista.</div>';return;}
+  var r=c.regs.filter(function(x){return (x.id||x.preenchidoEm)===estado.versao;})[0]||c.regs[0];
+  estado.versao=r.id||r.preenchidoEm;
+  var sis=sisDe(r); if(sis.indexOf(estado.sis)<0&&estado.sis!=='lista') estado.sis=sis[0];
+  var V=r.valores||{}, servs=V.servicos||[]; if(estado.item>=servs.length) estado.item=0;
+  var ct=r.contador, wa=String(ct.whatsapp||'').replace(/\D/g,''); if(wa&&wa.length<=11)wa='55'+wa;
+  var pre=estado.versao;
+  var h='<div class="card cab"><div><h1>'+esc(r.cliente.razao)+'</h1><div class="sub">CNPJ '+esc(r.cliente.cnpj)+(r.cliente.fantasia?' · '+esc(r.cliente.fantasia):'')+' · '+esc(r.cliente.municipio||'')+(r.cliente.uf?'/'+esc(r.cliente.uf):'')+'</div></div>'+
+    '<div class="cont"><b>Contador:</b> '+esc(ct.nome)+(ct.escritorio?' · '+esc(ct.escritorio):'')+(ct.crc?' · CRC '+esc(ct.crc):'')+'<br>'+
+    (wa?'<a href="https://wa.me/'+wa+'" target="_blank" rel="noopener">WhatsApp '+esc(ct.whatsapp)+'</a>':'')+
+    (ct.email?'<a href="mailto:'+esc(ct.email)+'?subject='+encodeURIComponent('Dúvida NFS-e - '+r.cliente.razao)+'">'+esc(ct.email)+'</a>':'')+'</div></div>';
+  h+='<div class="tabs">'+sis.map(function(t){return '<button class="tab'+(t===estado.sis?' on':'')+'" data-t="'+t+'">'+MOCK.nomes[t]+'</button>';}).join('')+
+    '<button class="tab'+(estado.sis==='lista'?' on':'')+'" data-t="lista">Todos os dados (lista)</button><span style="flex:1"></span>'+
+    (c.regs.length>1?'<select id="ver" style="width:auto">'+c.regs.map(function(x,i){var k=x.id||x.preenchidoEm;return '<option value="'+esc(k)+'"'+(k===estado.versao?' selected':'')+'>'+(i===0?'Atual':'Anterior')+' · '+dataBR(x.recebidoEm||x.preenchidoEm)+'</option>';}).join('')+'</select>':'')+
+    ' <button class="bt" onclick="window.print()">Imprimir</button></div>';
+  h+='<p class="mini">Protocolo '+esc(r.id||'—')+' · enviado em '+dataBR(r.recebidoEm||r.preenchidoEm)+'. Clique em qualquer campo preenchido para copiar e cole no mesmo campo do sistema. Campos copiados ficam verdes.</p>';
+  var obs=V.final&&V.final.obs; if(obs)h+='<div class="obs"><b>Observações do contador:</b>\n'+esc(obs)+'</div>';
+  if(servs.length>1||estado.sis!=='lista') h+='<div class="chips">'+servs.map(function(x,i){return '<button class="chip'+(i===estado.item?' on':'')+'" data-i="'+i+'">Serviço '+(i+1)+(x.cTribNac?' — '+esc(x.cTribNac+(x.descTribNac?' '+x.descTribNac:'')):'')+'</button>';}).join('')+'</div>';
+  var sv=servs[estado.item]||{};
+  if(sv.quandoUsar) h+='<p class="mini"><b>Quando usar:</b> '+esc(sv.quandoUsar)+'</p>';
+  if(estado.sis==='lista'){
+    r.blocos.forEach(function(b){
+      if(b.id==='contador')return;
+      if(b.repetivel)(b.itens||[]).forEach(function(it){h+='<div class="tela"><h2>'+esc(it.titulo)+'</h2>'+linhas(it.grupos)+'</div>';});
+      else h+='<div class="tela"><h2>'+esc(b.titulo)+'</h2>'+linhas(b.grupos)+'</div>';
+    });
+  }else{
+    var extra=[];
+    if(sv.regraRetISS)extra.push('Regra da retenção do ISS: '+sv.regraRetISS);
+    if(sv.regraRet)extra.push('Quando reter tributos federais: '+sv.regraRet);
+    if(sv.ibsObs)extra.push('IBS/CBS: '+sv.ibsObs);
+    if(extra.length)h+='<div class="obs" style="background:#eef4fb;border-color:#bcd3ea;color:#1f3a5f">'+esc(extra.join('\n'))+'</div>';
+    h+='<div class="mk-wrap">'+MOCK.html(estado.sis,{cliente:V.cliente||{},empresa:V.empresa||{},servico:sv},estado.aba[estado.sis],true)+'</div>';
+  }
+  var m=$('#main');m.innerHTML=h;
+  $$('.tab',m).forEach(function(t){t.onclick=function(){estado.sis=t.dataset.t;mostrar();};});
+  $$('.chip',m).forEach(function(t){t.onclick=function(){estado.item=+t.dataset.i;mostrar();};});
+  $$('[data-aba]',m).forEach(function(t){t.onclick=function(){estado.aba[estado.sis]=t.dataset.aba;mostrar();};});
+  var v=$('#ver',m);if(v)v.onchange=function(){estado.versao=v.value;estado.item=0;mostrar();};
+  var chaveTela=pre+'|'+estado.sis+'|'+estado.item+'|'+(estado.aba[estado.sis]||'');
+  $$('[data-copy]',m).forEach(function(el,i){
+    var k=chaveTela+'|'+i; if(feitos[k])el.classList.add('copiado');
+    var alvo=el.classList.contains('val')?el.parentNode:el;
+    var fn=function(){var val=el.dataset.copy;copiar(val).then(function(){el.classList.add('copiado');alvo.classList.add('feito');feitos[k]=1;lsSet('pop42_feitos',feitos);toast('Copiado: '+val);});};
+    el.onclick=fn; var b=el.parentNode.querySelector&&el.parentNode.querySelector('.cp'); if(b&&el.classList.contains('val'))b.onclick=fn;
+  });
+}
+
+/* ---------- configuração / importação ---------- */
+function abrirCfg(){
+  var d=document.createElement('div');d.className='modal';
+  d.innerHTML='<div class="cx"><h3 style="margin:0">Conexão com o servidor</h3><p class="mini">Fica salvo apenas neste navegador.</p>'+
+    (ONLINE?'':'<label>URL do Apps Script (termina em /exec)</label><input id="c-url" value="'+esc(cfg.ENDPOINT&&cfg.ENDPOINT.indexOf('http')===0?cfg.ENDPOINT:'')+'">')+
+    '<label>Chave da equipe (CHAVE_POP)</label><input id="c-ch" type="password" value="'+esc(cfg.CHAVE||'')+'">'+
+    '<div class="ac"><button class="bt" data-a="x">Cancelar</button><button class="bt" data-a="ok" style="background:var(--ac);color:#fff">Salvar e atualizar</button></div></div>';
+  document.body.appendChild(d);
+  $('[data-a=x]',d).onclick=function(){d.remove();};
+  $('[data-a=ok]',d).onclick=function(){if($('#c-url',d))cfg.ENDPOINT=$('#c-url',d).value.trim();cfg.CHAVE=$('#c-ch',d).value.trim();lsSet('pop42_cfg',{ENDPOINT:cfg.ENDPOINT,CHAVE:cfg.CHAVE});d.remove();atualizar();};
+}
+$('#b-cfg').onclick=abrirCfg;
+$('#b-atual').onclick=function(){atualizar();};
+$('#b-imp').onclick=function(){$('#arq').click();};
+$('#arq').onchange=function(e){
+  var fs=Array.prototype.slice.call(e.target.files);
+  Promise.all(fs.map(function(f){return f.text().then(function(t){try{var j=JSON.parse(t);return Array.isArray(j)?j:[j];}catch(x){return [];}});}))
+    .then(function(ls){var n=mesclar([].concat.apply([],ls));toast(n+' formulário(s) importado(s).');lista();e.target.value='';});
+};
+$('#q').oninput=lista;
+lista();
+var s=lsGet('pop42_sync');if(s)$('#sync').textContent='Último sync '+dataBR(s);
+atualizar(true);
+})();
+</script>
+</body>
+</html>
