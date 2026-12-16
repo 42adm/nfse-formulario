@@ -246,7 +246,8 @@ textarea.auto:not(:placeholder-shown){background:var(--vd2);border:1px solid #c5
 .ca-card hr{border:0;border-top:1px solid #e6e9ed;margin:8px 0}
 .ca-p{font-size:12px;color:#444;margin:4px 0 8px}
 .ca-row{display:grid;grid-template-columns:repeat(12,1fr);gap:8px 10px}
-.ca-f{grid-column:span 12;min-width:0}.ca-f.w3{grid-column:span 3}.ca-f.w4{grid-column:span 4}.ca-f.w6{grid-column:span 6}.ca-f.w8{grid-column:span 8}
+.ca-f{grid-column:span 12;min-width:0}.ca-f.w3{grid-column:span 3}.ca-f.w4{grid-column:span 4}.ca-f.w6{grid-column:span 6}.ca-f.w8{grid-column:span 8}.ca-f.w2{grid-column:span 2}
+.ca-chk{display:flex;align-items:center;gap:7px;font-size:12px;margin:4px 0 10px}.ca-chk i{width:14px;height:14px;border:1px solid #8a94a6;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;color:#fff}.ca-chk.on i{background:#1e6fd9;border-color:#1e6fd9}
 .ca-f label{display:block;font-size:11.5px;color:#333;margin-bottom:3px}
 .ca-f label b{color:#d33}
 .ca-q{display:inline-grid;place-items:center;width:12px;height:12px;border:1.5px solid #333;border-radius:50%;font-size:8px;font-style:normal;font-weight:700}
@@ -284,13 +285,14 @@ textarea.auto:not(:placeholder-shown){background:var(--vd2);border:1px solid #c5
   .ca-nav{width:auto;display:flex;flex-wrap:wrap}
   .ca-nav div{flex:1 1 auto;border-bottom:0;border-right:1px solid #eef0f3;padding:7px 9px;font-size:11px}
   .ca-nav div.on{border-radius:4px 0 0 4px}
+  .ca-f.w2{grid-column:span 6}
   .ca-f.w3{grid-column:span 6}
   .ca-opts{grid-template-columns:1fr}
   .ca-mh{font-size:15px}
   .ca-tabs{overflow-x:auto;white-space:nowrap}
 }
 @container (max-width:480px){
-  .ca-f.w3,.ca-f.w4,.ca-f.w6,.ca-f.w8{grid-column:span 12}
+  .ca-f.w2,.ca-f.w3,.ca-f.w4,.ca-f.w6,.ca-f.w8{grid-column:span 12}
   .mk-f.w4,.mk-f.w6,.mk-f.w8{grid-column:span 12}
   .ca-nav{display:none}
   .ca-card{padding:10px}
@@ -1696,7 +1698,7 @@ window.SCHEMA={
       {titulo:'IBS e CBS (Reforma Tributária)',nota:'No Portal Nacional, os campos de IBS/CBS são opcionais para competências de 2026 e obrigatórios a partir de 01/01/2027. No Conta Azul, a configuração do Simples Nacional precisa estar feita até 31/12/2026 para valer nas notas emitidas a partir de 01/01/2027.',campos:[
         {id:'ibsPreencher',rotulo:'Preencher IBS/CBS nas notas?',tipo:'select',obrig:true,larg:'1-2',sis:AMBOS,opcoes:['Sim','Não']},
         {id:'ibsModoSN',rotulo:'Regime Regular do IBS/CBS?',tipo:'select',larg:'1-2',sis:CA,obrig:true,se:{campo:'regime',comeca:['Simples Nacional']},opcoes:['Não','Sim'],dica:'<b>Não</b> = Simples "puro" (IBS e CBS recolhidos no DAS). <b>Sim</b> = Simples híbrido (opção feita no Portal do Simples Nacional). Dá para conferir na Consulta Optantes da Receita.'},
-        {id:'ativSN',rotulo:'Código da atividade do Simples Nacional',tipo:'select',sis:CA,obrig:true,se:{campo:'regime',comeca:['Simples Nacional']},opcoes:['7 - Prestação de serviços, cessão de direitos, de uso ou de espaço com incidência do ISS, tributados exclusivamente pelo Anexo III','8 - Prestação de serviços contábeis autorizados a pagar o ISS em valor fixo em guia do Município - Anexo III','9 - Prestação de serviços - Sujeitos ao Fator "R" - Anexo III ou V','10 - Prestação de serviços de transporte municipal rodoviário, metroviário, ferroviário e aquaviário de passageiros relacionados no subitem 16.01 da lista anexa à LC 116/2003 - Anexo III','11 - Locação de bens móveis e operações com serviços, bens imateriais e direitos, inclusive com bens imóveis, sem incidência de ISS - Anexo III','12 - Prestação de serviços da área da construção civil relacionados nos subitens 7.02 e 7.05 da lista anexa à LC 116/2003 - Anexo III','13 - Prestação de serviços da área da construção civil relacionados nos subitens 7.02 e 7.05 da lista anexa à LC 116/2003 - Anexo IV','14 - Prestação de serviços - Anexo IV','90 - Operações não tributadas'],dica:'No Conta Azul o código é único para a empresa. Deixar sem informar pode gerar rejeição das notas a partir de 01/01/2027.'},
+        {id:'ativSN',rotulo:'Código da atividade do Simples Nacional',tipo:'select',sis:CA,obrig:true,se:{campo:'regime',comeca:['Simples Nacional']},opcoes:['Não informar','7 - Prestação de serviços, cessão de direitos, de uso ou de espaço com incidência do ISS, tributados exclusivamente pelo Anexo III','8 - Prestação de serviços contábeis autorizados a pagar o ISS em valor fixo em guia do Município - Anexo III','9 - Prestação de serviços - Sujeitos ao Fator "R" - Anexo III ou V','10 - Prestação de serviços de transporte municipal rodoviário, metroviário, ferroviário e aquaviário de passageiros relacionados no subitem 16.01 da lista anexa à LC 116/2003 - Anexo III','11 - Locação de bens móveis e operações com serviços, bens imateriais e direitos, inclusive com bens imóveis, sem incidência de ISS - Anexo III','12 - Prestação de serviços da área da construção civil relacionados nos subitens 7.02 e 7.05 da lista anexa à LC 116/2003 - Anexo III','13 - Prestação de serviços da área da construção civil relacionados nos subitens 7.02 e 7.05 da lista anexa à LC 116/2003 - Anexo IV','14 - Prestação de serviços - Anexo IV','90 - Operações não tributadas'],dica:'No Conta Azul o código é único para a empresa. Deixar sem informar pode gerar rejeição das notas a partir de 01/01/2027.'},
         {id:'precoIbs',rotulo:'IBS e CBS no preço de venda (a partir de 2027)',tipo:'select',sis:CA,obrig:true,se:{ou:[{campo:'regime',em:['Lucro Presumido','Lucro Real']},{campo:'ibsModoSN',em:['Sim']}]},opcoes:['O preço de venda já inclui IBS e CBS (padrão)','Somar IBS e CBS ao preço de venda'],dica:'Já inclui: o cliente paga o preço cadastrado e os tributos são separados do preço. Somar: o cliente paga o preço + IBS e CBS.'}
       ]},
       {titulo:'Texto padrão',campos:[
@@ -1711,8 +1713,9 @@ window.SCHEMA={
         {id:'descTribNac',rotulo:'Descrição do código nacional',tipo:'texto',auto:true,larg:'2-3',ph:'Preenchida pela lista nacional de serviços'},
         {id:'nbs',rotulo:'Código NBS',tipo:'texto',lista:'nbs',desc:'descNbs',obrig:true,larg:'1-3',ph:'Escolha na lista',sis:AMBOS,dica:'A lista mostra só os NBS compatíveis com o código nacional, pela tabela oficial (Anexo VIII).'},
         {id:'descNbs',rotulo:'Descrição do NBS',tipo:'texto',auto:true,larg:'2-3',ph:'Preenchida pela tabela oficial'},
-        {id:'cnae',rotulo:'CNAE vinculado ao serviço',tipo:'texto',lista:'cnae',desc:'descCnae',larg:'1-3',ph:'Código ou palavra',sis:CA,dica:'Lista oficial do IBGE (CNAE 2.3).'},
+        {id:'cnae',rotulo:'CNAE vinculado ao serviço',tipo:'texto',lista:'cnae',desc:'descCnae',larg:'1-3',ph:'Código ou palavra',sis:CA,dica:'Lista oficial do IBGE (CNAE 2.3). Em branco = o Conta Azul usa o CNAE principal da empresa.'},
         {id:'descCnae',rotulo:'Descrição do CNAE',tipo:'texto',auto:true,larg:'2-3',ph:'Preenchida pela lista do IBGE'},
+        {id:'ativSNServ',rotulo:'Código da atividade do Simples Nacional deste serviço',tipo:'select',sis:CA,larg:'1-2',se:{bloco:'empresa',campo:'regime',comeca:['Simples Nacional']},inicial:'Usar o padrão da empresa',opcoes:['Usar o padrão da empresa','7 - Prestação de serviços, cessão de direitos, de uso ou de espaço com incidência do ISS, tributados exclusivamente pelo Anexo III','8 - Prestação de serviços contábeis autorizados a pagar o ISS em valor fixo em guia do Município - Anexo III','9 - Prestação de serviços - Sujeitos ao Fator "R" - Anexo III ou V','10 - Prestação de serviços de transporte municipal rodoviário, metroviário, ferroviário e aquaviário de passageiros relacionados no subitem 16.01 da lista anexa à LC 116/2003 - Anexo III','11 - Locação de bens móveis e operações com serviços, bens imateriais e direitos, inclusive com bens imóveis, sem incidência de ISS - Anexo III','12 - Prestação de serviços da área da construção civil relacionados nos subitens 7.02 e 7.05 da lista anexa à LC 116/2003 - Anexo III','13 - Prestação de serviços da área da construção civil relacionados nos subitens 7.02 e 7.05 da lista anexa à LC 116/2003 - Anexo IV','14 - Prestação de serviços - Anexo IV','90 - Operações não tributadas'],dica:'No Conta Azul o padrão vem das configurações; só mude se este serviço for de outro anexo.'},
         {id:'cTribMun',rotulo:'Código de tributação / serviço municipal',tipo:'texto',larg:'1-3',sis:AMBOS,dica:'Só se o município tiver código próprio.'}
       ]},
       {titulo:'Local da prestação',campos:[
@@ -1733,7 +1736,7 @@ window.SCHEMA={
         {id:'suspensao',rotulo:'Exigibilidade suspensa?',tipo:'select',larg:'1-2',obrig:true,sis:PN,se:[{campo:'tribISSQN',em:['Operação tributável']}],opcoes:['Não','Exigibilidade Suspensa por decisão judicial','Exigibilidade Suspensa por processo administrativo']},
         {id:'procSusp',rotulo:'Número do processo da suspensão',tipo:'texto',larg:'1-2',obrig:true,sis:PN,se:{campo:'suspensao',comeca:['Exigibilidade']}},
         {id:'aliqISS',rotulo:'Alíquota do ISS',tipo:'pct',larg:'1-3',sis:AMBOS,se:{campo:'tribISSQN',em:['Operação tributável']},dica:'Simples Nacional com retenção do ISS: o Portal exige informar a alíquota.'},
-        {id:'retISSQN',rotulo:'Retenção do ISS',tipo:'select',obrig:true,larg:'2-3',sis:AMBOS,opcoes:['Não retido','Retido pelo tomador','Retido pelo intermediário','Depende do tomador (explicar abaixo)'],dica:'No Conta Azul vira "Responsável pelo recolhimento do ISS". Retido pelo intermediário: o Portal exige que o intermediário seja informado na nota.'},
+        {id:'retISSQN',rotulo:'Retenção do ISS',tipo:'select',obrig:true,larg:'2-3',sis:AMBOS,opcoes:['Não retido','Retido pelo tomador','Retido pelo intermediário','Depende do tomador (explicar abaixo)'],dica:'No Conta Azul vira "Responsável pelo recolhimento do ISS". Retido pelo intermediário: o Portal exige que o intermediário seja informado na nota. O Conta Azul só tem retido (tomador) ou não retido (prestador).'},
         {id:'regraRetISS',rotulo:'Regra da retenção do ISS',tipo:'area',linhas:2,sis:AMBOS,se:{campo:'retISSQN',comeca:['Depende']},ph:'Ex.: reter quando o tomador for de outro município…'},
         {id:'beneficio',rotulo:'Há benefício municipal?',tipo:'select',larg:'1-3',sis:PN,opcoes:['Não','Sim'],dica:'O Portal só lista benefícios cadastrados pelo município de incidência.'},
         {id:'beneficioDet',rotulo:'Nº / descrição do benefício',tipo:'texto',larg:'2-3',obrig:true,sis:PN,se:{campo:'beneficio',em:['Sim']}},
@@ -1805,11 +1808,14 @@ function tipoRetFed(s){
 }
 function respISS(r){
   if(!r) return '';
-  if(pre(r,'Retido pelo tomador')) return 'Meu cliente (tomador)';
-  if(pre(r,'Não retido')) return 'Minha empresa (prestador)';
-  if(pre(r,'Retido pelo intermediário')) return 'Intermediário';
+  if(pre(r,'Não retido')) return 'Minha empresa (Prestador)';
+  if(pre(r,'Retido')) return 'Meu cliente (Tomador)';
   return 'Depende do cliente (ver regra)';
 }
+function issRetCA(r){if(!r)return '';if(pre(r,'Não retido'))return 'Não';if(pre(r,'Retido'))return 'Sim';return 'Depende (ver regra)';}
+function nbsCA(n){var d=String(n||'').replace(/\D/g,'');return d.length===9?d[0]+'.'+d.slice(1,5)+'.'+d.slice(5,7)+'.'+d.slice(7,9):n||'';}
+function cctCA(k){if(!k)return '';var P=window.PORTAL||{cst:{},cct:{}};var cs=P.cst[k.slice(0,3)];return k+(cs?' - '+cs:'')+(P.cct[k]?' | '+P.cct[k]:'');}
+function iopCA(k){if(!k)return '';var P=window.PORTAL||{indop:{}};return k+(P.indop[k]?' - '+P.indop[k]:'');}
 function retCA(s){
   var a=[];if(s.retPis)a.push('PIS: '+s.retPis+'%');if(s.retCofins)a.push('Cofins: '+s.retCofins+'%');if(s.retCsll)a.push('CSLL: '+s.retCsll+'%');
   return a.join(' | ');
@@ -2014,7 +2020,7 @@ function CF(label,v,o){ // campo no estilo Conta Azul
   else if(o.texto) inner='<div class="ca-txt">'+esc(v||'')+(o.nota?'<small>'+esc(o.nota)+'</small>':'')+'</div>';
   else{
     var has=v!==''&&v!=null;
-    inner='<div class="ca-in'+(o.sel?' sel':'')+(o.area?' area':'')+(has?'':' mk-vz')+'"><span class="ca-v"'+(COP&&has?' data-copy="'+esc(v)+'" title="Clique para copiar"':'')+'>'+(has?esc(v):(o.sel?'<em>Selecione uma opção</em>':'&nbsp;'))+'</span>'+(o.sel&&has?'<i class="ca-x">✕</i>':'')+'</div>';
+    inner='<div class="ca-in'+(o.sel?' sel':'')+(o.area?' area':'')+(has?'':' mk-vz')+'"><span class="ca-v"'+(COP&&has?' data-copy="'+esc(o.copy||v)+'" title="Clique para copiar"':'')+'>'+(has?esc(v):(o.sel?'<em>Selecione uma opção</em>':'&nbsp;'))+'</span>'+(o.sel&&has?'<i class="ca-x">✕</i>':'')+'</div>';
   }
   return '<div class="ca-f w'+(o.w||12)+'"><label>'+esc(label)+(o.req?' <b>*</b>':'')+(o.help?' <i class="ca-q">?</i>':'')+(o.novo?' <span class="ca-novo">Novo</span>':'')+'</label>'+inner+'</div>';
 }
@@ -2036,7 +2042,7 @@ function contaAzul(v,aba){
       var blk='<div class="ca-info"><b>Novidade da Reforma Tributária: prepare sua empresa para 2027</b><br>A partir de janeiro, a NFS-e passa a trazer as informações do IBS e da CBS. Preenchendo agora, você define o padrão da sua empresa no Simples Nacional e não precisa ajustar serviço por serviço.</div><div class="ca-row">'+
         CF('Regime Regular do IBS/CBS',e.ibsModoSN||'',{help:1,w:6,radio:['Não','Sim']})+CF('Regime de tributação',e.regime==='MEI'?'MEI':'Simples Nacional',{help:1,w:6,texto:1,nota:'Esta informação vem de Dados da Empresa.'})+
         CF('Código da atividade do Simples Nacional',e.ativSN,{help:1,sel:1});
-      if(!hib) blk+=CF('Código de Classificação Tributária',ibs?s.cClassTrib:'',{help:1,w:6,sel:1})+CF('Código indicador de operação',ibs?s.cIndOp:'',{help:1,w:6,sel:1});
+      if(!hib) blk+=CF('Código de Classificação Tributária',ibs?cctCA(s.cClassTrib):'',{help:1,w:6,sel:1,copy:s.cClassTrib})+CF('Código indicador de operação',ibs?iopCA(s.cIndOp):'',{help:1,w:6,sel:1,copy:s.cIndOp});
       cards+=CC('IBS/CBS - Simples Nacional',blk+'</div>');
     }
     if(normal||hib){
@@ -2049,15 +2055,27 @@ function contaAzul(v,aba){
     h='<div class="ca-modal"><div class="ca-mh"><span>Configurações de emissão de NFS-e</span><i>✕</i></div><div class="ca-mb"><div class="ca-main">'+cards+'</div><div class="ca-nav">'+nav.map(function(n,i){return '<div class="'+(i===0?'on':'')+'">'+esc(n)+'</div>';}).join('')+'</div></div><div class="ca-mf"><span class="ca-bt c">Cancelar</span><span class="ca-bt s">Salvar</span></div></div>';
   }else if(aba==='Cadastro do serviço'){
     var sub='<div class="ca-sub"><span>Informações do serviço</span><span>Dados fiscais</span><span>Impostos municipais</span></div>';
-    var cards2=CC('Informações do serviço','<div class="ca-row">'+CF('Nome do serviço','',{req:1,w:8,auto:'cadastrado pela 42 ADM'})+CF('Tipo','Prestado',{w:4,sel:1})+CF('Descrição','',{auto:'cadastrada pela 42 ADM'})+'</div>');
-    var df='<div class="ca-row">'+CF('Código do serviço (LC 116)',lc116(s.cTribNac),{req:1,w:6,sel:1})+CF('Código de serviço municipal',s.cTribMun,{w:6})+
-      CF('CNAE vinculado ao serviço',s.cnae?(s.cnae+(s.descCnae?' - '+s.descCnae:'')):'',{w:6,sel:1})+CF('NBS - Nomenclatura Brasileira de Serviços',s.nbs?(s.nbs+(s.descNbs?' - '+s.descNbs:'')):'',{w:6,sel:1});
-    if(ibs) df+='<div class="ca-subt">CBS/IBS - Classificação Tributária</div>'+CF('Código de classificação tributária',s.cClassTrib,{sel:1})+
-      (hib?CF('Código indicador de operação',s.cIndOp,{w:12,sel:1}):'')+
-      CF('Alíquota CBS (%)',pct(s.aliqCbs),{w:4})+CF('Alíquota IBS estadual (%)',pct(s.aliqIbsUf),{w:4})+CF('Alíquota IBS municipal (%)',pct(s.aliqIbsMun),{w:4});
+    var cards2=CC('Informações do serviço','<div class="ca-row">'+CF('Nome do serviço','',{req:1,help:1,w:6,auto:'cadastrado pela 42 ADM'})+CF('Código interno','',{w:3})+CF('Tipo','Prestado',{req:1,w:3,sel:1})+
+      CF('Centro de custo','',{help:1,w:4,auto:'definido pela 42 ADM'})+CF('Valor de venda','',{w:4,auto:'R$ definido pela 42 ADM'})+CF('Valor de custo','',{w:4,auto:'R$'})+'</div>');
+    var semCnae=!s.cnae, imun=s.tribISSQN==='Imunidade';
+    var df='<p class="ca-p">Consulte os dados abaixo com seu contador, ou valide em uma nota fiscal emitida com este serviço na sua prefeitura.</p>'+
+      '<div class="ca-chk'+(semCnae?' on':'')+'"><i>'+(semCnae?'✓':'')+'</i>Utilizar o CNAE principal - Dados Empresa</div><div class="ca-row">'+
+      (semCnae?CF('CNAE principal','',{w:6,auto:'CNAE principal do cadastro da empresa'}):CF('CNAE secundário',s.cnae+(s.descCnae?' - '+s.descCnae:''),{help:1,w:6,sel:1,copy:s.cnae}))+
+      CF('Natureza de operação',CA_NAT[s.tribISSQN]||'',{w:6,sel:1})+
+      (imun?CF('Tipo de imunidade',s.tpImun,{req:1,w:6,sel:1}):'')+
+      CF('Código de serviço municipal',s.cTribNac?(String(s.cTribNac).replace(/\D/g,'')+(s.descTribNac?' | '+s.descTribNac:'')):'',{help:1,w:3,sel:1,copy:String(s.cTribNac||'').replace(/\D/g,'')})+
+      CF('Código NBS (Nomenclatura Brasileira de Serviços)',s.nbs?(nbsCA(s.nbs)+(s.descNbs?' - '+s.descNbs:'')):'',{help:1,w:3,sel:1,copy:s.nbs})+
+      CF('Código complementar municipal',s.cTribMun,{help:1,w:3})+CF('Identificador do benefício municipal',s.beneficio==='Sim'?s.beneficioDet:'',{help:1,w:3})+
+      CF('Código de Lei Complementar 116',lc116(s.cTribNac)?(lc116(s.cTribNac)+' - preenchido pelo código municipal'):'',{help:1,w:3,auto:lc116(s.cTribNac)?lc116(s.cTribNac)+' (automático)':'automático'});
+    if(sn) df+='<div class="ca-subt">IBS/CBS - Simples Nacional</div>'+CF('Código da atividade do Simples Nacional',(!s.ativSNServ||pre(s.ativSNServ,'Usar'))?'Usar padrão das configurações':s.ativSNServ,{help:1,sel:1});
+    if(ibs) df+='<div class="ca-subt">Reforma Tributária – IBS/CBS</div>'+CF('Código de Classificação Tributária',cctCA(s.cClassTrib),{help:1,w:6,sel:1,copy:s.cClassTrib});
     cards2+=CC('Dados fiscais',df+'</div>');
-    cards2+=CC('Impostos municipais','<div class="ca-row">'+CF('ISS (%)',pct(s.aliqISS),{w:4})+CF('Responsável pelo recolhimento do ISS',respISS(s.retISSQN),{w:8,sel:1})+
-      CF('Deduções de ISS',pre(s.deducao,'Sim')?(s.deducaoDet||s.deducao):'',{w:6})+CF('INSS (%)',pct(s.retINSS),{w:6})+'</div>');
+    var loc=s.localPrest?(pre(s.localPrest,'Brasil - mesmo')?capMun(c):(s.munPrest||s.localPrest)):'';
+    cards2+=CC('Impostos municipais','<p class="ca-p">Informe nos campos abaixo as alíquotas devidas aos municípios onde o serviço está sendo prestado.</p><div class="ca-row">'+
+      CF('Local de prestação do serviço',loc,{req:1,w:3,sel:1})+CF('ISS retido',issRetCA(s.retISSQN),{req:1,w:2,sel:1})+
+      CF('Responsável pelo recolhimento do ISS',respISS(s.retISSQN),{req:1,w:3,sel:1})+CF('ISS',pct(s.aliqISS)?pct(s.aliqISS)+' %':'',{req:1,w:2,copy:pct(s.aliqISS)})+CF('INSS',pct(s.retINSS)?pct(s.retINSS)+' %':'',{w:2,copy:pct(s.retINSS)})+'</div>'+
+      (pre(s.retISSQN,'Retido pelo intermediário')?'<p class="ca-p"><b>Atenção:</b> o Conta Azul não tem a opção "intermediário": com ISS retido o responsável fica sempre "Meu cliente (Tomador)".</p>':'')+
+      (pre(s.retISSQN,'Depende')?'<p class="ca-p"><b>Atenção:</b> no Conta Azul a retenção é fixa por serviço e cidade. Para tomadores diferentes, cadastre serviços separados ou use "+ Nova cidade".</p>':''));
     h='<div class="ca-page">'+sub+cards2+'</div>';
   }else{
     h='<div class="ca-page">'+CC('Retenção de PIS, Cofins e CSLL','<div class="ca-row">'+CF('Alíquotas',retCA(s),{})+CF('Quando reter',s.regraRet,{area:1})+'</div>')+
