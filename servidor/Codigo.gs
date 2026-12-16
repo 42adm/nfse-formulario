@@ -67,6 +67,7 @@ function api_(d) {
   try {
     if (d.acao === 'emissao') return salvarEmissao_(d.emissao || {}, d.arquivos || []);
     if (d.acao === 'enviar') return enviarNota_(d);
+    if (d.acao === 'destinatarios') return salvarDestinatarios_(d);
     throw new Error('Ação desconhecida.');
   } finally { lock.releaseLock(); }
 }
@@ -109,6 +110,18 @@ function linhas_(nome, cols) {
 }
 function tomadores_() {
   return linhas_(ABA_TOMADORES, COL_TOM).filter(function (t) { return !/^n/i.test(t.ativo || ''); });
+}
+/** Grava os e-mails PARA/CC padrão de um tomador (editados no POP). */
+function salvarDestinatarios_(d) {
+  const t = linhas_(ABA_TOMADORES, COL_TOM).filter(function (x) { return x.id === d.id; })[0];
+  if (!t) throw new Error('Tomador ' + d.id + ' não encontrado na aba Tomadores.');
+  const sh = abaCom_(ABA_TOMADORES, COL_TOM);
+  const cab = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0];
+  [['para', d.para], ['cc', d.cc]].forEach(function (p) {
+    const col = cab.indexOf(COL_TOM.filter(function (c) { return c[0] === p[0]; })[0][1]);
+    if (col >= 0 && p[1] != null) sh.getRange(t._linha, col + 1).setValue(seguro_(String(p[1])));
+  });
+  return { ok: true, tomadores: tomadores_() };
 }
 function emissoes_() {
   const l = linhas_(ABA_EMISSOES, COL_EMI);

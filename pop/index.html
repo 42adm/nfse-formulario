@@ -308,6 +308,17 @@ a.bt{text-decoration:none;display:inline-block}
 .em-tab ul{margin:0;padding-left:16px}.em-tab a,.em-al a{color:var(--ac)}
 .em-st-ok{color:#4a6214;font-weight:700;font-size:11px}.em-st-em{color:#1e4fa0;font-weight:700;font-size:11px}.em-st-pe{color:#999;font-size:11px}
 @media(max-width:900px){.em-grid,.em-chk,.em-out{grid-template-columns:1fr}.em-f.w2{grid-column:auto}.em-top{position:static}}
+.em-mail{grid-template-columns:1fr 1fr}.em-mail .em-f.w2{grid-column:span 2}
+.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:38px;padding:4px 6px;border:1px solid #b9c3cf;border-radius:7px;background:#fff;cursor:text}
+.chips:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px rgba(62,76,120,.15)}
+.chip{display:inline-flex;align-items:center;gap:2px;background:#e8eefb;border:1px solid #c3d0ee;color:#233a73;border-radius:999px;padding:2px 4px 2px 10px;font-size:12.5px;max-width:100%}
+.chip b{font-weight:600;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip button{border:0;background:none;color:#5a6a95;font-size:15px;line-height:1;cursor:pointer;padding:0 5px;border-radius:50%}
+.chip button:hover{background:#cfdaf3;color:#922}
+.chip.ruim{background:#fdecea;border-color:#f1b8b1;color:#922}
+.chips .chip-in{flex:1;min-width:180px;border:0!important;outline:0;box-shadow:none!important;padding:4px 2px!important;background:transparent}
+.em-padrao{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:-4px}.em-padrao small{margin:0}
+@media(max-width:900px){.em-mail{grid-template-columns:1fr}.em-mail .em-f.w2{grid-column:auto}}
 
 :root{--bg:#f1f2f6;--card:#fff;--tx:#393738;--mut:#6a6869;--ln:#dcdfe8;--ac:#3E4B7B;--ac2:#eceef5;--vd:#A9CA54;--ok:#5f7d1a;--okbg:#f2f7e3;--warn:#9a6700;--warnbg:#fff6db}
 *{box-sizing:border-box}
@@ -722,6 +733,36 @@ function br(n){return new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,max
 function sim(v){return /^s/i.test(clean(v));}
 function kmFmt(v){var d=clean(v).replace(/\D/g,'');return d?Number(d).toLocaleString('pt-BR'):'';}
 function emails(v){return clean(v).match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[];}
+/* campo de e-mails em "etiquetas": Enter, Tab, vírgula, ; ou espaço confirmam o e-mail */
+function chips(box,valor,mudou){
+  var lista=[], inp;
+  function valido(e){return /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(e);}
+  function desenha(){
+    $$('.chip',box).forEach(function(c){c.remove();});
+    lista.forEach(function(e,i){
+      var c=document.createElement('span');c.className='chip'+(valido(e)?'':' ruim');c.title=valido(e)?'Clique para editar':'E-mail inválido — clique para corrigir';
+      c.innerHTML='<b>'+esc(e)+'</b><button type="button" tabindex="-1" aria-label="Remover '+esc(e)+'">×</button>';
+      c.querySelector('b').onclick=function(){confirma();lista.splice(i,1);inp.value=e;desenha();avisa();inp.focus();};
+      c.querySelector('button').onclick=function(ev){ev.stopPropagation();lista.splice(i,1);desenha();avisa();inp.focus();};
+      box.insertBefore(c,inp);
+    });
+  }
+  function avisa(){mudou(lista.join(', '));}
+  function confirma(){var t=inp.value.split(/[\s,;]+/).map(clean).filter(String);if(!t.length)return false;
+    t.forEach(function(e){if(lista.map(function(x){return x.toLowerCase();}).indexOf(e.toLowerCase())<0)lista.push(e);});inp.value='';desenha();avisa();return true;}
+  box.innerHTML='<input type="email" class="chip-in" placeholder="digite o e-mail e tecle Tab ou Enter">';
+  inp=box.querySelector('input');inp.id=box.id+'-in';
+  clean(valor).split(/[\s,;]+/).filter(String).forEach(function(e){lista.push(e);});
+  desenha();
+  box.onclick=function(e){if(e.target===box)inp.focus();};
+  inp.onkeydown=function(e){
+    if(e.key==='Enter'||e.key===','||e.key===';'||e.key===' '||(e.key==='Tab'&&!e.shiftKey&&inp.value.trim())){if(confirma()||e.key!=='Tab')e.preventDefault();}
+    else if(e.key==='Backspace'&&!inp.value&&lista.length){lista.pop();desenha();avisa();}
+  };
+  inp.onblur=function(){confirma();};
+  inp.onpaste=function(){setTimeout(function(){if(/[\s,;]/.test(inp.value))confirma();},0);};
+  return {lista:function(){confirma();return lista.slice();}};
+}
 function servicoBase(t){return clean(t.modelo).split(/\s+-\s+/)[0]||'serviço prestado';}
 
 /* ---------- regras da rotina ---------- */
@@ -971,7 +1012,8 @@ function envio(el){
        linha('Mensagem',corpo.replace(/Prezados, bom dia!/,'Olá! Tudo bem?'))+
        '<div class="em-acts"><a class="bt" target="_blank" rel="noopener" href="https://wa.me/'+w+'?text='+encodeURIComponent(corpo.replace(/Prezados, bom dia!/,'Olá! Tudo bem?'))+'">Abrir WhatsApp</a><button class="bt pri" id="b-wpp"'+(em?'':' disabled')+'>Marcar como enviada</button></div>';
   }else{
-    H+='<div class="em-grid em-mail"><div class="em-f"><label>Para</label><input id="m-para"></div><div class="em-f"><label>Cópia (CC)</label><input id="m-cc"></div>'+
+    H+='<div class="em-grid em-mail"><div class="em-f"><label>Para</label><div class="chips" id="m-para"></div></div><div class="em-f"><label>Cópia (CC)</label><div class="chips" id="m-cc"></div></div>'+
+       '<div class="em-f w2 em-padrao"><small id="o-padrao"></small><button class="bt" id="b-padrao" type="button" hidden>Salvar como padrão deste tomador</button></div>'+
        '<div class="em-f w2"><label>Assunto</label><input id="m-assunto"></div><div class="em-f w2"><label>Mensagem</label><textarea id="m-corpo" rows="11"></textarea></div></div>'+
        '<p class="mini">Anexos: '+(anexos.length?anexos.map(function(u,i){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">arquivo '+(i+1)+'</a>';}).join(' · '):'nenhum — registre a emissão com o PDF/XML no passo 5')+'</p>'+
        '<div class="em-acts"><button class="bt pri" id="b-env"'+(em&&anexos.length?'':' disabled')+'>Enviar de '+esc(ctx.remetente||'financeiro@42adm.com')+'</button><button class="bt" id="b-cpmail">Copiar e-mail</button><span id="o-env" class="mini">'+(em&&em.enviadoEm?'✅ Enviado em '+esc(em.enviadoEm)+' de '+esc(em.enviadoPor)+' para '+esc(em.para):'')+'</span></div>';
@@ -981,8 +1023,26 @@ function envio(el){
   box.innerHTML=H;
   var pa=$('#m-para',el);
   if(pa){
-    pa.value=V.para;$('#m-cc',el).value=V.cc;$('#m-assunto',el).value=V.assunto;$('#m-corpo',el).value=V.corpo;
-    pa.oninput=function(){V.para=pa.value;salvar();};$('#m-cc',el).oninput=function(){V.cc=this.value;salvar();};
+    $('#m-assunto',el).value=V.assunto;$('#m-corpo',el).value=V.corpo;
+    var norm=function(v){return emails(v).map(function(x){return x.toLowerCase();}).sort().join(',');};
+    var difPadrao=function(){
+      var d=norm(V.para)!==norm(T.para)||norm(V.cc)!==norm(T.cc);
+      $('#b-padrao',el).hidden=!d;
+      $('#o-padrao',el).textContent=d?'Você alterou os destinatários. A mudança vale para esta nota; para usar sempre, salve como padrão.':'Destinatários padrão deste tomador (aba Tomadores da planilha).';
+    };
+    chips(pa,V.para,function(v){V.para=v;salvar();difPadrao();});
+    chips($('#m-cc',el),V.cc,function(v){V.cc=v;salvar();difPadrao();});
+    difPadrao();
+    $('#b-padrao',el).onclick=function(){
+      var b=this;b.disabled=true;b.textContent='Salvando…';
+      ctx.api('destinatarios',{id:T.id,para:emails(V.para).join(', '),cc:emails(V.cc).join(', ')}).then(function(r){
+        b.disabled=false;b.textContent='Salvar como padrão deste tomador';
+        if(!r||!r.ok){ctx.toast((r&&r.erro)||'Não foi possível salvar.');return;}
+        T.para=emails(V.para).join(', ');T.cc=emails(V.cc).join(', ');difPadrao();
+        ctx.toast('Destinatários salvos na planilha para '+T.tomador+'.');
+        if(ctx.recarregar)ctx.recarregar();
+      },function(e){b.disabled=false;b.textContent='Salvar como padrão deste tomador';ctx.toast((e&&e.message)||'Falha ao salvar.');});
+    };
     $('#m-assunto',el).oninput=function(){V.assunto=this.value;V.assuntoEditado=true;salvar();};
     $('#m-corpo',el).oninput=function(){V.corpo=this.value;V.corpoEditado=corpoEditado=true;salvar();};
     $('#b-env',el).onclick=function(){enviar(el);};
@@ -1011,6 +1071,7 @@ function registrar(el){
 function enviar(el){
   var para=emails(V.para), cc=emails(V.cc);
   if(!para.length){ctx.toast('Informe um e-mail em Para.');return;}
+  if($$('.chip.ruim',el).length){ctx.toast('Há e-mail inválido (em vermelho). Corrija ou remova antes de enviar.');return;}
   if(/\[INFORMAR|dd\/mm|mmmm|XXXX/i.test(V.corpo+V.assunto)){ctx.toast('O e-mail ainda tem marcador para preencher.');return;}
   if(!confirm('Enviar a NFS-e agora?\n\nDe: '+(ctx.remetente||'financeiro@42adm.com')+'\nPara: '+para.join(', ')+'\nCC: '+(cc.join(', ')||'—')+'\nAssunto: '+V.assunto))return;
   var b=$('#b-env',el);b.disabled=true;b.textContent='Enviando…';
