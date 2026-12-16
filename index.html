@@ -366,14 +366,9 @@ window.SCHEMA={
         {id:'obsPadrao',rotulo:'Texto padrão em todas as notas (informações complementares)',tipo:'area',linhas:2,sis:AMBOS,ph:'Ex.: "Empresa optante pelo Simples Nacional…"'}
       ]}
      ]},
-    {id:'servicos',titulo:'Serviços prestados',curto:'Serviços',repetivel:true,min:1,itemNome:'Serviço',campoNome:'nomeServ',
-     desc:'Um cadastro para cada combinação de código + tributação que o cliente usa. A prévia mostra o serviço em que você está.',
+    {id:'servicos',titulo:'Serviços prestados',curto:'Serviços',repetivel:true,min:1,itemNome:'Serviço',campoNome:'cTribNac',
+     desc:'Um cadastro para cada código de serviço (ou tributação diferente) que o cliente usa. A prévia mostra o serviço em que você está.',
      grupos:[
-      {titulo:'Identificação',campos:[
-        {id:'nomeServ',rotulo:'Nome do serviço',tipo:'texto',obrig:true,larg:'1-2',sis:CA,ph:'Ex.: Mensalidade de consultoria'},
-        {id:'quandoUsar',rotulo:'Quando usar este cadastro',tipo:'texto',larg:'1-2',ph:'Ex.: só para tomadores pessoa jurídica'},
-        {id:'descServ',rotulo:'Descrição do serviço (texto padrão da nota)',tipo:'area',sis:AMBOS}
-      ]},
       {titulo:'Códigos do serviço',campos:[
         {id:'cTribNac',rotulo:'Código de tributação nacional',tipo:'texto',obrig:true,larg:'1-3',ph:'00.00.00',sis:AMBOS,padrao:'^\\d{2}\\.?\\d{2}\\.?\\d{2}$',msgPadrao:'Use 6 dígitos (item, subitem e desdobro). Ex.: 17.01.01',dica:'No Conta Azul, o "Código do serviço" (LC 116) sai daqui: 17.01.01 → 17.01.'},
         {id:'descTribNac',rotulo:'Descrição do código nacional',tipo:'texto',larg:'2-3',ph:'Como aparece na lista do Portal'},
@@ -555,7 +550,7 @@ function portal(v,aba){
     sv.push(PF('Código de Situação Tributária',ibs?s.cstIbsCbs:'',{req:ibs,help:1,sel:1,ro:!ibs}));
     sv.push(PF('Código de Classificação Tributária',ibs?s.cClassTrib:'',{req:ibs,help:1,sel:1,ro:!ibs}));
     sv.push(PF('Código indicador da operação',ibs?s.cIndOp:'',{help:1,sel:1,ro:!ibs}));
-    sv.push(PF('Descrição do Serviço/Fornecimento',s.descServ,{req:1,area:1,cont:1}));
+    sv.push(PF('Descrição do Serviço/Fornecimento','',{req:1,auto:'texto de cada nota (preenchido pela 42 ADM)'}));
     h+=PS('Serviço/Fornecimento Prestado',sv);
     h+=PS('Informações Complementares',[
       PF('Número do documento de responsabilidade técnica','',{auto:'quando houver'}),
@@ -584,7 +579,7 @@ function portal(v,aba){
       '<div class="pn-ed"><span class="pn-bt v">Editar Pessoas</span></div></div>';
     h+='<div class="pn-sec"><div class="pn-st">Serviço</div>'+
       RB('Serviço Prestado',[RV('Código completo do serviço',codComp),RV('Descrição do serviço',s.descTribNac),RV('Item da NBS correspondente ao serviço/fornecimento prestado',s.nbs),
-        RV('Local do Fornecimento/Prestação do Serviço',locP),RV('Local de Incidência do ISSQN',naoTrib2?'-':(capMun(c).toUpperCase()||'')),RV('Descrição do Serviço/Fornecimento',s.descServ)])+
+        RV('Local do Fornecimento/Prestação do Serviço',locP),RV('Local de Incidência do ISSQN',naoTrib2?'-':(capMun(c).toUpperCase()||'')),RV('Descrição do Serviço/Fornecimento','texto de cada nota')])+
       '<div class="pn-ed"><span class="pn-bt v">Editar Serviço</span></div></div>';
     h+='<div class="pn-sec"><div class="pn-st">Valores</div>'+
       RB('Valores do Serviço Prestado',[RV('Valor da operação/serviço prestado','valor de cada nota')])+
@@ -701,7 +696,7 @@ function contaAzul(v,aba){
     h='<div class="ca-modal"><div class="ca-mh"><span>Configurações de emissão de NFS-e</span><i>✕</i></div><div class="ca-mb"><div class="ca-main">'+cards+'</div><div class="ca-nav">'+nav.map(function(n,i){return '<div class="'+(i===0?'on':'')+'">'+esc(n)+'</div>';}).join('')+'</div></div><div class="ca-mf"><span class="ca-bt c">Cancelar</span><span class="ca-bt s">Salvar</span></div></div>';
   }else if(aba==='Cadastro do serviço'){
     var sub='<div class="ca-sub"><span>Informações do serviço</span><span>Dados fiscais</span><span>Impostos municipais</span></div>';
-    var cards2=CC('Informações do serviço','<div class="ca-row">'+CF('Nome do serviço',s.nomeServ,{req:1,w:8})+CF('Tipo',s.nomeServ?'Prestado':'',{w:4,sel:1})+CF('Descrição',s.descServ,{area:1})+'</div>');
+    var cards2=CC('Informações do serviço','<div class="ca-row">'+CF('Nome do serviço','',{req:1,w:8,auto:'cadastrado pela 42 ADM'})+CF('Tipo','Prestado',{w:4,sel:1})+CF('Descrição','',{auto:'cadastrada pela 42 ADM'})+'</div>');
     var df='<div class="ca-row">'+CF('Código do serviço (LC 116)',lc116(s.cTribNac),{req:1,w:6,sel:1})+CF('Código de serviço municipal',s.cTribMun,{w:6})+
       CF('CNAE vinculado ao serviço',s.cnae,{w:6,sel:1})+CF('NBS - Nomenclatura Brasileira de Serviços',s.nbs,{w:6,sel:1});
     if(ibs) df+='<div class="ca-subt">CBS/IBS - Classificação Tributária</div>'+CF('Código de classificação tributária',s.cClassTrib,{sel:1})+
@@ -1098,7 +1093,7 @@ function previa(){
   var bS=bloco('servicos');
   var v={cliente:valoresVis(cli,bloco('cliente')),empresa:valoresVis(emp,bloco('empresa')),servico:itemAtivo?valoresVis(itemAtivo,bS):{}};
   var idx=its.indexOf(itemAtivo)+1;
-  box.innerHTML='<div class="pv-head"><b>Prévia</b><span>'+(idx?'Serviço '+idx+(v.servico.nomeServ?' — '+esc(v.servico.nomeServ):''):'')+'</span></div>'+
+  box.innerHTML='<div class="pv-head"><b>Prévia</b><span>'+(idx?'Serviço '+idx+(v.servico.cTribNac?' — '+esc(v.servico.cTribNac):''):'')+'</span></div>'+
     '<div class="pv-sis">'+sis.map(function(x){return '<button type="button" data-sis="'+x+'" class="'+(x===prevSis?'on':'')+'">'+MOCK.nomes[x]+'</button>';}).join('')+'</div>'+
     MOCK.html(prevSis,v,prevAba[prevSis],false)+'<p class="pv-nota">Ilustração para conferência. Não é o sistema oficial; campos em cinza são preenchidos a cada nota.</p>';
   $$('[data-sis]',box).forEach(function(bt){bt.onclick=function(){prevSis=bt.dataset.sis;previa();};});
