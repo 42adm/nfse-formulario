@@ -1705,8 +1705,8 @@ window.SCHEMA={
         {id:'obsPadrao',rotulo:'Texto padrão em todas as notas (informações complementares)',tipo:'area',linhas:2,sis:AMBOS,ph:'Ex.: "Empresa optante pelo Simples Nacional…"'}
       ]}
      ]},
-    {id:'servicos',titulo:'Serviços prestados',curto:'Serviços',repetivel:true,min:1,itemNome:'Serviço',campoNome:'cTribNac',
-     desc:'Um cadastro para cada código de serviço (ou tributação diferente) que o cliente usa. A prévia mostra o serviço em que você está.',
+    {id:'servicos',titulo:'Tributação dos Serviços',curto:'Serviços',repetivel:true,min:1,itemNome:'Serviço',campoNome:'cTribNac',addTxt:'+ Nova configuração de serviço',
+     desc:'Um cadastro para cada código de serviço (ou tributação diferente) que o cliente usa. A nova configuração já vem com tudo igual ao serviço anterior: altere só o que for diferente. A prévia mostra o serviço em que você está.',
      grupos:[
       {titulo:'Códigos do serviço',nota:'Os códigos vêm das listas oficiais: digite o código ou uma palavra e escolha na lista. A descrição aparece sozinha.',campos:[
         {id:'cTribNac',rotulo:'Código de tributação nacional',tipo:'texto',lista:'ctn',desc:'descTribNac',obrig:true,larg:'1-3',ph:'Código ou palavra',sis:AMBOS,dica:'Ex.: 17.01.01 ou "contabilidade". No Conta Azul, o "Código do serviço" (LC 116) sai daqui: 17.01.01 → 17.01.'},
@@ -2151,14 +2151,14 @@ function render(){
     nav.push('<a href="#b-'+b.id+'">'+b.num+'. '+esc(b.curto||b.titulo)+'</a>');
     var head='<header><span class="num">'+b.num+'</span><div><h2>'+esc(b.titulo)+'</h2>'+(b.desc?'<p>'+b.desc+'</p>':'')+'</div></header>';
     if(b.repetivel){
-      html.push('<section class="bloco" id="b-'+b.id+'">'+head+'<div class="itens"></div><button type="button" class="btn-sec add" data-b="'+b.id+'">+ Adicionar '+esc(b.itemNome.toLowerCase())+'</button></section>');
+      html.push('<section class="bloco" id="b-'+b.id+'">'+head+'<div class="itens"></div><button type="button" class="btn-sec add" data-b="'+b.id+'">'+esc(b.addTxt||('+ Adicionar '+b.itemNome.toLowerCase()))+'</button></section>');
     }else{
       html.push('<section class="bloco" id="b-'+b.id+'" data-escopo>'+head+b.grupos.map(function(g){return grupoHTML(g,b.id+'__');}).join('')+'</section>');
     }
   });
   $('#passos').innerHTML=nav.join('');
   $('#form').innerHTML=html.join('');
-  $$('.add').forEach(function(bt){bt.onclick=function(){var it=addItem(bloco(bt.dataset.b));it.scrollIntoView({behavior:'smooth',block:'start'});salvarRascunho();};});
+  $$('.add').forEach(function(bt){bt.onclick=function(){var b=bloco(bt.dataset.b), its=$$('.item',$('#b-'+b.id)), ult=its[its.length-1];var it=addItem(b,ult?valoresBrutos(ult,b):null);atualizarTudo();it.scrollIntoView({behavior:'smooth',block:'start'});salvarRascunho();};});
 }
 function bloco(id){return S.blocos.filter(function(b){return b.id===id;})[0];}
 var seq=0;
