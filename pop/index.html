@@ -309,16 +309,51 @@ a.bt{text-decoration:none;display:inline-block}
 .em-st-ok{color:#4a6214;font-weight:700;font-size:11px}.em-st-em{color:#1e4fa0;font-weight:700;font-size:11px}.em-st-pe{color:#999;font-size:11px}
 @media(max-width:900px){.em-grid,.em-chk,.em-out{grid-template-columns:1fr}.em-f.w2{grid-column:auto}.em-top{position:static}}
 .em-mail{grid-template-columns:1fr 1fr}.em-mail .em-f.w2{grid-column:span 2}
-.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:38px;padding:4px 6px;border:1px solid #b9c3cf;border-radius:7px;background:#fff;cursor:text}
-.chips:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px rgba(62,76,120,.15)}
-.chip{display:inline-flex;align-items:center;gap:2px;background:#e8eefb;border:1px solid #c3d0ee;color:#233a73;border-radius:999px;padding:2px 4px 2px 10px;font-size:12.5px;max-width:100%}
-.chip b{font-weight:600;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chip button{border:0;background:none;color:#5a6a95;font-size:15px;line-height:1;cursor:pointer;padding:0 5px;border-radius:50%}
-.chip button:hover{background:#cfdaf3;color:#922}
-.chip.ruim{background:#fdecea;border-color:#f1b8b1;color:#922}
-.chips .chip-in{flex:1;min-width:180px;border:0!important;outline:0;box-shadow:none!important;padding:4px 2px!important;background:transparent}
+.mchips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:38px;padding:4px 6px;border:1px solid #b9c3cf;border-radius:7px;background:#fff;cursor:text}
+.mchips:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px rgba(62,76,120,.15)}
+.mchip{display:inline-flex;align-items:center;gap:2px;background:#e8eefb;border:1px solid #c3d0ee;color:#233a73;border-radius:999px;padding:2px 4px 2px 10px;font-size:12.5px;max-width:100%}
+.mchip b{font-weight:600;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mchip button{border:0;background:none;color:#5a6a95;font-size:15px;line-height:1;cursor:pointer;padding:0 5px;border-radius:50%}
+.mchip button:hover{background:#cfdaf3;color:#922}
+.mchip.ruim{background:#fdecea;border-color:#f1b8b1;color:#922}
+.mchips .mchip-in{flex:1;min-width:180px;border:0!important;outline:0;box-shadow:none!important;padding:4px 2px!important;background:transparent}
 .em-padrao{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:-4px}.em-padrao small{margin:0}
 @media(max-width:900px){.em-mail{grid-template-columns:1fr}.em-mail .em-f.w2{grid-column:auto}}
+
+/* ===== Cadastro de tomadores ===== */
+.tm .card{padding:14px 16px;margin-bottom:12px}
+.tm .mini a{color:var(--ac)}
+.tm-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.tm-bar>div{flex:1;min-width:240px}
+.tm-bar #tm-q{width:260px}
+.tm-ck{display:flex;gap:6px;align-items:center;font-size:13px;white-space:nowrap}.tm-ck input{width:auto}
+.tm-lista{display:flex;flex-direction:column;gap:8px}
+.tm-it{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:10px;padding:11px 14px}
+.tm-it:hover{border-color:#b7bfd6}.tm-it.off{opacity:.6;background:#fafbfc}
+.tm-main{flex:1;min-width:0}.tm-nome{font-weight:800;color:var(--ac)}
+.tm-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.tm-tag{font-size:11.5px;font-weight:600;border:1px solid var(--ln);background:#f7f8fb;border-radius:999px;padding:2px 9px;color:#4a4f5c}
+.tm-tag.azul{background:#eef4fb;border-color:#c5d9ee;color:#1e4fa0}.tm-tag.verde{background:#f2f7e3;border-color:#d6e7a9;color:#4a6214}
+.tm-tag.ruim{background:#fdecea;border-color:#f1b8b1;color:#922}.tm-tag.cinza{background:#eee;color:#777}
+.tm-acts{display:flex;gap:6px;flex:none}
+.tm-head{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-18px;z-index:3;box-shadow:0 4px 14px rgba(20,30,60,.08)}
+.tm-h1{font-size:19px;font-weight:800;color:var(--ac)}
+.tm-sec{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15.5px;color:var(--ac);margin-bottom:12px}
+.tm-sec span{width:26px;height:26px;border-radius:8px;background:var(--ac);color:#fff;display:grid;place-items:center;font-size:13px}
+.tm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px}
+.tm-f.w2{grid-column:span 2}.tm-f.w3{grid-column:1/-1}
+.tm-f[hidden]{display:none}
+.tm label{display:block;font-size:12px;font-weight:700;color:#4a4f5c;margin:0 0 4px}
+.tm-f small{display:block;color:var(--mut);font-size:11.5px;margin-top:3px}
+.tm-f small .ok,.tm .ok{color:#4a6214;font-weight:700}.tm-f small .ruim,.tm .ruim{color:#a3271a;font-weight:700}.tm .warn{color:#7a5a00;font-weight:700}
+.tm textarea{font:inherit;padding:7px 9px;border:1px solid #b9c3cf;border-radius:7px;width:100%;resize:vertical}
+.tm-seg{display:inline-flex;border:1px solid #b9c3cf;border-radius:8px;overflow:hidden}
+.tm-seg button{border:0;background:#fff;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer;color:#4a4f5c}
+.tm-seg button+button{border-left:1px solid #b9c3cf}
+.tm-seg button.on{background:var(--ac);color:#fff;font-weight:700}
+.tm-marcas{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+.tm-prev{background:#f2f7e3;border:1px solid #d6e7a9;border-radius:8px;padding:7px 10px;font-size:13px;margin-bottom:12px}.tm-prev:empty{display:none}
+.tm-salvar{display:flex;gap:8px;align-items:center;position:sticky;bottom:-18px;z-index:3;box-shadow:0 -4px 14px rgba(20,30,60,.08)}
+@media(max-width:900px){.tm-grid{grid-template-columns:1fr}.tm-f.w2{grid-column:auto}.tm-it{flex-direction:column;align-items:stretch}.tm-head{position:static}}
 
 :root{--bg:#f1f2f6;--card:#fff;--tx:#393738;--mut:#6a6869;--ln:#dcdfe8;--ac:#3E4B7B;--ac2:#eceef5;--vd:#A9CA54;--ok:#5f7d1a;--okbg:#f2f7e3;--warn:#9a6700;--warnbg:#fff6db}
 *{box-sizing:border-box}
@@ -386,7 +421,7 @@ main{flex:1;overflow:auto;padding:18px 22px 60px}
   <button id="b-cfg" title="Configurar conexão">⚙</button>
 </header>
 <div class="app">
-  <aside><div class="busca"><input id="q" placeholder="Buscar cliente, CNPJ ou contador…"></div><div id="lista"></div></aside>
+  <aside><div class="busca"><input id="q" placeholder="Buscar cliente, CNPJ ou contador…"><button id="b-novotom" class="bt" style="width:100%;margin-top:8px">+ Cadastrar tomador (novo emitente)</button></div><div id="lista"></div></aside>
   <main id="main"><div class="vazio">Selecione um cliente na lista.</div></main>
 </div>
 <div id="toast"></div>
@@ -738,9 +773,9 @@ function chips(box,valor,mudou){
   var lista=[], inp;
   function valido(e){return /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]{2,}$/.test(e);}
   function desenha(){
-    $$('.chip',box).forEach(function(c){c.remove();});
+    $$('.mchip',box).forEach(function(c){c.remove();});
     lista.forEach(function(e,i){
-      var c=document.createElement('span');c.className='chip'+(valido(e)?'':' ruim');c.title=valido(e)?'Clique para editar':'E-mail inválido — clique para corrigir';
+      var c=document.createElement('span');c.className='mchip'+(valido(e)?'':' ruim');c.title=valido(e)?'Clique para editar':'E-mail inválido — clique para corrigir';
       c.innerHTML='<b>'+esc(e)+'</b><button type="button" tabindex="-1" aria-label="Remover '+esc(e)+'">×</button>';
       c.querySelector('b').onclick=function(){confirma();lista.splice(i,1);inp.value=e;desenha();avisa();inp.focus();};
       c.querySelector('button').onclick=function(ev){ev.stopPropagation();lista.splice(i,1);desenha();avisa();inp.focus();};
@@ -750,7 +785,7 @@ function chips(box,valor,mudou){
   function avisa(){mudou(lista.join(', '));}
   function confirma(){var t=inp.value.split(/[\s,;]+/).map(clean).filter(String);if(!t.length)return false;
     t.forEach(function(e){if(lista.map(function(x){return x.toLowerCase();}).indexOf(e.toLowerCase())<0)lista.push(e);});inp.value='';desenha();avisa();return true;}
-  box.innerHTML='<input type="email" class="chip-in" placeholder="digite o e-mail e tecle Tab ou Enter">';
+  box.innerHTML='<input type="email" class="mchip-in" placeholder="digite o e-mail e tecle Tab ou Enter">';
   inp=box.querySelector('input');inp.id=box.id+'-in';
   clean(valor).split(/[\s,;]+/).filter(String).forEach(function(e){lista.push(e);});
   desenha();
@@ -822,14 +857,14 @@ function infoFinal(t,v){var p=infoPartes(t),c=calculos(t,v);return [p.fixo,clean
 function chave(t,mes){return 'pop42_nota_'+t.id+'_'+mes;}
 
 /* ============================================================ */
-window.EMITIR={render:render};
+window.EMITIR={render:render,chips:chips};
 
 var ctx, T, V, mes, sistema='pn', abaPN='Pessoas', svcIdx=0, corpoEditado=false;
 
 function render(el,c){
   ctx=c;
   var lista=ctx.tomadores;
-  if(!lista.length){el.innerHTML='<div class="card"><b>Nenhum tomador cadastrado para este emitente.</b><p class="mini">Cadastre na aba <b>Tomadores</b> da planilha'+(ctx.linkPlanilha?' (<a href="'+esc(ctx.linkPlanilha)+'" target="_blank" rel="noopener">abrir planilha</a>)':'')+' com o CNPJ do emitente na coluna "CNPJ emitente" e clique em ⟳ Atualizar.</p></div>';return;}
+  if(!lista.length){el.innerHTML='<div class="card"><b>Nenhum tomador cadastrado para este emitente.</b><p class="mini">Cadastre os tomadores na aba <b>Tomadores</b> aqui do POP. Eles ficam salvos na planilha.</p>'+(ctx.irTomadores?'<button class="bt pri" id="em-cad">+ Cadastrar tomador</button>':'')+'</div>';var bc=$('#em-cad',el);if(bc)bc.onclick=function(){ctx.irTomadores(true);};return;}
   var est=lsGet('pop42_emitir')||{};
   var sel=est[ctx.emitente];
   T=lista.filter(function(x){return x.id===sel;})[0]||lista[0];
@@ -1012,7 +1047,7 @@ function envio(el){
        linha('Mensagem',corpo.replace(/Prezados, bom dia!/,'Olá! Tudo bem?'))+
        '<div class="em-acts"><a class="bt" target="_blank" rel="noopener" href="https://wa.me/'+w+'?text='+encodeURIComponent(corpo.replace(/Prezados, bom dia!/,'Olá! Tudo bem?'))+'">Abrir WhatsApp</a><button class="bt pri" id="b-wpp"'+(em?'':' disabled')+'>Marcar como enviada</button></div>';
   }else{
-    H+='<div class="em-grid em-mail"><div class="em-f"><label>Para</label><div class="chips" id="m-para"></div></div><div class="em-f"><label>Cópia (CC)</label><div class="chips" id="m-cc"></div></div>'+
+    H+='<div class="em-grid em-mail"><div class="em-f"><label>Para</label><div class="mchips" id="m-para"></div></div><div class="em-f"><label>Cópia (CC)</label><div class="mchips" id="m-cc"></div></div>'+
        '<div class="em-f w2 em-padrao"><small id="o-padrao"></small><button class="bt" id="b-padrao" type="button" hidden>Salvar como padrão deste tomador</button></div>'+
        '<div class="em-f w2"><label>Assunto</label><input id="m-assunto"></div><div class="em-f w2"><label>Mensagem</label><textarea id="m-corpo" rows="11"></textarea></div></div>'+
        '<p class="mini">Anexos: '+(anexos.length?anexos.map(function(u,i){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">arquivo '+(i+1)+'</a>';}).join(' · '):'nenhum — registre a emissão com o PDF/XML no passo 5')+'</p>'+
@@ -1071,7 +1106,7 @@ function registrar(el){
 function enviar(el){
   var para=emails(V.para), cc=emails(V.cc);
   if(!para.length){ctx.toast('Informe um e-mail em Para.');return;}
-  if($$('.chip.ruim',el).length){ctx.toast('Há e-mail inválido (em vermelho). Corrija ou remova antes de enviar.');return;}
+  if($$('.mchip.ruim',el).length){ctx.toast('Há e-mail inválido (em vermelho). Corrija ou remova antes de enviar.');return;}
   if(/\[INFORMAR|dd\/mm|mmmm|XXXX/i.test(V.corpo+V.assunto)){ctx.toast('O e-mail ainda tem marcador para preencher.');return;}
   if(!confirm('Enviar a NFS-e agora?\n\nDe: '+(ctx.remetente||'financeiro@42adm.com')+'\nPara: '+para.join(', ')+'\nCC: '+(cc.join(', ')||'—')+'\nAssunto: '+V.assunto))return;
   var b=$('#b-env',el);b.disabled=true;b.textContent='Enviando…';
@@ -1113,6 +1148,235 @@ function ligarCopias(el){
 }
 })();
 
+/* ============================================================
+   POP · Cadastro de tomadores (aba "Tomadores")
+   Lê e grava a aba "Tomadores" da planilha pelo servidor.
+   ============================================================ */
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s);}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function clean(s){return String(s==null?'':s).trim();}
+function dig(s){return String(s||'').replace(/\D/g,'');}
+function sim(v){return /^s/i.test(clean(v));}
+function ativo(t){return !/^n/i.test(clean(t.ativo));}
+function emails(v){return clean(v).match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[];}
+function chave(c){return String(c||'').toUpperCase().replace(/[^0-9A-Z]/g,'');}
+function unicos(a){var o={};a.forEach(function(x){x=clean(x);if(x)o[x]=1;});return Object.keys(o).sort(function(a,b){return a.localeCompare(b,'pt-BR');});}
+
+function mascDoc(v){
+  var d=dig(v).slice(0,14);
+  if(d.length<=11)return d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+  return d.replace(/^(\d{2})(\d)/,'$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1/$2').replace(/(\d{4})(\d)/,'$1-$2');
+}
+function cpfOk(c){c=dig(c);if(c.length!==11||/^(\d)\1+$/.test(c))return false;var s=0,i;for(i=0;i<9;i++)s+=+c[i]*(10-i);var d=(s*10)%11%10;if(d!==+c[9])return false;s=0;for(i=0;i<10;i++)s+=+c[i]*(11-i);return (s*10)%11%10===+c[10];}
+function cnpjOk(c){c=dig(c);if(c.length!==14||/^(\d)\1+$/.test(c))return false;var p=[5,4,3,2,9,8,7,6,5,4,3,2],s=0,i;for(i=0;i<12;i++)s+=+c[i]*p[i];var d=s%11<2?0:11-s%11;if(d!==+c[12])return false;p.unshift(6);s=0;for(i=0;i<13;i++)s+=+c[i]*p[i];return (s%11<2?0:11-s%11)===+c[13];}
+function docOk(v){var d=dig(v);return d.length===11?cpfOk(d):d.length===14?cnpjOk(d):false;}
+function pct(v){v=clean(v).replace('%','').replace('.',',');return v?v+'%':'';}
+
+var JANELAS=['Entre dia 1 e 5','Entre dia 7 e 10','Entre dia 8 e 10','Entre dia 16 e 18','Entre dia 18 e 20','Entre dia 21 e 23','Varia pela data do pedido e aprovação da direção (Cadore)'];
+var PREVISOES=['5 dias após emissão','15 dias após emissão','30 dias após emissão','60 dias após emissão','90 dias após emissão','Dia 1 do próximo mês'];
+var MEIOS=['PIX','Boleto','TED / Transferência','Depósito'];
+var ROTINAS=['Serviços extras','Somente na Safra','Quinzenal Ref a dia 1 a 15','Quinzenal Ref a dia 16 a 30'];
+var MARCAS=[
+  ['REF AO MES DE mmmm/aaaa','Mês de referência','O operador escolhe o mês de referência.'],
+  ['REF AOS DIAS dd/mm/aaaa A dd/mm/aaaa','Período (de/até)','O operador informa a data inicial e final.'],
+  ['COMPRAS NO DIA dd/mm/aaaa','Data da compra','O operador informa a data da compra.'],
+  ['PEDIDO XXXXXXXX','Nº do pedido','O operador digita o número do pedido.'],
+  ['KM XXXX','KM rodado','O operador digita o KM rodado.']
+];
+var VAZIO={ativo:'SIM',id:'',emitente:'',tomador:'',doc:'',rotina:'',janela:'',previsao:'',meio:'PIX',modalidade:'Dentro do Município',municipio:'',aliqIss:'',retIss:'NÃO',retInss:'NÃO',retIrrf:'NÃO',bcInss:'',aliqInss:'',aliqIrrf:'',modelo:'',info:'',canal:'E-mail',para:'',cc:'',whatsapp:'',obs:''};
+
+var est={busca:'',inativos:false};
+
+function render(el,ctx){
+  var todos=ctx.todos||[], lista=todos.filter(function(t){return !ctx.emitente||chave(t.emitente)===chave(ctx.emitente);});
+  if(ctx.novo){form(el,ctx,Object.assign({},VAZIO,{emitente:ctx.emitente||''}));return;}
+  var q=est.busca.toLowerCase();
+  var vis=lista.filter(function(t){return (est.inativos||ativo(t))&&(!q||[t.tomador,t.doc,t.rotina,t.municipio,t.id].join(' ').toLowerCase().indexOf(q)>=0);})
+    .sort(function(a,b){return (ativo(b)-ativo(a))||clean(a.tomador).localeCompare(clean(b.tomador),'pt-BR')||clean(a.rotina).localeCompare(clean(b.rotina),'pt-BR');});
+  var nIn=lista.filter(function(t){return !ativo(t);}).length;
+  var H='<div class="card tm-bar"><div><b>'+lista.filter(ativo).length+' tomador(es) ativo(s)</b>'+(nIn?' · '+nIn+' inativo(s)':'')+
+    '<div class="mini">Cada linha é um tomador + rotina de emissão. O que for salvo aqui vai direto para a aba Tomadores da planilha'+(ctx.linkPlanilha?' (<a href="'+esc(ctx.linkPlanilha)+'" target="_blank" rel="noopener">abrir</a>)':'')+'.</div></div>'+
+    '<input id="tm-q" placeholder="Buscar tomador, CNPJ, cidade…" value="'+esc(est.busca)+'">'+
+    (nIn?'<label class="tm-ck"><input type="checkbox" id="tm-in"'+(est.inativos?' checked':'')+'> mostrar inativos</label>':'')+
+    '<button class="bt pri" id="tm-novo">+ Novo tomador</button></div>';
+  if(!lista.length)H+='<div class="card vazio-tm"><b>Nenhum tomador cadastrado para este emitente.</b><p class="mini">Clique em <b>+ Novo tomador</b> para cadastrar o primeiro.</p></div>';
+  else if(!vis.length)H+='<div class="card"><p class="mini">Nada encontrado para “'+esc(est.busca)+'”.</p></div>';
+  else H+='<div class="tm-lista">'+vis.map(function(t){
+    var ret=[sim(t.retIss)?'ISS retido':'',sim(t.retInss)?'INSS':'',sim(t.retIrrf)?'IRRF':''].filter(String);
+    var falta=/whats/i.test(t.canal)?!dig(t.whatsapp):!emails(t.para).length;
+    return '<div class="tm-it'+(ativo(t)?'':' off')+'" data-id="'+esc(t.id)+'">'+
+      '<div class="tm-main"><div class="tm-nome">'+esc(t.tomador)+(ativo(t)?'':' <span class="tm-tag cinza">inativo</span>')+'</div>'+
+      '<div class="mini">'+esc(t.doc)+' · '+esc(t.id)+(t.rotina?' · <b>'+esc(t.rotina)+'</b>':'')+'</div>'+
+      '<div class="tm-tags"><span class="tm-tag">'+esc(t.municipio||'cidade?')+' · ISS '+esc(t.aliqIss||'?')+'</span>'+
+      (ret.length?'<span class="tm-tag azul">Retém: '+ret.join(', ')+'</span>':'<span class="tm-tag">Sem retenções</span>')+
+      '<span class="tm-tag">'+esc(t.janela||'janela?')+'</span>'+
+      '<span class="tm-tag'+(falta?' ruim':' verde')+'">'+(/whats/i.test(t.canal)?'WhatsApp':'E-mail')+(falta?' — sem destinatário':' · '+(/whats/i.test(t.canal)?esc(t.whatsapp):emails(t.para).length+' destinatário(s)'))+'</span></div></div>'+
+      '<div class="tm-acts"><button class="bt" data-a="ed">Editar</button><button class="bt" data-a="dup" title="Criar outra rotina para o mesmo tomador">Duplicar</button>'+
+      '<button class="bt" data-a="at">'+(ativo(t)?'Inativar':'Reativar')+'</button></div></div>';
+  }).join('')+'</div>';
+  el.innerHTML='<div class="tm">'+H+'</div>';
+  var qi=$('#tm-q',el);qi.oninput=function(){est.busca=qi.value;var p=qi.selectionStart;render(el,ctx);var n=$('#tm-q',el);n.focus();n.setSelectionRange(p,p);};
+  var ci=$('#tm-in',el);if(ci)ci.onchange=function(){est.inativos=ci.checked;render(el,ctx);};
+  $('#tm-novo',el).onclick=function(){form(el,ctx,Object.assign({},VAZIO,{emitente:ctx.emitente||''}));};
+  $$('.tm-it',el).forEach(function(it){
+    var t=todos.filter(function(x){return x.id===it.dataset.id;})[0];
+    $$('[data-a]',it).forEach(function(b){b.onclick=function(){
+      if(b.dataset.a==='ed')form(el,ctx,Object.assign({},VAZIO,t));
+      else if(b.dataset.a==='dup')form(el,ctx,Object.assign({},VAZIO,t,{id:'',ativo:'SIM',rotina:''}),'Duplicado de '+t.id+'. Ajuste a rotina e o que for diferente.');
+      else{
+        var novo=ativo(t)?'NÃO':'SIM';
+        if(!confirm((novo==='NÃO'?'Inativar':'Reativar')+' o tomador '+t.tomador+(t.rotina?' ('+t.rotina+')':'')+'?\n\n'+(novo==='NÃO'?'Ele deixa de aparecer na aba Emitir NFS-e. O cadastro continua na planilha e pode ser reativado.':'Ele volta a aparecer na aba Emitir NFS-e.')))return;
+        b.disabled=true;
+        ctx.api('tomador',{tomador:{id:t.id,ativo:novo}}).then(function(r){ctx.toast(novo==='NÃO'?'Tomador inativado.':'Tomador reativado.');ctx.salvo(r,t.emitente,false);},function(e){b.disabled=false;ctx.toast(e.message);});
+      }
+    };});
+  });
+}
+
+function campo(rot,html,dica,cls){return '<div class="tm-f'+(cls?' '+cls:'')+'"><label>'+rot+'</label>'+html+(dica?'<small>'+dica+'</small>':'')+'</div>';}
+function inp(id,ph,lista){return '<input id="f-'+id+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+(lista?' list="dl-'+id+'"':'')+' autocomplete="off">';}
+function dl(id,ops){return '<datalist id="dl-'+id+'">'+ops.map(function(o){return '<option value="'+esc(o)+'">';}).join('')+'</datalist>';}
+function seg(id,ops){return '<div class="tm-seg" id="f-'+id+'">'+ops.map(function(o){return '<button type="button" data-v="'+esc(o[0])+'">'+esc(o[1])+'</button>';}).join('')+'</div>';}
+
+function form(el,ctx,T,aviso){
+  var todos=ctx.todos||[], novo=!T.id;
+  var munis=unicos(todos.map(function(t){return t.municipio;}));
+  var H='<div class="tm"><div class="card tm-head"><div><div class="tm-h1">'+(novo?'Novo tomador':'Editar tomador '+esc(T.id))+'</div>'+
+    '<div class="mini">Preencha o que o operador vai precisar na hora de emitir. Campos com * são obrigatórios.'+(aviso?' <b>'+esc(aviso)+'</b>':'')+'</div></div>'+
+    '<button class="bt" id="tm-volta">← Voltar à lista</button></div>';
+  // 1. Identificação
+  H+='<div class="card"><div class="tm-sec"><span>1</span>Quem é o tomador</div><div class="tm-grid">'+
+    campo('Nome / razão social do tomador *',inp('tomador','Ex.: COCAMAR COOPERATIVA AGROINDUSTRIAL'),'Se o mesmo cliente tem várias unidades, inclua a cidade no nome (ex.: "… - SORRISO MT").','w2')+
+    campo('CPF ou CNPJ do tomador *',inp('doc','00.000.000/0000-00'),'<span id="o-doc"></span>')+
+    campo('CNPJ do emitente (quem emite a nota) *',inp('emitente','00.000.000/0000-00','1')+dl('emitente',unicos(todos.map(function(t){return t.emitente;}).concat(ctx.emitente?[ctx.emitente]:[]))),'<span id="o-emi"></span>')+
+    campo('Rotina / tipo de nota (opcional)',inp('rotina','Ex.: Serviços extras','1')+dl('rotina',unicos(ROTINAS.concat(todos.map(function(t){return (clean(t.rotina).split('·')[1]||'');})))),'Use quando o mesmo tomador tem mais de um tipo de nota (extras, safra, quinzenal…).')+
+    campo('Situação',seg('ativo',[['SIM','Ativo'],['NÃO','Inativo']]),'Inativo não aparece na aba Emitir NFS-e.')+
+  '</div></div>';
+  // 2. Prazos
+  H+='<div class="card"><div class="tm-sec"><span>2</span>Quando emitir e receber</div><div class="tm-grid">'+
+    campo('Janela de emissão',inp('janela','Escolha ou digite','1')+dl('janela',unicos(JANELAS.concat(todos.map(function(t){return t.janela;})))),'Aparece no calendário do POP, com lembrete 3 dias antes.')+
+    campo('Previsão de recebimento',inp('previsao','Escolha ou digite','1')+dl('previsao',unicos(PREVISOES.concat(todos.map(function(t){return t.previsao;})))))+
+    campo('Meio de recebimento',inp('meio','PIX','1')+dl('meio',MEIOS))+
+  '</div></div>';
+  // 3. Tributos
+  H+='<div class="card"><div class="tm-sec"><span>3</span>Local da prestação e retenções</div><div class="tm-grid">'+
+    campo('Local da prestação',seg('modalidade',[['Dentro do Município','Dentro do município'],['Fora do Município','Fora do município']]))+
+    campo('Município da prestação *',inp('municipio','Ex.: Água Boa MT','1')+dl('municipio',munis),'Cidade e UF onde o serviço foi prestado.')+
+    campo('Alíquota do ISS *',inp('aliqIss','Ex.: 4%'))+
+    campo('O tomador retém ISS?',seg('retIss',[['SIM','Sim'],['NÃO','Não']]))+
+    campo('O tomador retém INSS?',seg('retInss',[['SIM','Sim'],['NÃO','Não']]))+
+    campo('O tomador retém IRRF?',seg('retIrrf',[['SIM','Sim'],['NÃO','Não']]))+
+    campo('Base de cálculo do INSS',inp('bcInss','Ex.: 30%'),'Transporte: normalmente 30% do valor.','ret-inss')+
+    campo('Alíquota do INSS',inp('aliqInss','Ex.: 11%'),'','ret-inss')+
+    campo('Alíquota do IRRF',inp('aliqIrrf','Ex.: 1,5%'),'','ret-irrf')+
+  '</div><p class="mini" id="o-ret"></p></div>';
+  // 4. Texto da nota
+  H+='<div class="card"><div class="tm-sec"><span>4</span>Texto da nota</div>'+
+    campo('Modelo da descrição do serviço *','<textarea id="f-modelo" rows="3" placeholder="Ex.: TRANSPORTE DE COLABORADORES - REF AOS DIAS dd/mm/aaaa A dd/mm/aaaa - PEDIDO XXXXXXXX"></textarea>',
+      'Escreva o texto fixo e insira as partes que mudam a cada nota. O POP transforma cada uma em um campo para o operador preencher:')+
+    '<div class="tm-marcas">'+MARCAS.map(function(m,i){return '<button type="button" class="bt" data-m="'+i+'" title="'+esc(m[2])+'">+ '+esc(m[1])+'</button>';}).join('')+'</div>'+
+    '<div class="tm-prev" id="o-campos"></div>'+
+    campo('Informações complementares fixas (opcional)','<textarea id="f-info" rows="2" placeholder="Ex.: Gastos com manutenção e combustível são de responsabilidade da contratada."></textarea>',
+      'Entra em toda nota. Para um exemplo que muda a cada mês, comece com "Exemplo:" e ele vira só orientação ao operador.')+
+  '</div>';
+  // 5. Envio
+  H+='<div class="card"><div class="tm-sec"><span>5</span>Para quem enviar a nota</div><div class="tm-grid">'+
+    campo('Canal de envio',seg('canal',[['E-mail','E-mail'],['WhatsApp','WhatsApp']]))+
+    campo('E-mail PARA','<div class="mchips" id="f-para"></div>','Digite o e-mail e tecle Tab ou Enter.','w2 env-mail')+
+    campo('E-mail CÓPIA (CC)','<div class="mchips" id="f-cc"></div>','','w3 env-mail')+
+    campo('WhatsApp (nome e número)',inp('whatsapp','Ex.: Bia Stein (66) 99623-7160'),'','w2 env-wpp')+
+    campo('Observações para o operador (opcional)','<textarea id="f-obs" rows="2" placeholder="Ex.: Confirmar o pedido com o setor de compras antes de emitir."></textarea>','','w3')+
+  '</div></div>';
+  H+='<div class="card tm-salvar"><div id="o-val" class="mini"></div><span style="flex:1"></span><button class="bt" id="tm-cancela">Cancelar</button><button class="bt pri" id="tm-salva">'+(novo?'Cadastrar tomador':'Salvar alterações')+'</button></div></div>';
+  el.innerHTML=H;
+  var scr=el.closest('main')||document.scrollingElement;if(scr)scr.scrollTop=0;
+
+  var V=Object.assign({},T);
+  V.rotina=clean(T.rotina).indexOf('·')>=0?clean(T.rotina.split('·').slice(1).join('·')):'';
+  ['tomador','doc','emitente','rotina','janela','previsao','meio','municipio','aliqIss','bcInss','aliqInss','aliqIrrf','whatsapp'].forEach(function(k){var i=$('#f-'+k,el);i.value=V[k]||'';i.oninput=function(){V[k]=i.value;atual();};});
+  ['modelo','info','obs'].forEach(function(k){var i=$('#f-'+k,el);i.value=V[k]||'';i.oninput=function(){V[k]=i.value;atual();};});
+  ['doc','emitente'].forEach(function(k){var i=$('#f-'+k,el);i.addEventListener('blur',function(){if(dig(i.value).length>=11){i.value=mascDoc(i.value);V[k]=i.value;atual();}});});
+  $('#f-tomador',el).addEventListener('blur',function(){this.value=this.value.toUpperCase();V.tomador=this.value;});
+  $('#f-modelo',el).addEventListener('blur',function(){this.value=this.value.toUpperCase().replace(/MMMM\/AAAA/g,'mmmm/aaaa').replace(/DD\/MM\/AAAA/g,'dd/mm/aaaa');V.modelo=this.value;atual();});
+  ['aliqIss','bcInss','aliqInss','aliqIrrf'].forEach(function(k){var i=$('#f-'+k,el);i.addEventListener('blur',function(){i.value=pct(i.value);V[k]=i.value;});});
+  $$('.tm-seg',el).forEach(function(s){var k=s.id.slice(2);
+    var marca=function(){$$('button',s).forEach(function(b){b.classList.toggle('on',clean(b.dataset.v).toLowerCase()===clean(V[k]).toLowerCase()||(k==='canal'&&b.dataset.v==='E-mail'&&!/whats/i.test(V[k]))||(/^ret/.test(k)&&b.dataset.v==='NÃO'&&!sim(V[k]))||(k==='ativo'&&b.dataset.v==='SIM'&&!/^n/i.test(clean(V[k])))||(k==='modalidade'&&b.dataset.v==='Dentro do Município'&&!/fora/i.test(V[k])));});};
+    $$('button',s).forEach(function(b){b.onclick=function(){V[k]=b.dataset.v;
+      if(k==='retInss'&&b.dataset.v==='SIM'){if(!V.bcInss){V.bcInss='30%';$('#f-bcInss',el).value='30%';}if(!V.aliqInss){V.aliqInss='11%';$('#f-aliqInss',el).value='11%';}}
+      marca();atual();};});
+    marca();
+  });
+  EMITIR.chips($('#f-para',el),emails(V.para).join(', '),function(v){V.para=v;atual();});
+  EMITIR.chips($('#f-cc',el),emails(V.cc).join(', '),function(v){V.cc=v;atual();});
+  $$('[data-m]',el).forEach(function(b){b.onclick=function(){
+    var m=MARCAS[+b.dataset.m][0], ta=$('#f-modelo',el), v=clean(ta.value);
+    if(v.toUpperCase().indexOf(m.split(' ')[0]+' '+(m.split(' ')[1]||''))>=0){ctx.toast('Esse campo já está no modelo.');return;}
+    ta.value=(v?v+' - ':'')+m;V.modelo=ta.value;atual();ta.focus();
+  };});
+
+  function erros(){
+    var e=[];
+    if(!clean(V.tomador))e.push('nome do tomador');
+    if(!docOk(V.doc))e.push('CPF/CNPJ do tomador válido');
+    if(!cnpjOk(V.emitente))e.push('CNPJ do emitente válido');
+    if(!clean(V.municipio))e.push('município da prestação');
+    if(!clean(V.aliqIss))e.push('alíquota do ISS');
+    if(!clean(V.modelo))e.push('modelo da descrição');
+    else if(!baseModelo())e.push('o nome do serviço no modelo (ex.: TRANSPORTE DE COLABORADORES)');
+    if(sim(V.retInss)&&(!clean(V.bcInss)||!clean(V.aliqInss)))e.push('base e alíquota do INSS');
+    if(sim(V.retIrrf)&&!clean(V.aliqIrrf))e.push('alíquota do IRRF');
+    if($$('.mchip.ruim',el).length)e.push('corrigir e-mail inválido (em vermelho)');
+    return e;
+  }
+  function avisos(){
+    var a=[];
+    if(/whats/i.test(V.canal)?!dig(V.whatsapp):!emails(V.para).length)a.push('sem destinatário para enviar a nota (pode cadastrar depois)');
+    var dup=todos.filter(function(t){return t.id!==V.id&&dig(t.doc)===dig(V.doc)&&chave(t.emitente)===chave(V.emitente)&&clean(t.rotina).toLowerCase()===rotinaFinal().toLowerCase();});
+    if(dig(V.doc)&&dup.length)a.push('já existe '+dup[0].id+' com o mesmo CPF/CNPJ e a mesma rotina');
+    return a;
+  }
+  function baseModelo(){return clean(V.modelo).split(/\s+-\s+/).filter(function(p){return p&&!/^(REF(ERENTE)?\s|PEDIDO|KM\s|COMPRAS\s+NO\s+DIA|FRANQUIA)/i.test(p);})[0]||'';}
+  function rotinaFinal(){var base=baseModelo().toUpperCase();if(base.length>40)base=base.slice(0,39)+'…';var r=clean(V.rotina);return base+(r?' · '+r:'');}
+  function atual(){
+    var d=$('#o-doc',el),dv=dig(V.doc);d.textContent=!dv?'':docOk(dv)?(dv.length===11?'✓ CPF válido':'✓ CNPJ válido'):'⚠ CPF/CNPJ inválido';d.className=docOk(dv)?'ok':'ruim';
+    var ee=$('#o-emi',el),ev=dig(V.emitente);ee.textContent=!ev?'':cnpjOk(ev)?'✓ CNPJ válido':'⚠ CNPJ inválido';ee.className=cnpjOk(ev)?'ok':'ruim';
+    $$('.ret-inss',el).forEach(function(x){x.hidden=!sim(V.retInss);});$$('.ret-irrf',el).forEach(function(x){x.hidden=!sim(V.retIrrf);});
+    var w=/whats/i.test(V.canal);$$('.env-mail',el).forEach(function(x){x.hidden=w;});$$('.env-wpp',el).forEach(function(x){x.hidden=!w;});
+    var r=[sim(V.retIss)?'ISS retido pelo tomador':'ISS não retido',sim(V.retInss)?'INSS '+(V.aliqInss||'?')+' sobre '+(V.bcInss||'?')+' do valor':'',sim(V.retIrrf)?'IRRF '+(V.aliqIrrf||'?'):''].filter(String);
+    $('#o-ret',el).textContent='Resumo: '+r.join(' · ')+'.';
+    var m=clean(V.modelo).toUpperCase(), cs=[];
+    if(/REF(?:ERENTE)?\s+AO\s+M[EÊ]S/.test(m))cs.push('mês de referência');
+    if(/REF\s+AOS\s+DIAS/.test(m))cs.push('período (de/até)');
+    if(/COMPRAS\s+NO\s+DIA/.test(m))cs.push('data da compra');
+    if(/PEDIDO\s*X+/.test(m))cs.push('nº do pedido');
+    if(/KM\s+X+/.test(m)||/KM\s+RODADO|FRANQUIA/.test(clean(V.info).toUpperCase()))cs.push('KM rodado');
+    $('#o-campos',el).innerHTML=m?'Na hora de emitir, o POP vai pedir: <b>valor do serviço</b>'+(cs.length?', <b>'+cs.join('</b>, <b>')+'</b>':'')+'.':'';
+    var e=erros(),a=avisos();
+    $('#o-val',el).innerHTML=(e.length?'<span class="ruim">Falta: '+esc(e.join(', '))+'.</span> ':'<span class="ok">✓ Tudo certo para salvar.</span> ')+(a.length?'<span class="warn">Atenção: '+esc(a.join('; '))+'.</span>':'');
+  }
+  atual();
+  var volta=function(){render(el,Object.assign({},ctx,{novo:false}));};
+  $('#tm-volta',el).onclick=volta;$('#tm-cancela',el).onclick=volta;
+  $('#tm-salva',el).onclick=function(){
+    var e=erros();if(e.length){ctx.toast('Falta: '+e.join(', '));return;}
+    var b=this;b.disabled=true;b.textContent='Salvando…';
+    var dados={};Object.keys(VAZIO).forEach(function(k){dados[k]=clean(V[k]);});
+    dados.tomador=dados.tomador.toUpperCase();dados.doc=mascDoc(dados.doc);dados.emitente=mascDoc(dados.emitente);dados.rotina=rotinaFinal();
+    dados.para=emails(V.para).join(', ');dados.cc=emails(V.cc).join(', ');
+    if(!sim(dados.retInss)){dados.bcInss='';dados.aliqInss='';}if(!sim(dados.retIrrf))dados.aliqIrrf='';
+    if(!dados.canal)dados.canal='E-mail';if(!dados.ativo)dados.ativo='SIM';if(!dados.modalidade)dados.modalidade='Dentro do Município';
+    ctx.api('tomador',{tomador:dados}).then(function(r){
+      ctx.toast((novo?'Tomador cadastrado: ':'Alterações salvas: ')+r.id);
+      ctx.salvo(r,dados.emitente,true);
+    },function(err){b.disabled=false;b.textContent=novo?'Cadastrar tomador':'Salvar alterações';ctx.toast(err.message);});
+  };
+}
+
+window.TOMADORES={render:render};
+})();
+
 </script>
 <script>
 (function(){
@@ -1129,6 +1393,7 @@ var feitos=lsGet('pop42_feitos')||{};      // campos já copiados (marcação vi
 var estado={cnpj:null,sis:null,versao:null,item:0,aba:{}};
 var NOMES={emissor_nacional:'Emissor Nacional',conta_azul:'Conta Azul'};
 
+function ativoT(t){return !/^n/i.test(String(t.ativo||'').trim());}
 function chaveCnpj(c){return String(c||'').toUpperCase().replace(/[^0-9A-Z]/g,'');}
 function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on');},1400);}
 function copiarAntigo(txt){
@@ -1156,7 +1421,7 @@ function clientes(){
   });
   (EXTRA.tomadores||[]).forEach(function(t){var k=chaveCnpj(t.emitente);if(!k)return;if(!m[k])m[k]={cnpj:k,regs:[],semForm:true,emitente:t.emitente};});
   return Object.keys(m).map(function(k){
-    var c=m[k];c.tomadores=(EXTRA.tomadores||[]).filter(function(t){return chaveCnpj(t.emitente)===k;});
+    var c=m[k];c.todosTom=(EXTRA.tomadores||[]).filter(function(t){return chaveCnpj(t.emitente)===k;});c.tomadores=c.todosTom.filter(ativoT);
     if(!c.regs.length){c.atual={cliente:{razao:'Emitente '+c.emitente,cnpj:c.emitente},contador:{},valores:{}};c.tipos=[];return c;}
     c.regs.sort(function(a,b){return (b.recebidoEm||b.preenchidoEm).localeCompare(a.recebidoEm||a.preenchidoEm);});
     c.atual=c.regs[0];c.tipos=[];c.regs.forEach(function(r){if(c.tipos.indexOf(r.tipo)<0)c.tipos.push(r.tipo);});
@@ -1224,16 +1489,22 @@ function linhas(grupos,pre){
   }).join('');
 }
 function mostrar(){
-  var c=clientes().filter(function(x){return x.cnpj===estado.cnpj;})[0];
+  var c=estado.cnpj==='__NOVO'?{cnpj:'__NOVO',regs:[],semForm:true,emitente:'',tomadores:[],todosTom:[],atual:{cliente:{razao:'',cnpj:''}}}:clientes().filter(function(x){return x.cnpj===estado.cnpj;})[0];
   if(!c){$('#main').innerHTML='<div class="vazio">Selecione um cliente na lista.</div>';return;}
   if(c.semForm){
-    estado.sis='emitir';
-    $('#main').innerHTML='<div class="card cab"><div><h1>'+esc(c.atual.cliente.razao)+'</h1><div class="sub">Este emitente tem tomadores cadastrados, mas o contador ainda não enviou o formulário de parâmetros. <a href="https://42adm.github.io/nfse-formulario/" target="_blank" rel="noopener">Link do formulário</a></div></div></div><div class="tabs"><button class="tab on">Emitir NFS-e</button></div><div id="emitir"></div>';
+    if(estado.sis!=='tomadores')estado.sis='emitir';
+    var novoEmi=c.cnpj==='__NOVO';
+    $('#main').innerHTML='<div class="card cab"><div><h1>'+(novoEmi?'Cadastrar tomador':esc(c.atual.cliente.razao))+'</h1><div class="sub">'+(novoEmi?'Informe o CNPJ do emitente (cliente da 42 ADM que emite a nota) e os dados do tomador.':'Este emitente tem tomadores cadastrados, mas o contador ainda não enviou o formulário de parâmetros. <a href="https://42adm.github.io/nfse-formulario/" target="_blank" rel="noopener">Link do formulário</a>')+'</div></div></div>'+
+      (novoEmi?'':'<div class="tabs"><button class="tab'+(estado.sis==='emitir'?' on':'')+'" data-t="emitir">Emitir NFS-e ('+c.tomadores.length+')</button><button class="tab'+(estado.sis==='tomadores'?' on':'')+'" data-t="tomadores">Tomadores</button></div>')+
+      '<div id="'+(estado.sis==='tomadores'||novoEmi?'tomadores':'emitir')+'"></div>';
+    $$('.tab',$('#main')).forEach(function(t){t.onclick=function(){estado.sis=t.dataset.t;mostrar();};});
+    if(novoEmi){var cx=ctxEmitir(c,null);cx.emitente='';cx.novo=true;TOMADORES.render($('#tomadores'),cx);return;}
+    if(estado.sis==='tomadores'){abaTomadores(c,null);return;}
     EMITIR.render($('#emitir'),ctxEmitir(c,null));return;
   }
   var r=c.regs.filter(function(x){return (x.id||x.preenchidoEm)===estado.versao;})[0]||c.regs[0];
   estado.versao=r.id||r.preenchidoEm;
-  var sis=sisDe(r); if(!estado.sis) estado.sis=c.tomadores.length?'emitir':sis[0]; if(sis.indexOf(estado.sis)<0&&estado.sis!=='lista'&&estado.sis!=='emitir') estado.sis=sis[0];
+  var sis=sisDe(r); if(!estado.sis) estado.sis=c.tomadores.length?'emitir':sis[0]; if(sis.indexOf(estado.sis)<0&&estado.sis!=='lista'&&estado.sis!=='emitir'&&estado.sis!=='tomadores') estado.sis=sis[0];
   var V=r.valores||{}, servs=V.servicos||[]; if(estado.item>=servs.length) estado.item=0;
   var ct=r.contador, wa=String(ct.whatsapp||'').replace(/\D/g,''); if(wa&&wa.length<=11)wa='55'+wa;
   var pre=estado.versao;
@@ -1241,10 +1512,15 @@ function mostrar(){
     '<div class="cont"><b>Contador:</b> '+esc(ct.nome)+(ct.escritorio?' · '+esc(ct.escritorio):'')+(ct.crc?' · CRC '+esc(ct.crc):'')+'<br>'+
     (wa?'<a href="https://wa.me/'+wa+'" target="_blank" rel="noopener">WhatsApp '+esc(ct.whatsapp)+'</a>':'')+
     (ct.email?'<a href="mailto:'+esc(ct.email)+'?subject='+encodeURIComponent('Dúvida NFS-e - '+r.cliente.razao)+'">'+esc(ct.email)+'</a>':'')+'</div></div>';
-  h+='<div class="tabs"><button class="tab'+(estado.sis==='emitir'?' on':'')+'" data-t="emitir">Emitir NFS-e'+(c.tomadores.length?' ('+c.tomadores.length+')':'')+'</button>'+sis.map(function(t){return '<button class="tab'+(t===estado.sis?' on':'')+'" data-t="'+t+'">'+MOCK.nomes[t]+'</button>';}).join('')+
+  h+='<div class="tabs"><button class="tab'+(estado.sis==='emitir'?' on':'')+'" data-t="emitir">Emitir NFS-e'+(c.tomadores.length?' ('+c.tomadores.length+')':'')+'</button><button class="tab'+(estado.sis==='tomadores'?' on':'')+'" data-t="tomadores">Tomadores ('+c.tomadores.length+')</button>'+sis.map(function(t){return '<button class="tab'+(t===estado.sis?' on':'')+'" data-t="'+t+'">'+MOCK.nomes[t]+'</button>';}).join('')+
     '<button class="tab'+(estado.sis==='lista'?' on':'')+'" data-t="lista">Todos os dados (lista)</button><span style="flex:1"></span>'+
     (c.regs.length>1?'<select id="ver" style="width:auto">'+c.regs.map(function(x,i){var k=x.id||x.preenchidoEm;return '<option value="'+esc(k)+'"'+(k===estado.versao?' selected':'')+'>'+(i===0?'Atual':'Anterior')+' · '+dataBR(x.recebidoEm||x.preenchidoEm)+'</option>';}).join('')+'</select>':'')+
     ' <button class="bt" onclick="window.print()">Imprimir</button></div>';
+  if(estado.sis==='tomadores'){
+    var m1=$('#main');m1.innerHTML=h+'<div id="tomadores"></div>';
+    $$('.tab',m1).forEach(function(t){t.onclick=function(){estado.sis=t.dataset.t;mostrar();};});
+    abaTomadores(c,r);return;
+  }
   if(estado.sis==='emitir'){
     var m0=$('#main');m0.innerHTML=h+'<div id="emitir"></div>';
     $$('.tab',m0).forEach(function(t){t.onclick=function(){estado.sis=t.dataset.t;mostrar();};});
@@ -1287,8 +1563,18 @@ function mostrar(){
 function ctxEmitir(c,r){
   var ctx={emitente:(r&&r.cliente.cnpj)||c.emitente,razao:r?r.cliente.razao:'',reg:r,tomadores:c.tomadores,emissoes:(EXTRA.emissoes||[]).filter(function(e){return chaveCnpj(e.emitente)===c.cnpj;}),
     linkPlanilha:EXTRA.linkPlanilha,remetente:'financeiro@42adm.com',operador:cfg.OPERADOR||'',copiar:copiar,toast:toast,api:function(a,d){return api(a,d).then(function(j){if(!j||!j.ok)throw new Error((j&&j.erro)||'Falha');return j;});}};
-  ctx.recarregar=function(){return recarregar().then(function(){ctx.emissoes=(EXTRA.emissoes||[]).filter(function(e){return chaveCnpj(e.emitente)===c.cnpj;});ctx.tomadores=(EXTRA.tomadores||[]).filter(function(t){return chaveCnpj(t.emitente)===c.cnpj;});lista();});};
+  ctx.recarregar=function(){return recarregar().then(function(){ctx.emissoes=(EXTRA.emissoes||[]).filter(function(e){return chaveCnpj(e.emitente)===c.cnpj;});ctx.tomadores=(EXTRA.tomadores||[]).filter(function(t){return chaveCnpj(t.emitente)===c.cnpj&&ativoT(t);});lista();});};
+  ctx.todos=EXTRA.tomadores||[];
+  ctx.irTomadores=function(novo){estado.sis='tomadores';estado.tmNovo=!!novo;mostrar();};
+  ctx.salvo=function(r,emitente,voltar){
+    if(r&&r.tomadores){EXTRA.tomadores=r.tomadores;lsSet('pop42_extra',EXTRA);}
+    estado.cnpj=chaveCnpj(emitente)||estado.cnpj;estado.sis='tomadores';estado.tmNovo=false;lista();mostrar();
+  };
   return ctx;
+}
+function abaTomadores(c,r){
+  var ctx=ctxEmitir(c,r);ctx.novo=!!estado.tmNovo;estado.tmNovo=false;
+  TOMADORES.render($('#tomadores'),ctx);
 }
 /* ---------- configuração / importação ---------- */
 function abrirCfg(){
@@ -1304,6 +1590,7 @@ function abrirCfg(){
 }
 $('#b-cfg').onclick=abrirCfg;
 $('#b-atual').onclick=function(){atualizar();};
+$('#b-novotom').onclick=function(){estado={cnpj:'__NOVO',sis:'tomadores',versao:null,item:0,aba:{}};lista();mostrar();};
 $('#q').oninput=lista;
 lista();
 var s=lsGet('pop42_sync');if(s)$('#sync').textContent='Último sync '+dataBR(s);

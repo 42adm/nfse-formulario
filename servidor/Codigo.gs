@@ -68,6 +68,7 @@ function api_(d) {
     if (d.acao === 'emissao') return salvarEmissao_(d.emissao || {}, d.arquivos || []);
     if (d.acao === 'enviar') return enviarNota_(d);
     if (d.acao === 'destinatarios') return salvarDestinatarios_(d);
+    if (d.acao === 'tomador') return salvarTomador_(d.tomador || {});
     throw new Error('Ação desconhecida.');
   } finally { lock.releaseLock(); }
 }
@@ -108,8 +109,36 @@ function linhas_(nome, cols) {
     return o;
   });
 }
+/** Todos os tomadores (ativos e inativos); o POP filtra os ativos para emitir. */
 function tomadores_() {
-  return linhas_(ABA_TOMADORES, COL_TOM).filter(function (t) { return !/^n/i.test(t.ativo || ''); });
+  return linhas_(ABA_TOMADORES, COL_TOM);
+}
+/** Cria ou altera um tomador a partir da aba "Tomadores" do POP. */
+function salvarTomador_(t) {
+  if (!String(t.tomador || '').trim()) throw new Error('Informe o nome do tomador.');
+  if (!String(t.emitente || '').trim()) throw new Error('Informe o CNPJ do emitente.');
+  const sh = abaCom_(ABA_TOMADORES, COL_TOM);
+  const todos = linhas_(ABA_TOMADORES, COL_TOM);
+  const cab = sh.getRange(1, 1, 1, sh.getLastColumn()).getDisplayValues()[0];
+  let atual = t.id ? todos.filter(function (x) { return x.id === t.id; })[0] : null;
+  if (t.id && !atual) throw new Error('Tomador ' + t.id + ' não encontrado.');
+  if (!atual) {
+    const max = todos.reduce(function (m, x) { const n = parseInt(String(x.id || '').replace(/\D/g, ''), 10); return isNaN(n) ? m : Math.max(m, n); }, 0);
+    t.id = 'T' + String(max + 1).padStart(3, '0');
+    if (!t.ativo) t.ativo = 'SIM';
+    const linha = cab.map(function () { return ''; });
+    COL_TOM.forEach(function (c) { const i = cab.indexOf(c[1]); if (i >= 0) linha[i] = seguro_(t[c[0]] == null ? '' : String(t[c[0]])); });
+    sh.appendRow(linha);
+    const nova = sh.getLastRow();
+    sh.getRange(nova, 1, 1, linha.length).setNumberFormat('@').setValues([linha]);
+  } else {
+    COL_TOM.forEach(function (c) {
+      if (c[0] === 'id' || t[c[0]] == null) return;
+      const i = cab.indexOf(c[1]);
+      if (i >= 0) sh.getRange(atual._linha, i + 1).setNumberFormat('@').setValue(seguro_(String(t[c[0]])));
+    });
+  }
+  return { ok: true, id: t.id, tomadores: tomadores_() };
 }
 /** Grava os e-mails PARA/CC padrão de um tomador (editados no POP). */
 function salvarDestinatarios_(d) {
