@@ -1832,8 +1832,8 @@ window.SCHEMA={
       ]},
       {titulo:'IBS e CBS deste serviço',sugestao:true,campos:[
         {id:'cstIbsCbs',rotulo:'CST do IBS/CBS',tipo:'select',larg:'1-3',obrig:true,sis:PN,se:[IBS_SIM],opcoes:Object.keys((window.PORTAL||{cst:{}}).cst).sort().map(function(k){return k+' - '+PORTAL.cst[k];}),dica:'Igual ao Portal: o CST filtra a lista de cClassTrib.'},
-        {id:'cClassTrib',rotulo:'Classificação tributária (cClassTrib)',tipo:'texto',lista:'cct',desc:'descCct',larg:'1-3',ph:'6 dígitos',obrig:true,sis:AMBOS,se:IBS_CCT,padrao:'^\\d{6}$',msgPadrao:'Use os 6 dígitos.',dica:'No Conta Azul vai em Configurações de emissão de NFS-e › IBS/CBS - Simples Nacional (padrão da empresa) e no cadastro do serviço.'},
-        {id:'descCct',rotulo:'Descrição da classificação',tipo:'texto',auto:true,larg:'2-3',ph:'Preenchida pela tabela do Portal',se:IBS_CCT},
+        {id:'cClassTrib',rotulo:'Classificação tributária (cClassTrib)',tipo:'texto',lista:'cct',desc:'descCct',larg:'1-3',ph:'6 dígitos',obrig:true,sis:AMBOS,padrao:'^\\d{6}$',msgPadrao:'Use os 6 dígitos.',dica:'Pedido para todos os regimes: no Conta Azul fica no cadastro de cada serviço (Reforma Tributária – IBS/CBS) e, no Simples Nacional, também em Configurações de emissão de NFS-e. Obrigatório nas notas a partir de 01/01/2027.'},
+        {id:'descCct',rotulo:'Descrição da classificação',tipo:'texto',auto:true,larg:'2-3',ph:'Preenchida pela tabela do Portal'},
         {id:'cIndOp',rotulo:'Indicador da operação (cIndOp)',tipo:'texto',lista:'indop',desc:'descIndop',larg:'1-3',ph:'6 dígitos',obrig:true,sis:AMBOS,se:[IBS_CCT],dica:'No Conta Azul é o "Código indicador de operação" das Configurações de emissão de NFS-e (IBS/CBS - Simples Nacional).',padrao:'^\\d{6}$',msgPadrao:'Use os 6 dígitos.'},
         {id:'descIndop',rotulo:'Descrição do indicador',tipo:'texto',auto:true,larg:'2-3',ph:'Preenchida pela tabela do Portal',se:IBS_CCT},
         {id:'aliqCbs',rotulo:'Alíquota CBS',tipo:'pct',larg:'1-3',ph:'0,90',sis:AMBOS,se:IBS_SIM},
@@ -2143,7 +2143,7 @@ function contaAzul(v,aba){
       CF('Código complementar municipal',s.cTribMun,{help:1,w:3})+CF('Identificador do benefício municipal',s.beneficio==='Sim'?s.beneficioDet:'',{help:1,w:3})+
       CF('Código de Lei Complementar 116',lc116(s.cTribNac)?(lc116(s.cTribNac)+(s.descTribNac?' - '+s.descTribNac:'')):'',{help:1,w:3,sel:1,ro:1});
     if(sn) df+='<div class="ca-h5">IBS/CBS - Simples Nacional</div>'+CF('Código da atividade do Simples Nacional',(!s.ativSNServ||pre(s.ativSNServ,'Usar'))?'Usar padrão das configurações':s.ativSNServ,{help:1,sel:1});
-    if(ibs||s.cClassTrib) df+='<div class="ca-h5">Reforma Tributária – IBS/CBS</div>'+CF('Código de Classificação Tributária',cctCA(s.cClassTrib),{help:1,w:6,sel:1,copy:s.cClassTrib});
+    df+='<div class="ca-h5">Reforma Tributária – IBS/CBS</div>'+CF('Código de Classificação Tributária',cctCA(s.cClassTrib),{help:1,w:6,sel:1,copy:s.cClassTrib});
     cards2+=CC('Dados fiscais',df+'</div>');
     var loc=s.localPrest?(pre(s.localPrest,'Brasil - mesmo')?capMun(c):(s.munPrest||s.localPrest)):'';
     cards2+=CC('Impostos municipais','<p class="ca-p">Informe nos campos abaixo as alíquotas devidas aos municípios onde o serviço está sendo prestado.</p>'+

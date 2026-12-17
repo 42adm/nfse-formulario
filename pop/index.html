@@ -720,7 +720,7 @@ function contaAzul(v,aba){
       CF('Código complementar municipal',s.cTribMun,{help:1,w:3})+CF('Identificador do benefício municipal',s.beneficio==='Sim'?s.beneficioDet:'',{help:1,w:3})+
       CF('Código de Lei Complementar 116',lc116(s.cTribNac)?(lc116(s.cTribNac)+(s.descTribNac?' - '+s.descTribNac:'')):'',{help:1,w:3,sel:1,ro:1});
     if(sn) df+='<div class="ca-h5">IBS/CBS - Simples Nacional</div>'+CF('Código da atividade do Simples Nacional',(!s.ativSNServ||pre(s.ativSNServ,'Usar'))?'Usar padrão das configurações':s.ativSNServ,{help:1,sel:1});
-    if(ibs||s.cClassTrib) df+='<div class="ca-h5">Reforma Tributária – IBS/CBS</div>'+CF('Código de Classificação Tributária',cctCA(s.cClassTrib),{help:1,w:6,sel:1,copy:s.cClassTrib});
+    df+='<div class="ca-h5">Reforma Tributária – IBS/CBS</div>'+CF('Código de Classificação Tributária',cctCA(s.cClassTrib),{help:1,w:6,sel:1,copy:s.cClassTrib});
     cards2+=CC('Dados fiscais',df+'</div>');
     var loc=s.localPrest?(pre(s.localPrest,'Brasil - mesmo')?capMun(c):(s.munPrest||s.localPrest)):'';
     cards2+=CC('Impostos municipais','<p class="ca-p">Informe nos campos abaixo as alíquotas devidas aos municípios onde o serviço está sendo prestado.</p>'+
