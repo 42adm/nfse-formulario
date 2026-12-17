@@ -694,7 +694,7 @@ function contaAzul(v,aba){
       var blk='<div class="ca-info"><b>Novidade da Reforma Tributária: prepare sua empresa para 2027</b><br>A partir de janeiro, a NFS-e passa a trazer as informações do IBS e da CBS. Preenchendo agora, você define o padrão da sua empresa no Simples Nacional e não precisa ajustar serviço por serviço.</div><div class="ca-row">'+
         CF('Regime Regular do IBS/CBS',e.ibsModoSN||'',{help:1,w:6,radio:['Não','Sim']})+CF('Regime de tributação',e.regime==='MEI'?'MEI':'Simples Nacional',{help:1,w:6,texto:1,nota:'Esta informação vem de Dados da Empresa.'})+
         CF('Código da atividade do Simples Nacional',e.ativSN,{help:1,sel:1});
-      if(!hib) blk+=CF('Código de Classificação Tributária',ibs?cctCA(s.cClassTrib):'',{help:1,w:6,sel:1,copy:s.cClassTrib})+CF('Código indicador de operação',ibs?iopCA(s.cIndOp):'',{help:1,w:6,sel:1,copy:s.cIndOp});
+      if(!hib) blk+=CF('Código de Classificação Tributária',s.cClassTrib?cctCA(s.cClassTrib):'',{help:1,w:6,sel:1,copy:s.cClassTrib})+CF('Código indicador de operação',s.cIndOp?iopCA(s.cIndOp):'',{help:1,w:6,sel:1,copy:s.cIndOp});
       cards+=CC('IBS/CBS - Simples Nacional',blk+'</div>');
     }
     if(normal||hib){
@@ -720,7 +720,7 @@ function contaAzul(v,aba){
       CF('Código complementar municipal',s.cTribMun,{help:1,w:3})+CF('Identificador do benefício municipal',s.beneficio==='Sim'?s.beneficioDet:'',{help:1,w:3})+
       CF('Código de Lei Complementar 116',lc116(s.cTribNac)?(lc116(s.cTribNac)+(s.descTribNac?' - '+s.descTribNac:'')):'',{help:1,w:3,sel:1,ro:1});
     if(sn) df+='<div class="ca-h5">IBS/CBS - Simples Nacional</div>'+CF('Código da atividade do Simples Nacional',(!s.ativSNServ||pre(s.ativSNServ,'Usar'))?'Usar padrão das configurações':s.ativSNServ,{help:1,sel:1});
-    if(ibs) df+='<div class="ca-h5">Reforma Tributária – IBS/CBS</div>'+CF('Código de Classificação Tributária',cctCA(s.cClassTrib),{help:1,w:6,sel:1,copy:s.cClassTrib});
+    if(ibs||s.cClassTrib) df+='<div class="ca-h5">Reforma Tributária – IBS/CBS</div>'+CF('Código de Classificação Tributária',cctCA(s.cClassTrib),{help:1,w:6,sel:1,copy:s.cClassTrib});
     cards2+=CC('Dados fiscais',df+'</div>');
     var loc=s.localPrest?(pre(s.localPrest,'Brasil - mesmo')?capMun(c):(s.munPrest||s.localPrest)):'';
     cards2+=CC('Impostos municipais','<p class="ca-p">Informe nos campos abaixo as alíquotas devidas aos municípios onde o serviço está sendo prestado.</p>'+
