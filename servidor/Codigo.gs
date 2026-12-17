@@ -197,7 +197,8 @@ function enviarNota_(d) {
   if (!anexos.length) throw new Error('Anexe o PDF/XML da nota antes de enviar.');
   const op = { cc: cc.join(','), attachments: anexos, name: d.nomeRemetente || 'Financeiro · 42 ADM', htmlBody: String(d.corpo || '').split('\n').map(esc_).join('<br>') };
   let de = Session.getEffectiveUser().getEmail();
-  if (GmailApp.getAliases().indexOf(EMAIL_ENVIO_NOTAS) >= 0 || de === EMAIL_ENVIO_NOTAS) { op.from = EMAIL_ENVIO_NOTAS; de = EMAIL_ENVIO_NOTAS; }
+  if (de === EMAIL_ENVIO_NOTAS) { /* servidor executado pela própria conta financeiro: envio direto */ }
+  else if (GmailApp.getAliases().indexOf(EMAIL_ENVIO_NOTAS) >= 0) { op.from = EMAIL_ENVIO_NOTAS; de = EMAIL_ENVIO_NOTAS; }
   else op.replyTo = EMAIL_ENVIO_NOTAS;
   GmailApp.sendEmail(para.join(','), String(d.assunto || 'NFS-e'), String(d.corpo || ''), op);
   salvarEmissao_({ id: em.id, enviadoEm: Utilities.formatDate(new Date(), FUSO, 'dd/MM/yyyy HH:mm'), enviadoPor: de, para: para.join(', '), cc: cc.join(', '), situacao: 'Emitida e enviada' }, []);
